@@ -117,6 +117,7 @@ Scaled extension surface. Parameterless overloads resolve through the ambient wi
 
 | Signature | Description |
 |-----------|-------------|
+| `float Hdp(this double v)` |  |
 | `float Hdp(this int v)` |  |
 | `float Hdp(this int v, IAppDimensContext ctx)` |  |
 | `float HdpLw(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null)` | Height-based; in landscape uses width instead. |
@@ -127,12 +128,15 @@ Scaled extension surface. Parameterless overloads resolve through the ambient wi
 | `float HdpPx(this int v)` |  |
 | `float HdpPx(this int v, IAppDimensContext ctx)` |  |
 | `float HdpRotate(this int v, IAppDimensContext ctx, float rotationValue, Orientation orientation = Orientation.Landscape, DpQualifier finalQualifierResolver = DpQualifier.Height, bool ignoreMultiWindows = false, bool applyAspectRatio = false, float? customSensitivityK = null)` |  |
+| `float Hdpa(this double v)` |  |
 | `float Hdpa(this int v)` |  |
 | `float Hdpa(this int v, IAppDimensContext ctx)` |  |
 | `float HdpaPx(this int v, IAppDimensContext ctx)` |  |
+| `float Hdpi(this double v)` |  |
 | `float Hdpi(this int v)` |  |
 | `float Hdpi(this int v, IAppDimensContext ctx)` |  |
 | `float Hdpia(this int v, IAppDimensContext ctx)` |  |
+| `float Hem(this double v)` |  |
 | `float Hem(this int v)` |  |
 | `float Hem(this int v, IAppDimensContext ctx)` |  |
 | `float Hsp(this int v, IAppDimensContext ctx)` |  |
@@ -163,20 +167,26 @@ Scaled extension surface. Parameterless overloads resolve through the ambient wi
 | `float Sdpa(this int v, IAppDimensContext ctx)` |  |
 | `float SdpaPx(this int v)` |  |
 | `float SdpaPx(this int v, IAppDimensContext ctx)` |  |
+| `float Sdpi(this double v)` |  |
 | `float Sdpi(this int v)` |  |
 | `float Sdpi(this int v, IAppDimensContext ctx)` |  |
 | `float SdpiPx(this int v, IAppDimensContext ctx)` |  |
+| `float Sdpia(this double v)` |  |
 | `float Sdpia(this int v)` |  |
 | `float Sdpia(this int v, IAppDimensContext ctx)` |  |
 | `float SdpiaPx(this int v, IAppDimensContext ctx)` |  |
+| `float Sem(this double v)` |  |
 | `float Sem(this int v)` |  |
 | `float Sem(this int v, IAppDimensContext ctx)` | Ignores the system font scale (value equals the dp-scaled result). |
+| `float Ssp(this double v)` |  |
 | `float Ssp(this int v)` |  |
 | `float Ssp(this int v, IAppDimensContext ctx)` |  |
+| `float Sspa(this double v)` |  |
 | `float Sspa(this int v)` |  |
 | `float Sspa(this int v, IAppDimensContext ctx)` |  |
 | `float Sspi(this int v, IAppDimensContext ctx)` |  |
 | `float Sspia(this int v, IAppDimensContext ctx)` |  |
+| `float Wdp(this double v)` |  |
 | `float Wdp(this int v)` |  |
 | `float Wdp(this int v, IAppDimensContext ctx)` |  |
 | `float WdpLh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null)` | Width-based; in portrait uses height instead. |
@@ -187,12 +197,15 @@ Scaled extension surface. Parameterless overloads resolve through the ambient wi
 | `float WdpPx(this int v)` |  |
 | `float WdpPx(this int v, IAppDimensContext ctx)` |  |
 | `float WdpRotate(this int v, IAppDimensContext ctx, float rotationValue, Orientation orientation = Orientation.Landscape, DpQualifier finalQualifierResolver = DpQualifier.Width, bool ignoreMultiWindows = false, bool applyAspectRatio = false, float? customSensitivityK = null)` |  |
+| `float Wdpa(this double v)` |  |
 | `float Wdpa(this int v)` |  |
 | `float Wdpa(this int v, IAppDimensContext ctx)` |  |
 | `float WdpaPx(this int v, IAppDimensContext ctx)` |  |
+| `float Wdpi(this double v)` |  |
 | `float Wdpi(this int v)` |  |
 | `float Wdpi(this int v, IAppDimensContext ctx)` |  |
 | `float Wdpia(this int v, IAppDimensContext ctx)` |  |
+| `float Wem(this double v)` |  |
 | `float Wem(this int v)` |  |
 | `float Wem(this int v, IAppDimensContext ctx)` |  |
 | `float Wsp(this int v, IAppDimensContext ctx)` |  |
@@ -294,6 +307,8 @@ Helpers to activate a `HostDimensScope` as the app-wide ambient context.
 
 ### `DimenCache.CalcType` (enum)
 
+Calculation types. `Custom` (15) is the last value the 4-bit key field can hold: custom keys carry the strategy id in the sensitivity bits instead (see `BuildCustomKey`).
+
 | Value | Description |
 |-------|-------------|
 | `Auto` = 0 |  |
@@ -311,6 +326,7 @@ Helpers to activate a `HostDimensScope` as the app-wide ambient context.
 | `Unities` = 12 |  |
 | `AspectRatio` = 13 |  |
 | `Density` = 14 |  |
+| `Custom` = 15 |  |
 
 ### `DesignScaleConstants` (static class)
 
@@ -357,6 +373,7 @@ Global, lock-free, shared cache for all AppDimens dimension calculations. Partit
 | `const float AdjustmentScale` |  |
 | `const float InvBaseRatio` |  |
 | `const float SensitivityDefault` |  |
+| `const int MaxCustomStrategyKey` | Largest strategy id that fits the 16-bit field of `BuildCustomKey`. |
 
 **Methods**
 
@@ -378,6 +395,7 @@ Global, lock-free, shared cache for all AppDimens dimension calculations. Partit
 | `static float ResolveSdpaPx(float baseValue, IAppDimensContext context)` |  |
 | `static float ResolveWdpDp(float baseValue, IAppDimensContext context)` |  |
 | `static float ResolveWdpPx(float baseValue, IAppDimensContext context)` |  |
+| `static long BuildCustomKey(float baseValue, int strategyKey, bool isLandscape, bool ignoreMultiWindows, DimenCache.ValueType valueType, bool cacheable = true)` | Packs a key for a user-defined scaling strategy (`Custom`). Same layout as `BuildKey`, except bits [23-8] hold `strategyKey` (the id the custom module assigns to each registered strategy) instead of the sensitivity fingerprint, so two strategies never alias. Qualifier/inverter bits are zero (the axis is part of the strategy), except bit [2], which carries `cacheable`: factor-only strategies pass `false` and resolve with one multiply; value-dependent ones (value clamps, per-value lambdas) pass `true` and are stored in the snapshot partition. |
 | `static long BuildKey(float baseValue, bool isLandscape, bool ignoreMultiWindows, DimenCache.CalcType calcType, DpQualifier qualifier, Inverter inverter, bool applyAspectRatio, DimenCache.ValueType valueType, float? customSensitivityK = null)` |  |
 | `static long BuildKey(int baseValue, bool isLandscape, bool ignoreMultiWindows, DimenCache.CalcType calcType, DpQualifier qualifier, Inverter inverter, bool applyAspectRatio, DimenCache.ValueType valueType, float? customSensitivityK = null)` |  |
 | `static void AcquireConfigWatcher(IAppDimensContext context)` |  |
@@ -464,6 +482,8 @@ Inherits / implements: `IEquatable<DimenMetrics>`
 | `float ScaledMultiplier(bool applyAspectRatio, float? customSensitivityK)` | Multiplier used by the scaled SDP/SSP path; invalid K rejected. |
 | `int GetHashCode()` |  |
 | `static DimenMetrics From(ScreenConfiguration screen, bool isInMultiWindowMode = false)` |  |
+| `static float LogarithmicScaleFor(float dimDp)` | Logarithmic factor for any screen axis, in dp: `1 + 0.4 × ln(dim / 300)`. |
+| `static float PowerScaleFor(float dimDp)` | Power factor for any screen axis, in dp: `(dim / 300)^0.75`. |
 
 ### `HostDimensScope` (class)
 

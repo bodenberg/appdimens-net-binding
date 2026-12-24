@@ -199,6 +199,10 @@ public static class PercentSpaceExtensions
         PercentOfScreen(v, DpQualifier.Width, ctx.Configuration, ignoreMultiWindows);
     public static float SpaceHDp(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
         PercentOfScreen(v, DpQualifier.Height, ctx.Configuration, ignoreMultiWindows);
+    public static float SpaceWDp(this double v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
+        PercentOfScreen((float)v, DpQualifier.Width, ctx.Configuration, ignoreMultiWindows);
+    public static float SpaceHDp(this double v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
+        PercentOfScreen((float)v, DpQualifier.Height, ctx.Configuration, ignoreMultiWindows);
     public static float SpaceSwDp(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
         PercentOfScreen(v, DpQualifier.SmallWidth, ctx.Configuration, ignoreMultiWindows);
 

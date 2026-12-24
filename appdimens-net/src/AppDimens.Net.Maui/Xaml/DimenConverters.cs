@@ -11,8 +11,8 @@ public sealed class SdpConverter : IValueConverter
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture)
     {
         var v = System.Convert.ToSingle(value ?? 0);
-        return AspectRatio ? ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), applyAspectRatio: true)
-            : ((int)v).Sdp(AppDimensAmbient.Require());
+        return AspectRatio ? v.ToDynamicScaledDp(AppDimensAmbient.Require(), applyAspectRatio: true)
+            : ((double)v).Sdp(AppDimensAmbient.Require());
     }
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
@@ -23,7 +23,7 @@ public sealed class SdpConverter : IValueConverter
 public sealed class SspConverter : IValueConverter
 {
     public object Convert(object? value, Type targetType, object? parameter, CultureInfo culture) =>
-        System.Convert.ToInt32(value ?? 0).Ssp(AppDimensAmbient.Require());
+        System.Convert.ToDouble(value ?? 0).Ssp();
 
     public object ConvertBack(object? value, Type targetType, object? parameter, CultureInfo culture) =>
         value ?? 0d;

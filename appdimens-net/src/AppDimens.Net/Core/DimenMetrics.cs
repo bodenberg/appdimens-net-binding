@@ -85,7 +85,11 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
     // Satellite factors — computed at most once per snapshot, only when read.
     private float? _powerScale;
     public float PowerScale => _powerScale ??=
-        MathF.Pow(SmallestWidthDp / DesignScaleConstants.BaseWidthDp, 0.75f);
+        PowerScaleFor(SmallestWidthDp);
+
+    /// <summary>Power factor for any screen axis, in dp: <c>(dim / 300)^0.75</c>.</summary>
+    public static float PowerScaleFor(float dimDp) =>
+        MathF.Pow(dimDp / DesignScaleConstants.BaseWidthDp, 0.75f);
 
     private float? _interpolatedScale;
     public float InterpolatedScale => _interpolatedScale ??=
@@ -102,10 +106,14 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
 
     private float? _logarithmicScale;
     public float LogarithmicScale => _logarithmicScale ??=
-        SmallestWidthDp > DesignScaleConstants.BaseWidthDp
-            ? 1f + 0.4f * MathF.Log(SmallestWidthDp * DimenCache.InvBaseRatio)
-            : SmallestWidthDp > 0f
-                ? 1f - 0.4f * MathF.Log(DesignScaleConstants.BaseWidthDp / SmallestWidthDp)
+        LogarithmicScaleFor(SmallestWidthDp);
+
+    /// <summary>Logarithmic factor for any screen axis, in dp: <c>1 + 0.4 × ln(dim / 300)</c>.</summary>
+    public static float LogarithmicScaleFor(float dimDp) =>
+        dimDp > DesignScaleConstants.BaseWidthDp
+            ? 1f + 0.4f * MathF.Log(dimDp * DimenCache.InvBaseRatio)
+            : dimDp > 0f
+                ? 1f - 0.4f * MathF.Log(DesignScaleConstants.BaseWidthDp / dimDp)
                 : 1f;
 
     /// <summary>Multiplier used by the scaled SDP/SSP path; invalid K rejected.</summary>

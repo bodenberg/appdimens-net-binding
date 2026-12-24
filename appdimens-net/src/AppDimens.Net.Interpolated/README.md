@@ -14,8 +14,8 @@ The **Interpolated** strategy maps the screen onto a straight line between a sma
 | `16` with this strategy | Phone 360×800 | Tablet 800×1280 | Desktop 1280×800 |
 |---|--:|--:|--:|
 | `16.ISdp()` | 17.6 | 29.3 | 29.3 |
-| `16.IHdp()` | 17.6 | 29.3 | 29.3 |
-| `16.IWdp()` | 17.6 | 29.3 | 29.3 |
+| `16.IHdp()` | 29.3 | 42.1 | 29.3 |
+| `16.IWdp()` | 17.6 | 29.3 | 42.1 |
 | `16.Sdp()` (core Scaled) | 19.2 | 42.7 | 42.7 |
 
 ## Install

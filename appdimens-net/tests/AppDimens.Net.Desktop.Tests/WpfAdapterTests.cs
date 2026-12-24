@@ -82,4 +82,33 @@ public class WpfAdapterTests
         Assert.True(border.Width > before);
         AppDimensWpf.Detach();
     });
+
+    [Theory]
+    [InlineData("10.5", 10.5)]
+    [InlineData("16", 16.0)]
+    [InlineData("Value=0.5", 0.5)]
+    public void Xaml_accepts_decimal_values(string argument, double value) => Sta.Run(() =>
+    {
+        AppDimensWpf.Initialize(new Window { Width = 600, Height = 900 });
+        try
+        {
+            var border = (Border)System.Windows.Markup.XamlReader.Parse(
+                "<Border xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' " +
+                "xmlns:ad='clr-namespace:AppDimens.Net.Wpf;assembly=AppDimens.Net.Wpf' " +
+                $"Width='{{ad:Sdp {argument}}}' Padding='{{ad:FSdp {argument}, Live=False}}'/>");
+            Assert.Equal(value.Sdp(), border.Width, 4);
+            Assert.Equal(DimenFunction.FSdp.Evaluate(value), border.Padding.Left, 4);
+        }
+        finally { AppDimensWpf.Detach(); }
+    });
+
+    [Fact]
+    public void Converter_keeps_decimals_from_data() => Sta.Run(() =>
+    {
+        AppDimensWpf.Initialize(new Window { Width = 600, Height = 900 });
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        Assert.Equal(10.5.Sdp(), (double)new DimenConverter().Convert(10.5, typeof(double), null, culture), 4);
+        Assert.Equal(16.Sdp(), (double)new DimenConverter { Value = 16 }.Convert(null, typeof(double), null, culture), 4);
+        AppDimensWpf.Detach();
+    });
 }

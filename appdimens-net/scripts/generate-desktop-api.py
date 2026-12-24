@@ -14,9 +14,13 @@ scaled = [("Sdp","v.Sdp()","smallest-width scaled dp"),("Sdpa","v.Sdpa()","Sdp w
           ("Ssp","v.Ssp()","scalable text size (sp)"),("Sspa","v.Sspa()","Ssp with aspect-ratio curve"),
           ("Sem","v.Sem()","text size ignoring the user font scale"),("Hem","v.Hem()","height-axis text ignoring font scale"),
           ("Wem","v.Wem()","width-axis text ignoring font scale")]
-fluid = [(f"F{a}{s}", f"v.F{a}{s}()", f"fluid strategy ({a}{' + aspect ratio' if 'a' in s else ''}{' ignoring multi-window' if 'i' in s else ''})")
+def kernel(name, axis, s):
+    qualifier = {"Sdp": "SmallWidth", "Hdp": "Height", "Wdp": "Width"}[axis]
+    flags = (", ignoreMultiWindows: true" if "i" in s else "") + (", applyAspectRatio: true" if "a" in s else "")
+    return f"v.To{name}Dp(AppDimensAmbient.Require(), DpQualifier.{qualifier}{flags})"
+fluid = [(f"F{a}{s}", kernel("Fluid", a, s), f"fluid strategy ({a}{' + aspect ratio' if 'a' in s else ''}{' ignoring multi-window' if 'i' in s else ''})")
          for a in ("Sdp","Hdp","Wdp") for s in ("","a","i","ia")]
-percent = [(f"P{a}{s}", f"v.P{a}{s}()", f"percent strategy ({a}{' + aspect ratio' if 'a' in s else ''}{' ignoring multi-window' if 'i' in s else ''})")
+percent = [(f"P{a}{s}", kernel("Percent", a, s), f"percent strategy ({a}{' + aspect ratio' if 'a' in s else ''}{' ignoring multi-window' if 'i' in s else ''})")
            for a in ("Sdp","Hdp","Wdp") for s in ("","a","i","ia")]
 space = [("SpaceW","v.SpaceWDp(AppDimensAmbient.Require())","literal percent of the window width (Value = %)"),
          ("SpaceH","v.SpaceHDp(AppDimensAmbient.Require())","literal percent of the window height (Value = %)")]
@@ -26,6 +30,7 @@ def enum_file(ns):
     s = H + f"""using AppDimens.Net.Code.Fluid;
 using AppDimens.Net.Code.Percent;
 using AppDimens.Net.Code.Scaled;
+using AppDimens.Net.Common;
 
 namespace {ns};
 
@@ -40,7 +45,10 @@ public enum DimenFunction
 public static class DimenFunctionExtensions
 {
     /// <summary>Returns the scaled value in device-independent units (dp / DIP).</summary>
-    public static double Evaluate(this DimenFunction function, int v) => function switch
+    public static double Evaluate(this DimenFunction function, int v) => function.Evaluate((double)v);
+
+    /// <summary>Same as <see cref="Evaluate(DimenFunction, int)"/>, for decimal design values (<c>10.5</c>).</summary>
+    public static double Evaluate(this DimenFunction function, double v) => function switch
     {
 """
     for n,e,_ in allf: s += f"        DimenFunction.{n} => {e},\n"
@@ -60,7 +68,7 @@ def ext_file(ns, wpf):
 public sealed class {n}Extension : DimenExtensionBase
 {{
     public {n}Extension() {{ }}
-    public {n}Extension(int value) {{ Value = value; }}
+    public {n}Extension(double value) {{ Value = value; }}
     protected override DimenFunction Function => DimenFunction.{n};
 }}
 """

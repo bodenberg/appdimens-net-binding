@@ -12,6 +12,10 @@ browser by `samples/AppDimens.WebDemo` (21/21).
 | `24.PSdp` | base·sw/300 | 28.8 |
 | `28.ToFluidDp` | lerp(base·0.8, base·1.2, t∈[320..768]) | 23.4 |
 | `28.ASdp` | base·dim/300 for dim≤480 | 33.6 |
+| `16.ToFitDp` | base·min(min/300, max/533) | 19.2 |
+| `16.IHdp` | base·(1 + (h/300 − 1)/2) | 27.7333 |
+| `16.LOGHdp` | base·(1 + 0.4·ln(h/300)) | 21.7782 |
+| `16.PWHdp` | base·(h/300)^0.75 | 31.4922 |
 | `12.DSdp` | base·density(2.625) | 31.5 |
 | `18.DGSdp` | base·√(min²+max²)/611.6305 | 24.2182 |
 | `AutoResizeSquarePx(400dpx…100dpx)` | largest step ≤ inner-dp limit (single px→dp conversion) | 100 |

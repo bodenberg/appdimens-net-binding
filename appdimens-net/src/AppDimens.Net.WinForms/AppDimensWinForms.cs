@@ -135,6 +135,9 @@ public static class DimenPx
 
     /// <summary>Evaluates any <see cref="DimenFunction"/> straight to pixels: <c>DimenPx.Of(DimenFunction.FSdp, 24)</c>.</summary>
     public static int Of(DimenFunction function, int value) => ToPx(function.Evaluate(value));
+
+    /// <summary>Same as <see cref="Of(DimenFunction, int)"/>, for decimal design values (<c>10.5</c>).</summary>
+    public static int Of(DimenFunction function, double value) => ToPx(function.Evaluate(value));
 }
 
 /// <summary>Live <see cref="IAppDimensContext"/> backed by a form's client area (pixels ÷ DPI scale = dp).</summary>

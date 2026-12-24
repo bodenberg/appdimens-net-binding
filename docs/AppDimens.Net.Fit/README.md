@@ -87,7 +87,9 @@ Rules are checked by priority group; inside a group the **first declared matchin
 3. **Orientation rules** — `Screen(Orientation, value)`
 4. otherwise the **base value**
 
-The chosen number is then scaled with the Fit kernel on the requested axis (or on `finalQualifierResolver`).
+The chosen number is then scaled with the [Fit kernel](#kernel-without-the-builder-tofitdp). The Fit factor always comes
+from the tighter side of the screen, so `Ftsdp()`, `Fthdp()`, `Ftwdp()` and `finalQualifierResolver` give the same
+number; they exist for symmetry with the other strategies.
 
 ## Modifiers
 
@@ -110,9 +112,8 @@ using AppDimens.Net.Common;
 
 var rules = 48.FitScaledDp().Screen(DpQualifier.SmallWidth, 600, 64);
 
-float onSmallestWidth = rules.Ftsdp();   // ambient context (pixels)
-float onHeight        = rules.Fthdp();
-float onWidth         = rules.Ftwdp();
+float px              = rules.Ftsdp();   // ambient context (pixels)
+float samePx          = rules.Fthdp();   // Fit ignores the axis: same value (Ftwdp too)
 
 var ctx = AppDimensAmbient.Require();
 float explicitSw = rules.Ftsdp(ctx);     // explicit context
@@ -133,6 +134,18 @@ float title = 20.FitScaledSp()
 ```
 
 ## Kernel without the builder: `ToFitDp`
+
+`base × min(shorter side / 300, longer side / 533)`: a "contain" factor, limited by the tighter side of the screen, the
+dual of [Fill](../AppDimens.Net.Fill/README.md) (`max`). Same formula as appdimens-kmp and appdimens-dynamic.
+
+| Call | Phone 360×800 | Tablet 800×1280 | Desktop 1280×800 |
+|------|--------------:|----------------:|-----------------:|
+| `16.ToFitDp(ctx)` | 19.2 | 38.4 | 38.4 |
+| `16.ToFillDp(ctx)` (Fill, for comparison) | 24 | 42.7 | 42.7 |
+| `16.Sdp()` (Scaled, for comparison) | 19.2 | 42.7 | 42.7 |
+
+> Up to 3.6.1 this kernel returned the same value as Scaled. Phones taller than 300:533 are unchanged; tablets, squarer
+> windows and desktops now get the smaller, correct value.
 
 ```csharp
 using AppDimens.Net;

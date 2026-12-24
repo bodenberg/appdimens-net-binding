@@ -73,7 +73,7 @@ Inherits / implements: `MarkupExtension`
 |-----------|-------------|
 | `DimenTarget As { get; set; }` | Forces the output type; `Auto` detects it from the property. |
 | `bool Live { get; set; }` | When true (default) the value is updated on window resize. |
-| `int Value { get; set; }` | Design value in dp (the number you would use on a 300dp-wide reference screen). |
+| `double Value { get; set; }` | Design value in dp (the number you would use on a 300dp-wide reference screen). |
 
 ### `DimenFunction` (enum)
 
@@ -131,6 +131,7 @@ Evaluates a `DimenFunction` against the ambient window context.
 
 | Signature | Description |
 |-----------|-------------|
+| `double Evaluate(this DimenFunction function, double v)` | Same as `Evaluate`, for decimal design values (`10.5`). |
 | `double Evaluate(this DimenFunction function, int v)` | Returns the scaled value in device-independent units (dp / DIP). |
 
 ### `DimenTarget` (enum)

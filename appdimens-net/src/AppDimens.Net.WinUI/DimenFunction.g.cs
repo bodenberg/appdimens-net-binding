@@ -2,6 +2,7 @@
 using AppDimens.Net.Code.Fluid;
 using AppDimens.Net.Code.Percent;
 using AppDimens.Net.Code.Scaled;
+using AppDimens.Net.Common;
 
 namespace AppDimens.Net.WinUI;
 
@@ -96,7 +97,10 @@ public enum DimenFunction
 public static class DimenFunctionExtensions
 {
     /// <summary>Returns the scaled value in device-independent units (dp / DIP).</summary>
-    public static double Evaluate(this DimenFunction function, int v) => function switch
+    public static double Evaluate(this DimenFunction function, int v) => function.Evaluate((double)v);
+
+    /// <summary>Same as <see cref="Evaluate(DimenFunction, int)"/>, for decimal design values (<c>10.5</c>).</summary>
+    public static double Evaluate(this DimenFunction function, double v) => function switch
     {
         DimenFunction.Sdp => v.Sdp(),
         DimenFunction.Sdpa => v.Sdpa(),
@@ -113,30 +117,30 @@ public static class DimenFunctionExtensions
         DimenFunction.Sem => v.Sem(),
         DimenFunction.Hem => v.Hem(),
         DimenFunction.Wem => v.Wem(),
-        DimenFunction.FSdp => v.FSdp(),
-        DimenFunction.FSdpa => v.FSdpa(),
-        DimenFunction.FSdpi => v.FSdpi(),
-        DimenFunction.FSdpia => v.FSdpia(),
-        DimenFunction.FHdp => v.FHdp(),
-        DimenFunction.FHdpa => v.FHdpa(),
-        DimenFunction.FHdpi => v.FHdpi(),
-        DimenFunction.FHdpia => v.FHdpia(),
-        DimenFunction.FWdp => v.FWdp(),
-        DimenFunction.FWdpa => v.FWdpa(),
-        DimenFunction.FWdpi => v.FWdpi(),
-        DimenFunction.FWdpia => v.FWdpia(),
-        DimenFunction.PSdp => v.PSdp(),
-        DimenFunction.PSdpa => v.PSdpa(),
-        DimenFunction.PSdpi => v.PSdpi(),
-        DimenFunction.PSdpia => v.PSdpia(),
-        DimenFunction.PHdp => v.PHdp(),
-        DimenFunction.PHdpa => v.PHdpa(),
-        DimenFunction.PHdpi => v.PHdpi(),
-        DimenFunction.PHdpia => v.PHdpia(),
-        DimenFunction.PWdp => v.PWdp(),
-        DimenFunction.PWdpa => v.PWdpa(),
-        DimenFunction.PWdpi => v.PWdpi(),
-        DimenFunction.PWdpia => v.PWdpia(),
+        DimenFunction.FSdp => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth),
+        DimenFunction.FSdpa => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth, applyAspectRatio: true),
+        DimenFunction.FSdpi => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth, ignoreMultiWindows: true),
+        DimenFunction.FSdpia => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth, ignoreMultiWindows: true, applyAspectRatio: true),
+        DimenFunction.FHdp => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Height),
+        DimenFunction.FHdpa => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Height, applyAspectRatio: true),
+        DimenFunction.FHdpi => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Height, ignoreMultiWindows: true),
+        DimenFunction.FHdpia => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Height, ignoreMultiWindows: true, applyAspectRatio: true),
+        DimenFunction.FWdp => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Width),
+        DimenFunction.FWdpa => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Width, applyAspectRatio: true),
+        DimenFunction.FWdpi => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true),
+        DimenFunction.FWdpia => v.ToFluidDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true, applyAspectRatio: true),
+        DimenFunction.PSdp => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth),
+        DimenFunction.PSdpa => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth, applyAspectRatio: true),
+        DimenFunction.PSdpi => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth, ignoreMultiWindows: true),
+        DimenFunction.PSdpia => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.SmallWidth, ignoreMultiWindows: true, applyAspectRatio: true),
+        DimenFunction.PHdp => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Height),
+        DimenFunction.PHdpa => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Height, applyAspectRatio: true),
+        DimenFunction.PHdpi => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Height, ignoreMultiWindows: true),
+        DimenFunction.PHdpia => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Height, ignoreMultiWindows: true, applyAspectRatio: true),
+        DimenFunction.PWdp => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Width),
+        DimenFunction.PWdpa => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Width, applyAspectRatio: true),
+        DimenFunction.PWdpi => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true),
+        DimenFunction.PWdpia => v.ToPercentDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true, applyAspectRatio: true),
         DimenFunction.SpaceW => v.SpaceWDp(AppDimensAmbient.Require()),
         DimenFunction.SpaceH => v.SpaceHDp(AppDimensAmbient.Require()),
         _ => throw new ArgumentOutOfRangeException(nameof(function), function, null),

@@ -13,6 +13,8 @@
 
 ### `DimenFit` (sealed class)
 
+Fit builder — conditional entries (priority 1 qualifier+mode, 2 mode-only, 3 qualifier+orientation, 4 orientation-only; first match wins); the chosen value then resolves through the Fit kernel (`DimenFitKernels`).
+
 **Methods**
 
 | Signature | Description |
@@ -45,7 +47,7 @@
 
 ### `DimenFitKernels` (static class)
 
-Fit strategy — breakpoint-style conditional entries (priority 1 qualifier+mode, 2 mode-only, 3 qualifier+orientation, 4 orientation-only; first match wins), then the chosen value resolves through the Scaled kernel. Parity with Kotlin `DimenFit` (`ftsdp / fthdp / ftwdp`).
+Fit strategy ("contain") — scales by the tighter side of the screen: `base × min(shorter / 300, longer / 533)`, the dual of Fill (which uses `max`). Like Fill, the factor does not depend on the qualifier / inverter; they only matter for API symmetry. Parity with Kotlin `toDynamicFitDp` (`ftsdp / fthdp / ftwdp`).
 
 **Methods**
 

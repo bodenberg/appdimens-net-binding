@@ -35,9 +35,21 @@ public static class DimenInterpolatedKernels
         float? customSensitivityK, IAppDimensContext? context)
     {
         var m = MetricsScopeHolder.Current ?? DimenMetrics.From(configuration);
+        var q = DimenCalculationPlumbing.EffectiveQualifier(qualifier, inverter,
+            configuration.IsLandscape, configuration.IsPortrait);
         if (DimenCalculationPlumbing.IsMultiWindowConstrained(configuration, ignoreMultiWindows, context))
             return baseValue;
-        var result = baseValue * m.InterpolatedScale;
+        var isDefaultSw = qualifier == DpQualifier.SmallWidth && inverter == Inverter.Default;
+        float result;
+        if (isDefaultSw)
+        {
+            result = baseValue * m.InterpolatedScale;
+        }
+        else
+        {
+            var linear = baseValue * DimenCalculationPlumbing.ReadScreenDp(configuration, q) * DimenCache.InvBaseRatio;
+            result = baseValue + (linear - baseValue) * 0.5f;
+        }
         if (applyAspectRatio)
             result *= m.AspectRatioMultiplier(customSensitivityK);
         return result;

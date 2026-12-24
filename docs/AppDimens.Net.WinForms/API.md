@@ -92,6 +92,7 @@ Evaluates a `DimenFunction` against the ambient window context.
 
 | Signature | Description |
 |-----------|-------------|
+| `double Evaluate(this DimenFunction function, double v)` | Same as `Evaluate`, for decimal design values (`10.5`). |
 | `double Evaluate(this DimenFunction function, int v)` | Returns the scaled value in device-independent units (dp / DIP). |
 
 ### `DimenPx` (static class)
@@ -105,6 +106,7 @@ Converts AppDimens dp values to Windows Forms units.
 | `static Padding Padding(double dp)` | Same dp value on all four sides, in pixels. |
 | `static Size Size(double widthDp, double heightDp)` | Width × height in pixels. |
 | `static float ToPt(double dp)` | dp → typographic points (1 dp = 1/96 inch = 0.75 pt). Use for `Font` sizes. |
+| `static int Of(DimenFunction function, double value)` | Same as `Of`, for decimal design values (`10.5`). |
 | `static int Of(DimenFunction function, int value)` | Evaluates any `DimenFunction` straight to pixels: `DimenPx.Of(DimenFunction.FSdp, 24)`. |
 | `static int ToPx(double dp)` | dp → physical pixels of the tracked form (rounded). |
 

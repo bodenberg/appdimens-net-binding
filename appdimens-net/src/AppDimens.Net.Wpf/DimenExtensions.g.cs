@@ -8,7 +8,7 @@ namespace AppDimens.Net.Wpf;
 public sealed class SdpExtension : DimenExtensionBase
 {
     public SdpExtension() { }
-    public SdpExtension(int value) { Value = value; }
+    public SdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Sdp;
 }
 
@@ -17,7 +17,7 @@ public sealed class SdpExtension : DimenExtensionBase
 public sealed class SdpaExtension : DimenExtensionBase
 {
     public SdpaExtension() { }
-    public SdpaExtension(int value) { Value = value; }
+    public SdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Sdpa;
 }
 
@@ -26,7 +26,7 @@ public sealed class SdpaExtension : DimenExtensionBase
 public sealed class SdpiExtension : DimenExtensionBase
 {
     public SdpiExtension() { }
-    public SdpiExtension(int value) { Value = value; }
+    public SdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Sdpi;
 }
 
@@ -35,7 +35,7 @@ public sealed class SdpiExtension : DimenExtensionBase
 public sealed class SdpiaExtension : DimenExtensionBase
 {
     public SdpiaExtension() { }
-    public SdpiaExtension(int value) { Value = value; }
+    public SdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Sdpia;
 }
 
@@ -44,7 +44,7 @@ public sealed class SdpiaExtension : DimenExtensionBase
 public sealed class HdpExtension : DimenExtensionBase
 {
     public HdpExtension() { }
-    public HdpExtension(int value) { Value = value; }
+    public HdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Hdp;
 }
 
@@ -53,7 +53,7 @@ public sealed class HdpExtension : DimenExtensionBase
 public sealed class HdpaExtension : DimenExtensionBase
 {
     public HdpaExtension() { }
-    public HdpaExtension(int value) { Value = value; }
+    public HdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Hdpa;
 }
 
@@ -62,7 +62,7 @@ public sealed class HdpaExtension : DimenExtensionBase
 public sealed class HdpiExtension : DimenExtensionBase
 {
     public HdpiExtension() { }
-    public HdpiExtension(int value) { Value = value; }
+    public HdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Hdpi;
 }
 
@@ -71,7 +71,7 @@ public sealed class HdpiExtension : DimenExtensionBase
 public sealed class WdpExtension : DimenExtensionBase
 {
     public WdpExtension() { }
-    public WdpExtension(int value) { Value = value; }
+    public WdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Wdp;
 }
 
@@ -80,7 +80,7 @@ public sealed class WdpExtension : DimenExtensionBase
 public sealed class WdpaExtension : DimenExtensionBase
 {
     public WdpaExtension() { }
-    public WdpaExtension(int value) { Value = value; }
+    public WdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Wdpa;
 }
 
@@ -89,7 +89,7 @@ public sealed class WdpaExtension : DimenExtensionBase
 public sealed class WdpiExtension : DimenExtensionBase
 {
     public WdpiExtension() { }
-    public WdpiExtension(int value) { Value = value; }
+    public WdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Wdpi;
 }
 
@@ -98,7 +98,7 @@ public sealed class WdpiExtension : DimenExtensionBase
 public sealed class SspExtension : DimenExtensionBase
 {
     public SspExtension() { }
-    public SspExtension(int value) { Value = value; }
+    public SspExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Ssp;
 }
 
@@ -107,7 +107,7 @@ public sealed class SspExtension : DimenExtensionBase
 public sealed class SspaExtension : DimenExtensionBase
 {
     public SspaExtension() { }
-    public SspaExtension(int value) { Value = value; }
+    public SspaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Sspa;
 }
 
@@ -116,7 +116,7 @@ public sealed class SspaExtension : DimenExtensionBase
 public sealed class SemExtension : DimenExtensionBase
 {
     public SemExtension() { }
-    public SemExtension(int value) { Value = value; }
+    public SemExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Sem;
 }
 
@@ -125,7 +125,7 @@ public sealed class SemExtension : DimenExtensionBase
 public sealed class HemExtension : DimenExtensionBase
 {
     public HemExtension() { }
-    public HemExtension(int value) { Value = value; }
+    public HemExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Hem;
 }
 
@@ -134,7 +134,7 @@ public sealed class HemExtension : DimenExtensionBase
 public sealed class WemExtension : DimenExtensionBase
 {
     public WemExtension() { }
-    public WemExtension(int value) { Value = value; }
+    public WemExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.Wem;
 }
 
@@ -143,7 +143,7 @@ public sealed class WemExtension : DimenExtensionBase
 public sealed class FSdpExtension : DimenExtensionBase
 {
     public FSdpExtension() { }
-    public FSdpExtension(int value) { Value = value; }
+    public FSdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FSdp;
 }
 
@@ -152,7 +152,7 @@ public sealed class FSdpExtension : DimenExtensionBase
 public sealed class FSdpaExtension : DimenExtensionBase
 {
     public FSdpaExtension() { }
-    public FSdpaExtension(int value) { Value = value; }
+    public FSdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FSdpa;
 }
 
@@ -161,7 +161,7 @@ public sealed class FSdpaExtension : DimenExtensionBase
 public sealed class FSdpiExtension : DimenExtensionBase
 {
     public FSdpiExtension() { }
-    public FSdpiExtension(int value) { Value = value; }
+    public FSdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FSdpi;
 }
 
@@ -170,7 +170,7 @@ public sealed class FSdpiExtension : DimenExtensionBase
 public sealed class FSdpiaExtension : DimenExtensionBase
 {
     public FSdpiaExtension() { }
-    public FSdpiaExtension(int value) { Value = value; }
+    public FSdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FSdpia;
 }
 
@@ -179,7 +179,7 @@ public sealed class FSdpiaExtension : DimenExtensionBase
 public sealed class FHdpExtension : DimenExtensionBase
 {
     public FHdpExtension() { }
-    public FHdpExtension(int value) { Value = value; }
+    public FHdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FHdp;
 }
 
@@ -188,7 +188,7 @@ public sealed class FHdpExtension : DimenExtensionBase
 public sealed class FHdpaExtension : DimenExtensionBase
 {
     public FHdpaExtension() { }
-    public FHdpaExtension(int value) { Value = value; }
+    public FHdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FHdpa;
 }
 
@@ -197,7 +197,7 @@ public sealed class FHdpaExtension : DimenExtensionBase
 public sealed class FHdpiExtension : DimenExtensionBase
 {
     public FHdpiExtension() { }
-    public FHdpiExtension(int value) { Value = value; }
+    public FHdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FHdpi;
 }
 
@@ -206,7 +206,7 @@ public sealed class FHdpiExtension : DimenExtensionBase
 public sealed class FHdpiaExtension : DimenExtensionBase
 {
     public FHdpiaExtension() { }
-    public FHdpiaExtension(int value) { Value = value; }
+    public FHdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FHdpia;
 }
 
@@ -215,7 +215,7 @@ public sealed class FHdpiaExtension : DimenExtensionBase
 public sealed class FWdpExtension : DimenExtensionBase
 {
     public FWdpExtension() { }
-    public FWdpExtension(int value) { Value = value; }
+    public FWdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FWdp;
 }
 
@@ -224,7 +224,7 @@ public sealed class FWdpExtension : DimenExtensionBase
 public sealed class FWdpaExtension : DimenExtensionBase
 {
     public FWdpaExtension() { }
-    public FWdpaExtension(int value) { Value = value; }
+    public FWdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FWdpa;
 }
 
@@ -233,7 +233,7 @@ public sealed class FWdpaExtension : DimenExtensionBase
 public sealed class FWdpiExtension : DimenExtensionBase
 {
     public FWdpiExtension() { }
-    public FWdpiExtension(int value) { Value = value; }
+    public FWdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FWdpi;
 }
 
@@ -242,7 +242,7 @@ public sealed class FWdpiExtension : DimenExtensionBase
 public sealed class FWdpiaExtension : DimenExtensionBase
 {
     public FWdpiaExtension() { }
-    public FWdpiaExtension(int value) { Value = value; }
+    public FWdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.FWdpia;
 }
 
@@ -251,7 +251,7 @@ public sealed class FWdpiaExtension : DimenExtensionBase
 public sealed class PSdpExtension : DimenExtensionBase
 {
     public PSdpExtension() { }
-    public PSdpExtension(int value) { Value = value; }
+    public PSdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PSdp;
 }
 
@@ -260,7 +260,7 @@ public sealed class PSdpExtension : DimenExtensionBase
 public sealed class PSdpaExtension : DimenExtensionBase
 {
     public PSdpaExtension() { }
-    public PSdpaExtension(int value) { Value = value; }
+    public PSdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PSdpa;
 }
 
@@ -269,7 +269,7 @@ public sealed class PSdpaExtension : DimenExtensionBase
 public sealed class PSdpiExtension : DimenExtensionBase
 {
     public PSdpiExtension() { }
-    public PSdpiExtension(int value) { Value = value; }
+    public PSdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PSdpi;
 }
 
@@ -278,7 +278,7 @@ public sealed class PSdpiExtension : DimenExtensionBase
 public sealed class PSdpiaExtension : DimenExtensionBase
 {
     public PSdpiaExtension() { }
-    public PSdpiaExtension(int value) { Value = value; }
+    public PSdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PSdpia;
 }
 
@@ -287,7 +287,7 @@ public sealed class PSdpiaExtension : DimenExtensionBase
 public sealed class PHdpExtension : DimenExtensionBase
 {
     public PHdpExtension() { }
-    public PHdpExtension(int value) { Value = value; }
+    public PHdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PHdp;
 }
 
@@ -296,7 +296,7 @@ public sealed class PHdpExtension : DimenExtensionBase
 public sealed class PHdpaExtension : DimenExtensionBase
 {
     public PHdpaExtension() { }
-    public PHdpaExtension(int value) { Value = value; }
+    public PHdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PHdpa;
 }
 
@@ -305,7 +305,7 @@ public sealed class PHdpaExtension : DimenExtensionBase
 public sealed class PHdpiExtension : DimenExtensionBase
 {
     public PHdpiExtension() { }
-    public PHdpiExtension(int value) { Value = value; }
+    public PHdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PHdpi;
 }
 
@@ -314,7 +314,7 @@ public sealed class PHdpiExtension : DimenExtensionBase
 public sealed class PHdpiaExtension : DimenExtensionBase
 {
     public PHdpiaExtension() { }
-    public PHdpiaExtension(int value) { Value = value; }
+    public PHdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PHdpia;
 }
 
@@ -323,7 +323,7 @@ public sealed class PHdpiaExtension : DimenExtensionBase
 public sealed class PWdpExtension : DimenExtensionBase
 {
     public PWdpExtension() { }
-    public PWdpExtension(int value) { Value = value; }
+    public PWdpExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PWdp;
 }
 
@@ -332,7 +332,7 @@ public sealed class PWdpExtension : DimenExtensionBase
 public sealed class PWdpaExtension : DimenExtensionBase
 {
     public PWdpaExtension() { }
-    public PWdpaExtension(int value) { Value = value; }
+    public PWdpaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PWdpa;
 }
 
@@ -341,7 +341,7 @@ public sealed class PWdpaExtension : DimenExtensionBase
 public sealed class PWdpiExtension : DimenExtensionBase
 {
     public PWdpiExtension() { }
-    public PWdpiExtension(int value) { Value = value; }
+    public PWdpiExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PWdpi;
 }
 
@@ -350,7 +350,7 @@ public sealed class PWdpiExtension : DimenExtensionBase
 public sealed class PWdpiaExtension : DimenExtensionBase
 {
     public PWdpiaExtension() { }
-    public PWdpiaExtension(int value) { Value = value; }
+    public PWdpiaExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.PWdpia;
 }
 
@@ -359,7 +359,7 @@ public sealed class PWdpiaExtension : DimenExtensionBase
 public sealed class SpaceWExtension : DimenExtensionBase
 {
     public SpaceWExtension() { }
-    public SpaceWExtension(int value) { Value = value; }
+    public SpaceWExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.SpaceW;
 }
 
@@ -368,6 +368,6 @@ public sealed class SpaceWExtension : DimenExtensionBase
 public sealed class SpaceHExtension : DimenExtensionBase
 {
     public SpaceHExtension() { }
-    public SpaceHExtension(int value) { Value = value; }
+    public SpaceHExtension(double value) { Value = value; }
     protected override DimenFunction Function => DimenFunction.SpaceH;
 }

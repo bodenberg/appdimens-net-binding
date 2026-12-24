@@ -45,7 +45,7 @@ protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs ar
 </Page>
 ```
 
-WinUI markup extensions need `Value=`. `Thickness`, `CornerRadius` and `GridLength` are converted automatically.
+WinUI markup extensions need `Value=`; decimals are accepted (`{ad:Sdp Value=10.5}`). `Thickness`, `CornerRadius` and `GridLength` are converted automatically.
 Before `Initialize` runs, values are used unscaled (no crash in the designer).
 
 ## Step 4 — C#
