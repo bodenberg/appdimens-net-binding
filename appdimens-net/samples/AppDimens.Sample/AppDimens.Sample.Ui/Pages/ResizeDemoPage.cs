@@ -95,13 +95,12 @@ public class ResizeDemoPage : ContentPage
         {
             var ctx = Ctx();
             var density = Math.Max(ctx.Density, 0.01f);
-            var fontDiv = density * Math.Max(ctx.Configuration.FontScale, 0.01f);
             var boxPx = (float)(_box.Width > 0 ? _box.Width : _boxWidth) * density;
             var innerPx = Math.Max(boxPx - 16f * density, density);
 
-            var spPx = DimenResize.AutoResizeTextPx("Headline that must fit", innerPx,
+            var sp = DimenResize.AutoResizeTextPx("Headline that must fit", innerPx,
                 12, 28, 1, maxLines: 2, ctx: ctx);
-            _textLabel.FontSize = Math.Clamp(spPx / fontDiv, 12, 28);
+            _textLabel.FontSize = Math.Max(sp, 12);
 
             var sq = DimenResize.AutoResizeSquarePx(boxPx, 140f * density, 24, 96, 4, ctx);
             _square.WidthRequest = sq;

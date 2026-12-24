@@ -3,6 +3,7 @@ using AppDimens.Net.Common;
 using AppDimens.Net.Code.Resize;
 using AppDimens.Net.Code.Units;
 using AppDimens.Net.Core;
+using AppDimens.Net.Testing;
 using Xunit;
 
 namespace AppDimens.Net.Tests;
@@ -72,23 +73,43 @@ public class ResizeAndUnitsTests
 
     [Theory]
     [InlineData(25.4f)]
+    [InlineData(4f)]
     public void Physical_units_are_consistent(float mmValue)
     {
-        var ctx = Fx.Phone();
-        // KMP parity quirk preserved verbatim: inch conversions also divide by
-        // MM_TO_INCH_FACTOR, so ToDpFromInch(v) == ToDpFromMm(v) numerically.
+        var ctx = Fx.Tablet(); // font scale 1.3
         var dpFromMm = DimenPhysicalUnits.ToDpFromMm(mmValue, ctx);
-        var dpFromInch = DimenPhysicalUnits.ToDpFromInch(mmValue, ctx);
-        Assert.Equal(dpFromMm, dpFromInch);
+        Assert.Equal(dpFromMm, DimenPhysicalUnits.ToDpFromInch(mmValue / 25.4f, ctx), 4);
+        Assert.Equal(160f, DimenPhysicalUnits.ToDpFromInch(1f, ctx));
+        Assert.Equal(160f * ctx.Density, DimenPhysicalUnits.ToPxFromInch(1f, ctx));
+        Assert.Equal(160f / 1.3f, DimenPhysicalUnits.ToSpFromInch(1f, ctx), 4);
 
         // px == dp * density
         Assert.Equal(dpFromMm * ctx.Density, DimenPhysicalUnits.ToPxFromMm(mmValue, ctx));
 
         // sp divides by density*fontScale
         var sp = DimenPhysicalUnits.ToSpFromMm(mmValue, ctx);
-        Assert.Equal(dpFromMm / Math.Max(ctx.Configuration.FontScale, 0.01f), sp);
+        Assert.Equal(dpFromMm / ctx.Configuration.FontScale, sp, 4);
 
         Assert.Equal(DimenPhysicalUnits.ToDpFromCm(1f, ctx), DimenPhysicalUnits.ToDpFromMm(10f, ctx));
         Assert.Equal(dpFromMm / 2f, DimenPhysicalUnits.RadiusFromDiameter(mmValue, UnitType.Mm, ctx));
+        Assert.Equal(dpFromMm / 2f, DimenPhysicalUnits.RadiusFromCircumference(mmValue * MathF.PI, UnitType.Mm, ctx), 4);
+    }
+
+    [Fact]
+    public void Resized_text_follows_the_font_scale_and_still_fits()
+    {
+        FakeAppDimensContext Ctx(float fontScale) => new(new ScreenConfiguration(360, 740, 360, 320, fontScale,
+            ScreenConfiguration.OrientationPortrait, 0));
+        float Size(float boxPx, float fontScale, string text = "0123456789") =>
+            DimenResize.AutoResizeTextPx(text, boxPx, minSp: 10, maxSp: 20, stepSp: 1, maxLines: 1, ctx: Ctx(fontScale));
+
+        Assert.Equal(20f, Size(10_000, 1f));
+        Assert.Equal(30f, Size(10_000, 1.5f));                        // room to spare: grows with the setting
+        const float width = 160f;                                     // 10 characters × 0.55 × density 2 = 11 px per sp
+        Assert.Equal(14f, Size(width, 1f));
+        Assert.InRange(Size(width, 1.3f) * 11f, 1f, width);           // tight box: as drawn it still fits
+        Assert.Equal(15f, Size(width, 1.5f, text: ""));               // nothing to fit: the minimum, in sp like the rest
+        Assert.Equal(16f * 2f * 1.5f, DimenResize.ResolveFixed(16f, asSp: true, Ctx(1.5f)));
+        Assert.Equal(16f * 2f, DimenResize.ResolveFixed(16f, asSp: false, Ctx(1.5f)));
     }
 }

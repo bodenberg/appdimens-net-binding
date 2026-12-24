@@ -50,7 +50,7 @@ Inherits / implements: `IAppDimensContext`, `IDisposable`
 | `bool IsInMultiWindowMode { get; }` |  |
 | `float Density { get; }` |  |
 | `float Xdpi { get; }` |  |
-| `static double FontScaleOverride { get; set; }` | Optional global font-scale override (platform adapters may refine). |
+| `static double FontScaleOverride { get; set; }` | Font scale that `Ssp()` applies, 1 by default because MAUI already multiplies `FontSize` by the system setting. Set another value only for text with `FontAutoScalingEnabled="False"`, or it is applied twice. |
 
 **Methods**
 

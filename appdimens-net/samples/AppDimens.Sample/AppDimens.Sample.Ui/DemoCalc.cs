@@ -113,12 +113,9 @@ public static class DemoCalc
         bool ar = false, bool imw = false) =>
         v.Dp(s, ctx, DpQualifier.Width, Inverter.Default, imw, ar);
 
-    /// <summary>sp for the strategy — px scaled then converted back through density·fontScale.</summary>
-    public static float Sp(this int v, DemoCalcStrategy s, IAppDimensContext ctx)
-    {
-        var px = v.Dp(s, ctx) * ctx.Density;
-        return px / Math.Max(ctx.Density * Math.Max(ctx.Configuration.FontScale, 0.01f), 0.01f);
-    }
+    /// <summary>Text size for the strategy: the scaled dp times the font scale of the context.</summary>
+    public static float Sp(this int v, DemoCalcStrategy s, IAppDimensContext ctx) =>
+        v.Dp(s, ctx) * TextScale.Of(ctx);
 
     /// <summary>
     /// §4 DimenScaled-style builder chain per strategy:

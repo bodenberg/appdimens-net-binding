@@ -32,6 +32,8 @@ float sidebar = 200.Wdp();  // follows the window width
 float title   = 22.Ssp();   // text size
 ```
 
+📋 **Updating?** Read the [changelog](CHANGELOG.md): text size, orientation names and inches gave wrong results before.
+
 📘 **New here?** Read the [Beginner's guide](DOCUMENTATION/GUIDE-FOR-BEGINNERS.md) — step by step for each framework.
 
 ---
@@ -40,7 +42,7 @@ float title   = 22.Ssp();   // text size
 
 | NuGet package | What it gives you |
 |---|---|
-| `AppDimens.Net` | Core + **Scaled** strategy (`Sdp/Sdpa/Hdp/Wdp/Ssp`, inverters, facilitators), cache, `HostDimensScope`, `FakeAppDimensContext` |
+| `AppDimens.Net` | Core + **Scaled** strategy (`Sdp/Sdpa/Hdp/Wdp/Ssp/Sem`, inverters, facilitators), cache, `HostDimensScope`, `FakeAppDimensContext` |
 | `AppDimens.Net.Percent` | Percent (`PSdp`, `SpaceWDp`…) |
 | `AppDimens.Net.Power` | Power (`PWSdp`) |
 | `AppDimens.Net.Auto` | Auto (`ASdp`) |

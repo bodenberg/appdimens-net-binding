@@ -98,10 +98,15 @@ All calls return `float` **dp** (device-independent units): use them directly fo
 | `a` | adds the **aspect-ratio** correction (very tall/wide screens) | `16.ASdpa()` |
 | `i` | **ignores multi-window / split-screen** shrinking | `16.ASdpi()` |
 | `ia` | both | `16.ASdpia()` |
-| `Px` | same value in **physical pixels** (needs a context) | `16.ASdpPx(ctx)` |
+| `Px` | same value in **physical pixels** | `16.ASdpPx(ctx)` |
 
 Every axis has every suffix: `ASdp`, `ASdpa`, `ASdpi`, `ASdpia`, `AHdp`, `AHdpa`, `AHdpi`, `AHdpia`,
 `AWdp`, `AWdpa`, `AWdpi`, `AWdpia`, and the `Px` forms `ASdpPx`, `ASdpaPx`, `ASdpiPx`, `ASdpiaPx` (same for `H`/`W`).
+
+Text: `ASsp`, `AHsp`, `AWsp` multiply by the font scale of the context, `ASem`, `AHem`, `AWem` do not. Another axis in
+one orientation: `ASdpPh`, `ASdpLh`, `ASdpPw`, `ASdpLw`, `AHdpLw`, `AHdpPw`, `AWdpLh`, `AWdpPh`
+([how to read them](../AppDimens.Net/README.md#orientation-inverters)). They take the same suffixes, whole or decimal values,
+and an optional context.
 
 ```csharp
 using AppDimens.Net;

@@ -37,7 +37,7 @@ Box sizes are given in **pixels**; min / max / step are given in **sp** (text) o
 returned **in that same unit** (the largest candidate of your range that fits).
 
 > ⚠️ Despite the `Px` suffix (kept for parity with the Kotlin API), `AutoResizeTextPx` returns **sp** and
-> `AutoResizeSquarePx` returns **dp**. The only exception: empty text returns `minSp × density`.
+> `AutoResizeSquarePx` returns **dp**. The text size includes the font scale of the context, like `Ssp()`, and still fits.
 
 ## Install
 

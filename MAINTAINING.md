@@ -39,6 +39,10 @@ Responsive-dimension ecosystem for .NET. **26 NuGet packages**, all versioned in
   registry and re-applies values on resize. Unhook window events on the window's own UI thread (Dispatcher/DispatcherQueue).
 - **WinUI projects** reference `Microsoft.WindowsAppSDK` with `ExcludeAssets="build;buildTransitive"` (PRI/AppX tasks need
   Visual Studio's MSBuild; libraries only need the reference assemblies).
+- **Changelog**: `appdimens-net/CHANGELOG.md`; add to *Unreleased* whatever changes a result or the API, and name the version on release.
+- **Conformance**: `appdimens-net/scripts/conformance.sh` answers the shared cases of the AppDimens family (kit in the hub,
+  pinned by `KIT_COMMIT`; adapter in `tests/conformance`). It must stay at 0 failed and 0 not supported.
+- **Short names** of AppDimens.Net: `appdimens-net/scripts/generate-short-names.py` writes every `ShortNames.g.cs`.
 - **Generated code**: `scripts/generate-desktop-api.py` in each family regenerates `DimenFunction`, markup extensions and int
   extensions — edit the script, not the `*.g.cs`/`DimenFunction.cs` output.
 
@@ -64,7 +68,7 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 
 ## CI / Release
 
-- `ci.yml` (push/PR to main + manual): SDPS tests/pack, AppDimens.Net tests/pack, Windows desktop tests + WinUI build,
+- `ci.yml` (push to main, every PR, manual): SDPS tests/pack, AppDimens.Net tests/pack, AppDimens.Net conformance, Windows desktop tests + WinUI build,
   bindings matrix net8/9/10-android (verifies the versioned AARs; does not re-download them).
 - `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 26 packages** into the
   `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org with `NUGET_API_KEY`; `commit_packages=true` commits

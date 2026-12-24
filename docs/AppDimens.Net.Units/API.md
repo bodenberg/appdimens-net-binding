@@ -13,13 +13,14 @@
 
 ### `DimenPhysicalUnits` (static class)
 
-Physical units (mm / cm / inch) — approximate real-world size on screen, density-based. Bit-parity with the Kotlin `DimenPhysicalUnits`.
+Physical units (mm / cm / inch) — approximate real-world size on screen, density-based: `mm / 25.4 = cm / 2.54 = inches`, `dp = inches × ppi / density`.
 
 **Methods**
 
 | Signature | Description |
 |-----------|-------------|
-| `static float RadiusFromDiameter(float diameter, UnitType unitType, IAppDimensContext ctx = null)` |  |
+| `static float RadiusFromCircumference(float circumference, UnitType unitType, IAppDimensContext ctx = null)` | Radius in dp of a circle with this circumference. |
+| `static float RadiusFromDiameter(float diameter, UnitType unitType, IAppDimensContext ctx = null)` | Radius in dp of a circle with this diameter. |
 | `static float ToDpFromCm(float cm, IAppDimensContext ctx = null)` |  |
 | `static float ToDpFromInch(float inch, IAppDimensContext ctx = null)` |  |
 | `static float ToDpFromMm(float mm, IAppDimensContext ctx = null)` |  |

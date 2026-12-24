@@ -26,7 +26,10 @@ public class HostDimensScope : IAppDimensContext, IDisposable
 
     public virtual UiModeType UiModeType => UiModeType.Normal;
 
-    /// <summary>Text scale applied to <c>Ssp</c>-family values (1.0 = system default).</summary>
+    /// <summary>
+    /// Font scale that <c>Ssp()</c> applies (1 = normal text), used from the next <see cref="Update"/> on. Leave it at 1
+    /// where the toolkit already scales text, as WinUI 3 does; see <see cref="TextScale"/>.
+    /// </summary>
     public float FontScale { get; set; } = 1f;
 
     /// <summary>

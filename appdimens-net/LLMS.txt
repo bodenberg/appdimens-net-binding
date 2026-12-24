@@ -38,8 +38,12 @@ scope.Update(widthDp: 1280, heightDp: 720, density: 1.5);   // from your resize 
 
 - `float Sdp(this int v)` smallest width · `Hdp` height · `Wdp` width; suffix `a` aspect ratio, `i` ignore multi-window,
   `ia` both, `Px` pixels (`SdpPx`, `HdpaPx(ctx)`…). Doubles: `12.5.Sdp()`.
-- Text: `Ssp`, `Sspa`, `Sspi`, `Sspia`, `Hsp`, `Hspa`, `Wsp`, `Wspa` (font-scale aware); `Sem`, `Hem`, `Wem` (ignore font scale).
-- Inverters (need ctx): `SdpPh`, `SdpLw`, `SdpLh`, `SdpPw`, `HdpLw(a/i/ia)`, `WdpLh(a/i/ia)`; options `ar`, `imw`, `k`.
+- Text: `Ssp`, `Hsp`, `Wsp` = scaled dp × font scale of the context; `Sem`, `Hem`, `Wem` ignore it. The scale is applied once:
+  leave the context at 1 in MAUI and WinUI 3 (they multiply FontSize themselves); set `HostDimensScope.FontScale` in WPF/WinForms.
+- Orientation tokens, first letter = orientation in which it acts, second = axis then read: `SdpPh`, `SdpLh`, `SdpPw`, `SdpLw`,
+  `HdpLw`, `HdpPw`, `WdpLh`, `WdpPh`.
+- Every short name exists for every strategy: `{P}{S|H|W}{dp|sp|em}{token}{a|i|ia}[Px]`, for int and double, ambient or ctx
+  (`16.PWHdpLwia(ctx)`, `14.FSsp()`, `12.5.SdpPhaPx()`).
 - Facilitators (need ctx): `SdpRotate(ctx, value, orientation)`, `SdpRotateRaw`, `SdpMode(ctx, value, UiModeType)`,
   `SdpModeRaw`, `SdpQualifier(ctx, DpQualifier, threshold, alternate)`, `SdpQualifierRaw`,
   `SdpScreen(ctx, uiMode, qualifier, threshold, orientation, value)`; `HdpRotate/HdpMode`, `WdpRotate/WdpMode`.
@@ -59,7 +63,7 @@ scope.Update(widthDp: 1280, heightDp: 720, density: 1.5);   // from your resize 
 
 ## Strategy packages (uniform shape, namespace AppDimens.Net.Code.<Name>)
 
-`{P}Sdp/Sdpa/Sdpi/Sdpia`, `{P}Hdp…`, `{P}Wdp…` (ambient or ctx), `{P}SdpPx(ctx)…`,
+All the short names above with the prefix `{P}` (`FTSdp` for Fit),
 `{P}SdpCustom(qualifier, inverter, imw, ar, k)`, `{P}SdpRotateRaw(ctx, raw, orientation)`, static `Dimen<Name>.{P}Sdp(ctx, v)`,
 `Dimen<Name>.WarmupCache(ctx)`, kernel `v.To<Name>Dp(ctx, qualifier, inverter, imw, ar, k)` / `To<Name>Px`.
 
@@ -80,9 +84,9 @@ scope.Update(widthDp: 1280, heightDp: 720, density: 1.5);   // from your resize 
   .Screen(Orientation, v).Ftsdp()` — factor `min(shorter/300, longer/533)` (16 → 19.2 / 38.4), axis-independent; returns PIXELS (dp × density); priority: UI-mode rules > qualifier rules >
   orientation rules, first declared match wins; `Fthdp`, `Ftwdp`, `ResolveAll(ctx)`.
 - Resize (AppDimens.Net.Code.Resize): `DimenResize.AutoResizeTextPx(text, boxWidthPx, minSp, maxSp, stepSp, maxLines, ctx)`
-  returns the chosen size in **sp** (unit of the range); `AutoResizeSquarePx(boxWpx, boxHpx, minDp, maxDp, stepDp, ctx)`
+  returns the chosen size in **sp** × font scale of the context; `AutoResizeSquarePx(boxWpx, boxHpx, minDp, maxDp, stepDp, ctx)`
   returns **dp**; `InnerMaxDimensionsPx`, `ResizeRangePx(min,max,step).ResolveFitting(fits)` (≤4096 steps, binary search).
-- Units (AppDimens.Net.Code.Units): `DimenPhysicalUnits.ToDpFromMm/Cm/Inch`, `ToPxFrom*`, `ToSpFrom*`, `RadiusFromDiameter(d, UnitType)`.
+- Units (AppDimens.Net.Code.Units): `DimenPhysicalUnits.ToDpFromMm/Cm/Inch`, `ToPxFrom*`, `ToSpFrom*`, `RadiusFromDiameter(d, UnitType)`, `RadiusFromCircumference(c, UnitType)`.
 - Custom (AppDimens.Net.Custom): simplest form: one line of typed C#, e.g. `CustomScaleStrategy.Create(s => s.Clamp(s.Width / 360f, 0.85f, 1.8f))` (factor) or `ScalingStrategy.Formula(s => s.Base * s.Pow(s.Sw / 360f, 0.8f))` (final value); as text for JSON: `ScalingStrategy.Formula("base * pow(sw / 360, 0.8)")`, `16.Cdp("…")`. Full form: `ScalingStrategy.Define(id, b => { b.SetReference(360, 640); b.Curve = ScalingCurve.Power(0.8f); b.Clamp(0.85f, 1.6f); b.On(DeviceClass.Tablet, r => …); })`,
   free-form `ScalingCurve.Expression("pow(ratio, 0.8) * (tablet ? 0.9 : 1)")` and `b.SetFormula("base * pow(sw / 360, 0.7) + 2")`, JSON `ScalingStrategies.LoadJson` (cross-platform format),
   `16.Cdp(brand)` (dp), `CdpPx`, `14.Csp(brand)` (sp units), `CspDp`, `CspPx`, `ScalingStrategies.Default`, `CustomDimens.Use(brand)`, presets `CustomPresets.*`. Guides: docs/AppDimens.Net.Custom/ (README, quick-start, code-formulas, text-formulas, configuration, json, api-reference, performance, cookbook, troubleshooting); agent reference: skills/appdimens-net/custom.md.
@@ -105,4 +109,5 @@ scope.Update(widthDp: 1280, heightDp: 720, density: 1.5);   // from your resize 
 - Fast lanes (`DimenCache.ResolveSdpDp/Hdp/Wdp(+Px)`) are allocation-free and bitwise-equal to the full cached path.
 - Resize changes invalidate automatically via the event watcher — no manual cache clearing.
 - Custom sensitivity-K values are never cached.
-- Formulas are bit-for-bit ports of appdimens-kmp (golden values in DOCUMENTATION/PARITY.md).
+- Formulas are bit-for-bit ports of appdimens-kmp (golden values in DOCUMENTATION/PARITY.md)
+  and pass the 15,347 shared cases of github.com/bodenberg/appdimens/conformance (scripts/conformance.sh).

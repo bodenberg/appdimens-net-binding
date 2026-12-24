@@ -1,6 +1,9 @@
 # Parity report — AppDimens .NET vs KMP/Dynamic
 
-Verified numerically by `tests/AppDimens.Net.Tests` (48 tests, green) and in
+The shared standard of the family is the [conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance):
+`scripts/conformance.sh` runs its 15,347 cases and CI requires all of them to pass. The table below is a readable sample.
+
+Also verified by `tests/AppDimens.Net.Tests` and in
 browser by `samples/AppDimens.WebDemo` (21/21).
 
 ## Golden values (w=360 h=740 sw=360 dpi=420 fs=1.0)

@@ -146,7 +146,7 @@ AppDimensWinForms.Apply(this, () =>          // runs now + after every resize
 | Something that follows the **height** (headers, toolbars) | `48.Hdp()` | |
 | Something that follows the **width** (side menus, banners) | `100.Wdp()` | |
 | A size that ignores split-screen/multi-window shrinking | `24.Sdpi()` | |
-| **Text** | `16.Ssp()` | respects the system font scale |
+| **Text** | `16.Ssp()` | grows with the font scale ([who applies it](../../docs/AppDimens.Net/README.md#text-ssp-sem-and-font-scale)) |
 | Text that ignores the font-scale setting | `16.Sem()` | |
 | Gentle growth on huge screens | `24.FSdp()` | `using AppDimens.Net.Code.Fluid;` |
 | Percentage-based | `24.PSdp()` / `50.SpaceWDp(ctx)` | `using AppDimens.Net.Code.Percent;` |
@@ -169,7 +169,7 @@ Every call returns a plain `float` in device-independent units — use it for `P
 
 ## 7. Other strategies
 
-Each satellite package exposes the same shape: `{P}Sdp`, `{P}Sdpa`, `{P}Hdp`, `{P}Wdp`, `{P}Sdpi(a)` plus a
+Each satellite package exposes the same shape: `{P}Sdp`, `{P}Sdpa`, `{P}Hdp`, `{P}Wdp`, `{P}Sdpi(a)`, `{P}Ssp` for text, plus a
 generic `To{X}Dp(value, ctx, qualifier, inverter…)`:
 
 ```csharp

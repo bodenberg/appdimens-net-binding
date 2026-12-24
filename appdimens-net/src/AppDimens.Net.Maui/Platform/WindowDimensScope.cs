@@ -37,7 +37,10 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
 
     public UiModeType UiModeType => UiModeType.Normal;
 
-    /// <summary>Optional global font-scale override (platform adapters may refine).</summary>
+    /// <summary>
+    /// Font scale that <c>Ssp()</c> applies, 1 by default because MAUI already multiplies <c>FontSize</c> by the
+    /// system setting. Set another value only for text with <c>FontAutoScalingEnabled="False"</c>, or it is applied twice.
+    /// </summary>
     public static double FontScaleOverride { get; set; } = 1.0;
 
     internal static bool HeuristicMultiWindow(ScreenConfiguration cfg)

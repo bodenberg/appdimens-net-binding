@@ -131,7 +131,18 @@ float wText   = 18.Wem();    // width axis, no font scale
 ```
 
 With a context: `14.Ssp(ctx)`, `14.Sspi(ctx)`, `14.Sspia(ctx)`, `18.Hsp(ctx)`, `18.Hspa(ctx)`, `18.Wsp(ctx)`, `18.Wspa(ctx)`.
-On desktop the font scale comes from `HostDimensScope.FontScale` (default 1.0).
+
+The font scale must be applied **once**, and who applies it depends on the toolkit:
+
+| Toolkit | Multiplies `FontSize` by itself? | Font scale of the context |
+|---|---|---|
+| MAUI | yes (`FontAutoScalingEnabled`, on by default) | leave 1 (`WindowDimensScope.FontScaleOverride`) |
+| WinUI 3 | yes (`IsTextScaleFactorEnabled`, on by default) | leave 1 (`HostDimensScope.FontScale`) |
+| WPF, Windows Forms, canvas | no | set `HostDimensScope.FontScale` to your text-size setting, then call `Refresh()` / `Update(...)` |
+
+`Ssp` returns the scaled size **times** the font scale of the context; `Sem` leaves it out. In MAUI and WinUI 3 a text
+that must ignore the setting also needs the automatic scaling of the control turned off. In custom strategies the
+equivalent of `Ssp` is `CspDp`; `Csp` is the value before the font scale.
 
 ## Pixels (`Px`)
 
@@ -153,7 +164,8 @@ float frozen   = 16.SdpiPx(ctx);
 
 ## Orientation inverters
 
-Inverters change the axis depending on orientation — e.g. "smallest width in portrait, height in landscape":
+Inverters change the axis in one orientation only. The first letter is the orientation (`P` portrait, `L` landscape), the
+second the axis read there (`h` height, `w` width):
 
 ```csharp
 using AppDimens.Net;
@@ -161,17 +173,19 @@ using AppDimens.Net.Code.Scaled;
 
 var ctx = AppDimensAmbient.Require();
 
-float a = 60.SdpPh(ctx);     // portrait: smallest width → landscape: height
-float b = 60.SdpLh(ctx);     // landscape: height
-float c = 60.SdpPw(ctx);     // portrait: width
-float d = 60.SdpLw(ctx);     // landscape: width
+float a = 60.SdpPh(ctx);     // portrait: height (landscape: smallest width)
+float b = 60.SdpLh(ctx);     // landscape: height (portrait: smallest width)
+float c = 60.SdpPw(ctx);     // portrait: width (landscape: smallest width)
+float d = 60.SdpLw(ctx);     // landscape: width (portrait: smallest width)
 float e = 48.HdpLw(ctx);     // height → width in landscape
 float f = 48.HdpLwa(ctx);    // + aspect ratio
 float g = 120.WdpLh(ctx);    // width → height in landscape
 float h = 120.WdpLhia(ctx);  // + ignore multi-window + aspect ratio
 ```
 
-All inverters accept optional `ar` (aspect ratio), `imw` (ignore multi-window) and `k` (sensitivity):
+`HdpPw` (height → width in portrait) and `WdpPh` (width → height in portrait) complete the list. Every inverter also exists
+for text (`14.SspPh()`, `14.HemLw()`), with the suffixes `a`, `i`, `ia` and `Px` (`60.SdpPhaPx()`), for decimals and without
+a context. `SdpPh`, `SdpLh`, `SdpPw`, `SdpLw`, `HdpLw` and `WdpLh` with a context accept optional `ar` (aspect ratio), `imw` (ignore multi-window) and `k` (sensitivity):
 `60.SdpPh(ctx, ar: true, imw: false, k: 0.9f)`. The full list of rules is the `Inverter` enum.
 
 ## Conditional facilitators: Rotate, Mode, Qualifier, Screen

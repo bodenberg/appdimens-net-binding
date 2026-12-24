@@ -16,11 +16,13 @@
 
 ## Satellite strategies (`AppDimens.Net.{Name}`)
 
-Uniform surface per strategy `{P}` ∈ {PS, PW, A, LOG, F, I, DGS, PRS, FL, FT? , D}:
+Uniform surface per strategy `{P}` ∈ {P, PW, A, LOG, F, I, DG, PR, FL, FT, D}:
 
 ```
 {P}Sdp(ctx) {P}Sdpa(ctx) {P}Hdp(ctx) {P}Wdp(ctx)   // dp lanes (+Px variants)
-{P}Sdpi(ctx) {P}Sdpa-ia …                          // ignore-multi-window variants
+{P}Sdpi(ctx) {P}Sdpia(ctx) …                       // ignore-multi-window variants
+{P}Ssp {P}Hsp {P}Wsp · {P}Sem {P}Hem {P}Wem        // text with / without the font scale
+{P}SdpPh/Lh/Pw/Lw {P}HdpLw/Pw {P}WdpLh/Ph          // another axis in one orientation
 {P}HdpCustom(v, qualifier, inverter, imw, ar, k)   // full control
 To{X}Dp(value, ctx, qualifier, inverter, imw, ar, k)  // generic kernel entry
 {P}{X}RotateRaw / SpaceWDp (Percent)               // helpers
@@ -52,10 +54,12 @@ All three build on `HostDimensScope` (core): a reusable `IAppDimensContext` that
 * `AppDimens.Net.WinUI` — `AppDimensWinUI.Initialize(window)`, `WinUIWindowDimensScope` (Bounds / XamlRoot scale),
   `{ad:Xxx Value=n}` markup re-applied on resize through a weak registry, `DimenConverter`.
 
-Regenerate the markup/enum files with `python3 scripts/generate-desktop-api.py`.
+Regenerate the markup/enum files with `python3 scripts/generate-desktop-api.py` and the short names (`ShortNames.g.cs`) with
+`python3 scripts/generate-short-names.py`.
 
 ## Testing
 
+* `scripts/conformance.sh` — the 15,347 shared cases of the AppDimens family (adapter in `tests/conformance`).
 * `FakeAppDimensContext` (in core): mutable context + `NotifyChange()` to drive
   watchers deterministically.
 * `tests/AppDimens.Net.Desktop.Tests` — WPF / Windows Forms adapter tests (Windows only).

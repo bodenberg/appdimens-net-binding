@@ -41,8 +41,7 @@ using var reg = scope.RegisterConfigurationListener(() => Relayout());
 IAppDimensContext ctx = AppDimensAmbient.Require();         // or AppDimensAmbient.Current (nullable)
 ```
 
-Every function also has an overload taking an explicit `IAppDimensContext` (`16.Sdp(ctx)`), needed for `*Px` forms
-and for secondary windows.
+Every function also has an overload taking an explicit `IAppDimensContext` (`16.Sdp(ctx)`), needed for secondary windows.
 
 ## Step 2 — the Scaled strategy (core, `using AppDimens.Net.Code.Scaled;`)
 
@@ -50,15 +49,19 @@ and for secondary windows.
 float pad   = 16.Sdp();      // smallest width — default for padding, margins, icons
 float bar   = 56.Hdp();      // height axis
 float side  = 200.Wdp();     // width axis
-float body  = 14.Ssp();      // text, follows user font scale (Hsp, Wsp)
+float body  = 14.Ssp();      // text = scaled dp × font scale of the context (Hsp, Wsp)
 float fixd  = 12.Sem();      // text ignoring font scale (Hem, Wem)
 float px    = 2.SdpPx();     // physical pixels (canvas, WinForms)
 // suffixes: a = aspect-ratio correction, i = ignore multi-window/split-screen shrinking, ia = both
 float x = 16.Sdpa(); float y = 16.Sdpi(); float z = 16.Sdpia();
 ```
 
-Inverters (axis by orientation): `60.SdpPh(ctx)`, `SdpLh`, `SdpPw`, `SdpLw`, `48.HdpLw(ctx)`, `120.WdpLh(ctx)`
-(+ `a`/`ia`; optional `ar:`, `imw:`, `k:`). Facilitators: `16.SdpRotate(ctx, 24)`, `20.SdpMode(ctx, 32, UiModeType.Television)`,
+Font scale is applied once: MAUI and WinUI 3 already multiply `FontSize`, so leave the context at 1 there; in WPF and
+Windows Forms set `HostDimensScope.FontScale` (then `Refresh()`). Up to 3.6.1 `Ssp` divided by it (text shrank).
+
+Orientation names: first letter = orientation in which it acts, second = axis then read. `SdpPh` (portrait → height), `SdpLh`,
+`SdpPw`, `SdpLw`, `HdpLw`, `HdpPw`, `WdpLh`, `WdpPh`; also for text (`14.SspPh()`) and with `a`/`i`/`ia`/`Px`. Up to 3.6.1 only
+`SdpLw` worked; the others kept the axis. Facilitators: `16.SdpRotate(ctx, 24)`, `20.SdpMode(ctx, 32, UiModeType.Television)`,
 `16.SdpQualifier(ctx, DpQualifier.SmallWidth, 600, 24)`, `120.SdpScreen(ctx, UiModeType.Normal, DpQualifier.SmallWidth, 600, Orientation.Landscape, 180)`
 and `*Raw` variants (alternate value not scaled). Builder:
 
@@ -77,7 +80,8 @@ Full control: `16.SdpCustom(ctx, qualifier, inverter, ignoreMultiWindows, applyA
 
 ## Strategies (one package each, same shape)
 
-Each strategy `X` lives in `AppDimens.Net.Code.X` with `{P}Sdp/{P}Hdp/{P}Wdp`, suffixes `a`/`i`/`ia`, `Px(ctx)` forms,
+Each strategy `X` lives in `AppDimens.Net.Code.X` with every short name of the core plus its prefix: `{P}Sdp/{P}Hdp/{P}Wdp`,
+text `{P}Ssp/{P}Sem`, orientation names (`PWHdpLw`), suffixes `a`/`i`/`ia`/`Px` (up to 3.6.1: no text or orientation names),
 `{P}SdpCustom(qualifier, inverter, imw, ar, k)`, `{P}SdpRotateRaw(ctx, rawAlternate, orientation)`, a static class
 `DimenX` (`DimenX.WarmupCache(ctx)`) and a kernel `ToXDp/ToXPx`.
 
@@ -130,7 +134,8 @@ float sp = DimenResize.AutoResizeTextPx("Black Friday", boxWidthPx: 600f, minSp:
 float side = DimenResize.AutoResizeSquarePx(300f, 180f, minDp: 24f, maxDp: 120f, stepDp: 4f, ctx: ctx);                             // dp
 
 using AppDimens.Net.Code.Units;    // physical units (accuracy depends on OS-reported DPI)
-float card = DimenPhysicalUnits.ToDpFromMm(85.6f);  // also ToPxFromCm, ToSpFromInch, RadiusFromDiameter(24f, UnitType.Mm)
+float card = DimenPhysicalUnits.ToDpFromMm(85.6f);  // also ToPxFromCm, ToSpFromInch, RadiusFromDiameter(24f, UnitType.Mm), RadiusFromCircumference
+// up to 3.6.1 the *Inch conversions are 25.4 times too small: pass mm instead
 ```
 
 ## UI integrations

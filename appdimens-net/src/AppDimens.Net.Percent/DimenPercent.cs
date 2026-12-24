@@ -203,6 +203,8 @@ public static class PercentSpaceExtensions
         PercentOfScreen((float)v, DpQualifier.Width, ctx.Configuration, ignoreMultiWindows);
     public static float SpaceHDp(this double v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
         PercentOfScreen((float)v, DpQualifier.Height, ctx.Configuration, ignoreMultiWindows);
+    public static float SpaceSwDp(this double v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
+        PercentOfScreen((float)v, DpQualifier.SmallWidth, ctx.Configuration, ignoreMultiWindows);
     public static float SpaceSwDp(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false) =>
         PercentOfScreen(v, DpQualifier.SmallWidth, ctx.Configuration, ignoreMultiWindows);
 
@@ -211,11 +213,9 @@ public static class PercentSpaceExtensions
 
     public static float SpaceDp(this int v, float referenceDp) => PercentOfReference(v, referenceDp);
 
-    public static float SpaceWSp(this int v, IAppDimensContext ctx, bool fontScale = true, bool ignoreMultiWindows = false)
-    {
-        var dp = v.SpaceWDp(ctx, ignoreMultiWindows);
-        return dp / Math.Max(fontScale ? ctx.Configuration.FontScale : 1f, 0.01f);
-    }
+    /// <summary>Percentage of the window width as a text size, multiplied by the font scale unless <paramref name="fontScale"/> is false.</summary>
+    public static float SpaceWSp(this int v, IAppDimensContext ctx, bool fontScale = true, bool ignoreMultiWindows = false) =>
+        v.SpaceWDp(ctx, ignoreMultiWindows) * (fontScale ? TextScale.Of(ctx) : 1f);
 
     private static float PercentOfScreen(float percent, DpQualifier qualifier, ScreenConfiguration cfg, bool imw)
     {
