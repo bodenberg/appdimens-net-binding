@@ -26,7 +26,7 @@ public enum DimenTarget
 public abstract class DimenExtensionBase : MarkupExtension
 {
     /// <summary>Design value in dp (the number you would use on a 300dp-wide reference screen).</summary>
-    public int Value { get; set; }
+    public double Value { get; set; }
 
     /// <summary>When true (default) the value is updated on window resize.</summary>
     public bool Live { get; set; } = true;
@@ -37,7 +37,7 @@ public abstract class DimenExtensionBase : MarkupExtension
     protected abstract DimenFunction Function { get; }
 
     // Before AppDimensWinUI.Initialize there is no window to scale against: keep the design value.
-    internal static double Eval(DimenFunction function, int value) =>
+    internal static double Eval(DimenFunction function, double value) =>
         AppDimensAmbient.Current is null ? value : function.Evaluate(value);
 
     protected override object ProvideValue() => DimenValueConversion.Convert(Eval(Function, Value), null, As);
@@ -84,8 +84,8 @@ public sealed class DimenConverter : IValueConverter
         var input = value switch
         {
             int i => i,
-            IConvertible c => (int)Math.Round(c.ToDouble(CultureInfo.InvariantCulture)),
-            _ => 0,
+            IConvertible c => c.ToDouble(CultureInfo.InvariantCulture),
+            _ => 0d,
         };
         return DimenValueConversion.Convert(DimenExtensionBase.Eval(function, input), targetType, As);
     }
@@ -98,13 +98,13 @@ public sealed class DimenConverter : IValueConverter
 internal static class DimenLiveRegistry
 {
     private sealed record Entry(WeakReference<DependencyObject> Owner, DependencyProperty Property,
-        DimenFunction Function, int Value, DimenTarget As, Type? TargetType);
+        DimenFunction Function, double Value, DimenTarget As, Type? TargetType);
 
     private static readonly List<Entry> Entries = [];
     private static readonly object Sync = new();
 
     public static void Register(DependencyObject owner, DependencyProperty property, DimenFunction function,
-        int value, DimenTarget As, Type? targetType)
+        double value, DimenTarget As, Type? targetType)
     {
         lock (Sync)
             Entries.Add(new Entry(new WeakReference<DependencyObject>(owner), property, function, value, As, targetType));

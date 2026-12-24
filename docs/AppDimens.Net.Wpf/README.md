@@ -51,6 +51,7 @@ public partial class MainWindow : Window
 ```
 
 * `Margin`, `Padding`, `CornerRadius`, `GridLength` are converted automatically.
+* Decimals are accepted: `{ad:Sdp 10.5}`, `{ad:Sdp 0.5}`.
 * `{ad:SpaceW 50}` = 50 % of the window width; `{ad:FSdp 80}` = fluid scaling (grows slower on huge screens).
 
 ## Step 4 — C#

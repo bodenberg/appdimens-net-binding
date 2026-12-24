@@ -105,12 +105,14 @@ Literal percentage of a screen axis or reference length (`10.SpaceW()` → 10% o
 | `float Space(this int v, IAppDimensContext ctx, float referenceDp, bool ignoreMultiWindows = false)` |  |
 | `float SpaceDp(this int v, float referenceDp)` |  |
 | `float SpaceH(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
+| `float SpaceHDp(this double v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
 | `float SpaceHDp(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
 | `float SpaceHi(this int v, IAppDimensContext ctx)` |  |
 | `float SpaceSw(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
 | `float SpaceSwDp(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
 | `float SpaceSwi(this int v, IAppDimensContext ctx)` |  |
 | `float SpaceW(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
+| `float SpaceWDp(this double v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
 | `float SpaceWDp(this int v, IAppDimensContext ctx, bool ignoreMultiWindows = false)` |  |
 | `float SpaceWSp(this int v, IAppDimensContext ctx, bool fontScale = true, bool ignoreMultiWindows = false)` |  |
 | `float SpaceWi(this int v, IAppDimensContext ctx)` |  |

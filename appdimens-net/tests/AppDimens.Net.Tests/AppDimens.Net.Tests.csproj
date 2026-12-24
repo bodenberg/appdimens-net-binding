@@ -20,6 +20,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- The generated function table is identical in the WPF / WinForms / WinUI adapters and has no
+         desktop dependency: compile one copy here so it is tested on every OS. -->
+    <Compile Include="..\..\src\AppDimens.Net.WinForms\DimenFunction.g.cs" Link="DimenFunction.g.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Include="Fixtures\custom-strategy-fixture.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

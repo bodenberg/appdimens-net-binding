@@ -103,6 +103,8 @@ heroImage.WidthRequest = 240.FSdp();                                            
 | `{ad:Fsdp 24}` | fluid strategy |
 | `{ad:Psdpx 50}` | literal percentage of the window width |
 
+> Decimals are accepted: `{ad:Sdp 10.5}`.
+>
 > XAML values are computed when the page is built. To follow live resizes, set the values in C# inside the
 > change handler (next sections) or rebuild the page.
 

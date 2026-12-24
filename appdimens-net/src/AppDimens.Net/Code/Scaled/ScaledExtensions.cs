@@ -39,10 +39,14 @@ public static class ScaledExtensions
     public static float SdpPx(this int v) { var c = AppDimensAmbient.Require(); return DimenCache.CacheEnabled ? DimenCache.ResolveSdpPx(v, c) : v.ToDynamicScaledPx(c); }
     public static float SdpaPx(this int v) { var c = AppDimensAmbient.Require(); return DimenCache.CacheEnabled ? DimenCache.ResolveSdpaPx(v, c) : v.ToDynamicScaledPx(c, applyAspectRatio: true); }
 
-    public static float Sdp(this double v, IAppDimensContext ctx) => ((float)v).ToDynamicScaledDp(ctx);
-    public static float Sdpa(this double v, IAppDimensContext ctx) => ((float)v).ToDynamicScaledDp(ctx, applyAspectRatio: true);
+    public static float Sdp(this double v, IAppDimensContext ctx) =>
+        DimenCache.CacheEnabled ? DimenCache.ResolveSdpDp((float)v, ctx) : ((float)v).ToDynamicScaledDp(ctx);
+    public static float Sdpa(this double v, IAppDimensContext ctx) =>
+        DimenCache.CacheEnabled ? DimenCache.ResolveSdpaDp((float)v, ctx) : ((float)v).ToDynamicScaledDp(ctx, applyAspectRatio: true);
     public static float Sdp(this double v) => v.Sdp(AppDimensAmbient.Require());
     public static float Sdpa(this double v) => v.Sdpa(AppDimensAmbient.Require());
+    public static float Sdpi(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), ignoreMultiWindows: true);
+    public static float Sdpia(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), ignoreMultiWindows: true, applyAspectRatio: true);
 
     // Orientation inverters for the SW axis: Ph (portrait→uses height), Lh (landscape
     //→height), Pw (portrait→width), Lw (landscape→width).
@@ -82,6 +86,10 @@ public static class ScaledExtensions
     public static float Hdpi(this int v) => v.ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Height, ignoreMultiWindows: true);
     public static float HdpPx(this int v) { var c = AppDimensAmbient.Require(); return DimenCache.CacheEnabled ? DimenCache.ResolveHdpPx(v, c) : v.ToDynamicScaledPx(c, DpQualifier.Height); }
 
+    public static float Hdp(this double v) { var c = AppDimensAmbient.Require(); return DimenCache.CacheEnabled ? DimenCache.ResolveHdpDp((float)v, c) : ((float)v).ToDynamicScaledDp(c, DpQualifier.Height); }
+    public static float Hdpa(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Height, applyAspectRatio: true);
+    public static float Hdpi(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Height, ignoreMultiWindows: true);
+
     /// <summary>Height-based; in landscape uses width instead.</summary>
     public static float HdpLw(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
         v.ToDynamicScaledDp(ctx, DpQualifier.Height, Inverter.PwToLh, imw, ar, k);
@@ -105,6 +113,10 @@ public static class ScaledExtensions
     public static float Wdpi(this int v) => v.ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true);
     public static float WdpPx(this int v) { var c = AppDimensAmbient.Require(); return DimenCache.CacheEnabled ? DimenCache.ResolveWdpPx(v, c) : v.ToDynamicScaledPx(c, DpQualifier.Width); }
 
+    public static float Wdp(this double v) { var c = AppDimensAmbient.Require(); return DimenCache.CacheEnabled ? DimenCache.ResolveWdpDp((float)v, c) : ((float)v).ToDynamicScaledDp(c, DpQualifier.Width); }
+    public static float Wdpa(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Width, applyAspectRatio: true);
+    public static float Wdpi(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true);
+
     /// <summary>Width-based; in portrait uses height instead.</summary>
     public static float WdpLh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
         v.ToDynamicScaledDp(ctx, DpQualifier.Width, Inverter.LwToPh, imw, ar, k);
@@ -124,6 +136,21 @@ public static class ScaledExtensions
     public static float Ssp(this int v) => SpFromPx(v.SdpPx(AppDimensAmbient.Require()), AppDimensAmbient.Require());
     public static float Sspa(this int v) => SpFromPx(v.SdpaPx(AppDimensAmbient.Require()), AppDimensAmbient.Require());
 
+    // Same lanes as the int overloads, so whole numbers give bit-identical results.
+    public static float Ssp(this double v)
+    {
+        var c = AppDimensAmbient.Require();
+        return SpFromPx(DimenCache.CacheEnabled ? DimenCache.ResolveSdpPx((float)v, c) : ((float)v).ToDynamicScaledPx(c), c);
+    }
+
+    public static float Sspa(this double v)
+    {
+        var c = AppDimensAmbient.Require();
+        return SpFromPx(DimenCache.CacheEnabled
+            ? DimenCache.ResolveSdpaPx((float)v, c)
+            : ((float)v).ToDynamicScaledPx(c, applyAspectRatio: true), c);
+    }
+
     public static float Hsp(this int v, IAppDimensContext ctx) => SpFromPx(v.HdpPx(ctx), ctx);
     public static float Hspa(this int v, IAppDimensContext ctx) => SpFromPx(v.HdpaPx(ctx), ctx);
     public static float Wsp(this int v, IAppDimensContext ctx) => SpFromPx(v.WdpPx(ctx), ctx);
@@ -136,6 +163,9 @@ public static class ScaledExtensions
     public static float Sem(this int v) => v.Sdp();
     public static float Hem(this int v) => v.Hdp();
     public static float Wem(this int v) => v.Wdp();
+    public static float Sem(this double v) => v.Sdp();
+    public static float Hem(this double v) => v.Hdp();
+    public static float Wem(this double v) => v.Wdp();
 
     // ───────────────────────── Facilitators — rotate / mode / qualifier ─────────────────────────
 

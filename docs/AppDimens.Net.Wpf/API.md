@@ -54,7 +54,7 @@ Inherits / implements: `MarkupExtension`, `IValueConverter`
 |-----------|-------------|
 | `DimenFunction Function { get; set; }` |  |
 | `DimenTarget As { get; set; }` |  |
-| `int? Value { get; set; }` | Fixed design value; when not set, the bound number is used instead. |
+| `double? Value { get; set; }` | Fixed design value; when not set, the bound number is used instead. |
 
 **Methods**
 
@@ -76,7 +76,7 @@ Inherits / implements: `MarkupExtension`
 |-----------|-------------|
 | `DimenTarget As { get; set; }` | Forces the output type; `Auto` detects it from the property. |
 | `bool Live { get; set; }` | When true (default) the value updates on window resize. |
-| `int Value { get; set; }` | Design value in dp (the number you would use on a 300dp-wide reference screen). |
+| `double Value { get; set; }` | Design value in dp (the number you would use on a 300dp-wide reference screen). |
 
 **Methods**
 
@@ -140,6 +140,7 @@ Evaluates a `DimenFunction` against the ambient window context.
 
 | Signature | Description |
 |-----------|-------------|
+| `double Evaluate(this DimenFunction function, double v)` | Same as `Evaluate`, for decimal design values (`10.5`). |
 | `double Evaluate(this DimenFunction function, int v)` | Returns the scaled value in device-independent units (dp / DIP). |
 
 ### `DimenLiveSource` (sealed class)
@@ -190,7 +191,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FHdpaExtension()` |  |
-| `FHdpaExtension(int value)` |  |
+| `FHdpaExtension(double value)` |  |
 
 ### `FHdpExtension` (sealed class)
 
@@ -203,7 +204,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FHdpExtension()` |  |
-| `FHdpExtension(int value)` |  |
+| `FHdpExtension(double value)` |  |
 
 ### `FHdpiaExtension` (sealed class)
 
@@ -216,7 +217,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FHdpiaExtension()` |  |
-| `FHdpiaExtension(int value)` |  |
+| `FHdpiaExtension(double value)` |  |
 
 ### `FHdpiExtension` (sealed class)
 
@@ -229,7 +230,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FHdpiExtension()` |  |
-| `FHdpiExtension(int value)` |  |
+| `FHdpiExtension(double value)` |  |
 
 ### `FSdpaExtension` (sealed class)
 
@@ -242,7 +243,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FSdpaExtension()` |  |
-| `FSdpaExtension(int value)` |  |
+| `FSdpaExtension(double value)` |  |
 
 ### `FSdpExtension` (sealed class)
 
@@ -255,7 +256,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FSdpExtension()` |  |
-| `FSdpExtension(int value)` |  |
+| `FSdpExtension(double value)` |  |
 
 ### `FSdpiaExtension` (sealed class)
 
@@ -268,7 +269,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FSdpiaExtension()` |  |
-| `FSdpiaExtension(int value)` |  |
+| `FSdpiaExtension(double value)` |  |
 
 ### `FSdpiExtension` (sealed class)
 
@@ -281,7 +282,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FSdpiExtension()` |  |
-| `FSdpiExtension(int value)` |  |
+| `FSdpiExtension(double value)` |  |
 
 ### `FWdpaExtension` (sealed class)
 
@@ -294,7 +295,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FWdpaExtension()` |  |
-| `FWdpaExtension(int value)` |  |
+| `FWdpaExtension(double value)` |  |
 
 ### `FWdpExtension` (sealed class)
 
@@ -307,7 +308,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FWdpExtension()` |  |
-| `FWdpExtension(int value)` |  |
+| `FWdpExtension(double value)` |  |
 
 ### `FWdpiaExtension` (sealed class)
 
@@ -320,7 +321,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FWdpiaExtension()` |  |
-| `FWdpiaExtension(int value)` |  |
+| `FWdpiaExtension(double value)` |  |
 
 ### `FWdpiExtension` (sealed class)
 
@@ -333,7 +334,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `FWdpiExtension()` |  |
-| `FWdpiExtension(int value)` |  |
+| `FWdpiExtension(double value)` |  |
 
 ### `HdpaExtension` (sealed class)
 
@@ -346,7 +347,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `HdpaExtension()` |  |
-| `HdpaExtension(int value)` |  |
+| `HdpaExtension(double value)` |  |
 
 ### `HdpExtension` (sealed class)
 
@@ -359,7 +360,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `HdpExtension()` |  |
-| `HdpExtension(int value)` |  |
+| `HdpExtension(double value)` |  |
 
 ### `HdpiExtension` (sealed class)
 
@@ -372,7 +373,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `HdpiExtension()` |  |
-| `HdpiExtension(int value)` |  |
+| `HdpiExtension(double value)` |  |
 
 ### `HemExtension` (sealed class)
 
@@ -385,7 +386,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `HemExtension()` |  |
-| `HemExtension(int value)` |  |
+| `HemExtension(double value)` |  |
 
 ### `PHdpaExtension` (sealed class)
 
@@ -398,7 +399,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PHdpaExtension()` |  |
-| `PHdpaExtension(int value)` |  |
+| `PHdpaExtension(double value)` |  |
 
 ### `PHdpExtension` (sealed class)
 
@@ -411,7 +412,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PHdpExtension()` |  |
-| `PHdpExtension(int value)` |  |
+| `PHdpExtension(double value)` |  |
 
 ### `PHdpiaExtension` (sealed class)
 
@@ -424,7 +425,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PHdpiaExtension()` |  |
-| `PHdpiaExtension(int value)` |  |
+| `PHdpiaExtension(double value)` |  |
 
 ### `PHdpiExtension` (sealed class)
 
@@ -437,7 +438,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PHdpiExtension()` |  |
-| `PHdpiExtension(int value)` |  |
+| `PHdpiExtension(double value)` |  |
 
 ### `PSdpaExtension` (sealed class)
 
@@ -450,7 +451,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PSdpaExtension()` |  |
-| `PSdpaExtension(int value)` |  |
+| `PSdpaExtension(double value)` |  |
 
 ### `PSdpExtension` (sealed class)
 
@@ -463,7 +464,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PSdpExtension()` |  |
-| `PSdpExtension(int value)` |  |
+| `PSdpExtension(double value)` |  |
 
 ### `PSdpiaExtension` (sealed class)
 
@@ -476,7 +477,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PSdpiaExtension()` |  |
-| `PSdpiaExtension(int value)` |  |
+| `PSdpiaExtension(double value)` |  |
 
 ### `PSdpiExtension` (sealed class)
 
@@ -489,7 +490,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PSdpiExtension()` |  |
-| `PSdpiExtension(int value)` |  |
+| `PSdpiExtension(double value)` |  |
 
 ### `PWdpaExtension` (sealed class)
 
@@ -502,7 +503,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PWdpaExtension()` |  |
-| `PWdpaExtension(int value)` |  |
+| `PWdpaExtension(double value)` |  |
 
 ### `PWdpExtension` (sealed class)
 
@@ -515,7 +516,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PWdpExtension()` |  |
-| `PWdpExtension(int value)` |  |
+| `PWdpExtension(double value)` |  |
 
 ### `PWdpiaExtension` (sealed class)
 
@@ -528,7 +529,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PWdpiaExtension()` |  |
-| `PWdpiaExtension(int value)` |  |
+| `PWdpiaExtension(double value)` |  |
 
 ### `PWdpiExtension` (sealed class)
 
@@ -541,7 +542,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `PWdpiExtension()` |  |
-| `PWdpiExtension(int value)` |  |
+| `PWdpiExtension(double value)` |  |
 
 ### `SdpaExtension` (sealed class)
 
@@ -554,7 +555,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SdpaExtension()` |  |
-| `SdpaExtension(int value)` |  |
+| `SdpaExtension(double value)` |  |
 
 ### `SdpExtension` (sealed class)
 
@@ -567,7 +568,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SdpExtension()` |  |
-| `SdpExtension(int value)` |  |
+| `SdpExtension(double value)` |  |
 
 ### `SdpiaExtension` (sealed class)
 
@@ -580,7 +581,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SdpiaExtension()` |  |
-| `SdpiaExtension(int value)` |  |
+| `SdpiaExtension(double value)` |  |
 
 ### `SdpiExtension` (sealed class)
 
@@ -593,7 +594,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SdpiExtension()` |  |
-| `SdpiExtension(int value)` |  |
+| `SdpiExtension(double value)` |  |
 
 ### `SemExtension` (sealed class)
 
@@ -606,7 +607,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SemExtension()` |  |
-| `SemExtension(int value)` |  |
+| `SemExtension(double value)` |  |
 
 ### `SpaceHExtension` (sealed class)
 
@@ -619,7 +620,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SpaceHExtension()` |  |
-| `SpaceHExtension(int value)` |  |
+| `SpaceHExtension(double value)` |  |
 
 ### `SpaceWExtension` (sealed class)
 
@@ -632,7 +633,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SpaceWExtension()` |  |
-| `SpaceWExtension(int value)` |  |
+| `SpaceWExtension(double value)` |  |
 
 ### `SspaExtension` (sealed class)
 
@@ -645,7 +646,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SspaExtension()` |  |
-| `SspaExtension(int value)` |  |
+| `SspaExtension(double value)` |  |
 
 ### `SspExtension` (sealed class)
 
@@ -658,7 +659,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `SspExtension()` |  |
-| `SspExtension(int value)` |  |
+| `SspExtension(double value)` |  |
 
 ### `WdpaExtension` (sealed class)
 
@@ -671,7 +672,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `WdpaExtension()` |  |
-| `WdpaExtension(int value)` |  |
+| `WdpaExtension(double value)` |  |
 
 ### `WdpExtension` (sealed class)
 
@@ -684,7 +685,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `WdpExtension()` |  |
-| `WdpExtension(int value)` |  |
+| `WdpExtension(double value)` |  |
 
 ### `WdpiExtension` (sealed class)
 
@@ -697,7 +698,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `WdpiExtension()` |  |
-| `WdpiExtension(int value)` |  |
+| `WdpiExtension(double value)` |  |
 
 ### `WemExtension` (sealed class)
 
@@ -710,7 +711,7 @@ Inherits / implements: `DimenExtensionBase`
 | Signature | Description |
 |-----------|-------------|
 | `WemExtension()` |  |
-| `WemExtension(int value)` |  |
+| `WemExtension(double value)` |  |
 
 ### `WpfWindowDimensScope` (sealed class)
 

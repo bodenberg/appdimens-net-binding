@@ -30,6 +30,7 @@ public class WinFormsAdapterTests
         var dp = 120.Sdp();
         Assert.Equal((int)Math.Round(dp * scope.Density, MidpointRounding.AwayFromZero), DimenPx.ToPx(dp));
         Assert.Equal(DimenPx.ToPx(dp), DimenPx.Of(DimenFunction.Sdp, 120));
+        Assert.Equal(DimenPx.ToPx(100.5.Sdp()), DimenPx.Of(DimenFunction.Sdp, 100.5));
         Assert.Equal((float)(dp * 0.75), DimenPx.ToPt(dp), 3);
         AppDimensWinForms.Detach();
     });

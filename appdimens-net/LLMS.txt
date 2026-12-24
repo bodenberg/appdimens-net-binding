@@ -77,7 +77,7 @@ scope.Update(widthDp: 1280, heightDp: 720, density: 1.5);   // from your resize 
 | Power | PW | 18.3 / 33.4 (tunable k) |
 
 - Fit (AppDimens.Net.Code.Fit): `16.FitScaledDp().Screen(UiModeType, v).Screen(DpQualifier, threshold, v)
-  .Screen(Orientation, v).Ftsdp()` — returns PIXELS (dp × density); priority: UI-mode rules > qualifier rules >
+  .Screen(Orientation, v).Ftsdp()` — factor `min(shorter/300, longer/533)` (16 → 19.2 / 38.4), axis-independent; returns PIXELS (dp × density); priority: UI-mode rules > qualifier rules >
   orientation rules, first declared match wins; `Fthdp`, `Ftwdp`, `ResolveAll(ctx)`.
 - Resize (AppDimens.Net.Code.Resize): `DimenResize.AutoResizeTextPx(text, boxWidthPx, minSp, maxSp, stepSp, maxLines, ctx)`
   returns the chosen size in **sp** (unit of the range); `AutoResizeSquarePx(boxWpx, boxHpx, minDp, maxDp, stepDp, ctx)`
@@ -91,7 +91,7 @@ scope.Update(widthDp: 1280, heightDp: 720, density: 1.5);   // from your resize 
 
 - MAUI (AppDimens.Net.Maui): `AppDimensMaui.AttachWindow/Detach/Init/Primary`, `WindowDimensScope` (Update,
   FontScaleOverride, RegisterConfigurationListener); XAML `xmlns:ad="clr-namespace:AppDimens.Net.Maui.Xaml;assembly=AppDimens.Net.Maui"`
-  → `{ad:Sdp 16}`, `Sdpa`, `Hdp`, `Wdp`, `Ssp`, `Fsdp`, `Psdpx` (evaluated at load); `SdpConverter`, `SspConverter`.
+  → `{ad:Sdp 16}` (decimals accepted in every adapter: `{ad:Sdp 10.5}`), `Sdpa`, `Hdp`, `Wdp`, `Ssp`, `Fsdp`, `Psdpx` (evaluated at load); `SdpConverter`, `SspConverter`.
 - WPF (AppDimens.Net.Wpf): `AppDimensWpf.Initialize/EnsureInitialized/Detach/Scope/Changed`, `WpfWindowDimensScope`;
   41 markup extensions `{ad:Name 16}` (Scaled, Fluid F*, Percent P*, SpaceW/SpaceH) as live bindings
   (`DimenLiveSource`), options `Live`, `As` (Double/Thickness/CornerRadius/GridLength); `DimenConverter`; `DimenFunction`.

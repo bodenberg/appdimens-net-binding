@@ -27,7 +27,7 @@ public abstract class DimenExtensionBase : MarkupExtension
 {
     /// <summary>Design value in dp (the number you would use on a 300dp-wide reference screen).</summary>
     [ConstructorArgument("value")]
-    public int Value { get; set; }
+    public double Value { get; set; }
 
     /// <summary>When true (default) the value updates on window resize.</summary>
     public bool Live { get; set; } = true;
@@ -103,7 +103,7 @@ public sealed class DimenConverter : MarkupExtension, IValueConverter
     public DimenFunction Function { get; set; } = DimenFunction.Sdp;
 
     /// <summary>Fixed design value; when not set, the bound number is used instead.</summary>
-    public int? Value { get; set; }
+    public double? Value { get; set; }
 
     public DimenTarget As { get; set; } = DimenTarget.Auto;
 
@@ -115,15 +115,15 @@ public sealed class DimenConverter : MarkupExtension, IValueConverter
             string s when Enum.TryParse<DimenFunction>(s, ignoreCase: true, out var parsed) => parsed,
             _ => Function,
         };
-        var input = Value ?? ToInt(value);
+        var input = Value ?? ToDouble(value);
         return DimenValueConversion.Convert(function.Evaluate(input), targetType, As);
     }
 
-    private static int ToInt(object? value) => value switch
+    private static double ToDouble(object? value) => value switch
     {
         null => 0,
         int i => i,
-        IConvertible c => (int)Math.Round(c.ToDouble(CultureInfo.InvariantCulture)),
+        IConvertible c => c.ToDouble(CultureInfo.InvariantCulture),
         _ => 0,
     };
 

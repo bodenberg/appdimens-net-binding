@@ -115,6 +115,7 @@ using AppDimens.Net.WinForms;
 int fluid   = DimenPx.Of(DimenFunction.FSdp, 24);     // fluid strategy, pixels
 int percent = DimenPx.Of(DimenFunction.SpaceW, 50);   // 50 % of the form width, pixels
 double dp   = DimenFunction.Hdp.Evaluate(48);         // dp value
+int fine    = DimenPx.Of(DimenFunction.Sdp, 10.5);    // decimals are accepted
 ```
 
 ## Scope control
