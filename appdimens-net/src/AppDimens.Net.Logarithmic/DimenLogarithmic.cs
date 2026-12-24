@@ -35,9 +35,14 @@ public static class DimenLogarithmicKernels
         float? customSensitivityK, IAppDimensContext? context)
     {
         var m = MetricsScopeHolder.Current ?? DimenMetrics.From(configuration);
+        var q = DimenCalculationPlumbing.EffectiveQualifier(qualifier, inverter,
+            configuration.IsLandscape, configuration.IsPortrait);
         if (DimenCalculationPlumbing.IsMultiWindowConstrained(configuration, ignoreMultiWindows, context))
             return baseValue;
-        var result = baseValue * m.LogarithmicScale;
+        var isDefaultSw = qualifier == DpQualifier.SmallWidth && inverter == Inverter.Default;
+        var result = baseValue * (isDefaultSw
+            ? m.LogarithmicScale
+            : DimenMetrics.LogarithmicScaleFor(DimenCalculationPlumbing.ReadScreenDp(configuration, q)));
         if (applyAspectRatio)
             result *= m.AspectRatioMultiplier(customSensitivityK);
         return result;

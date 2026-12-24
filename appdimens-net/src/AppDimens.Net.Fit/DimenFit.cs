@@ -1,23 +1,33 @@
 using AppDimens.Net.Common;
-using AppDimens.Net.Code.Scaled;
 using AppDimens.Net.Core;
 
 namespace AppDimens.Net.Code.Fit;
 
 /// <summary>
-/// Fit strategy — breakpoint-style conditional entries (priority 1 qualifier+mode,
-/// 2 mode-only, 3 qualifier+orientation, 4 orientation-only; first match wins), then
-/// the chosen value resolves through the Scaled kernel. Parity with Kotlin
-/// <c>DimenFit</c> (<c>ftsdp / fthdp / ftwdp</c>).
+/// Fit strategy ("contain") — scales by the tighter side of the screen:
+/// <c>base × min(shorter / 300, longer / 533)</c>, the dual of Fill (which uses <c>max</c>).
+/// Like Fill, the factor does not depend on the qualifier / inverter; they only matter for
+/// API symmetry. Parity with Kotlin <c>toDynamicFitDp</c> (<c>ftsdp / fthdp / ftwdp</c>).
 /// </summary>
 public static class DimenFitKernels
 {
     public static float CalculateFitDp(
         float baseValue, ScreenConfiguration configuration, DpQualifier qualifier,
         Inverter inverter, bool ignoreMultiWindows, bool applyAspectRatio,
-        float? customSensitivityK, IAppDimensContext? context = null) =>
-        DimenScaledKernels.CalculateScaledDp(baseValue, configuration, qualifier, inverter,
-            ignoreMultiWindows, applyAspectRatio, customSensitivityK, context);
+        float? customSensitivityK, IAppDimensContext? context = null)
+    {
+        var m = MetricsScopeHolder.Current ?? DimenMetrics.From(configuration);
+        if (DimenCalculationPlumbing.IsMultiWindowConstrained(configuration, ignoreMultiWindows, context))
+            return baseValue;
+        var sm = DimenCalculationPlumbing.SmallestSideDp(configuration);
+        var lg = DimenCalculationPlumbing.LargestSideDp(configuration);
+        var rw = sm / DesignScaleConstants.BaseWidthDp;
+        var rh = lg / DesignScaleConstants.BaseHeightDp;
+        var result = baseValue * MathF.Min(rw, rh);
+        if (applyAspectRatio)
+            result *= m.AspectRatioMultiplier(customSensitivityK);
+        return result;
+    }
 
     public static float ToFitDp(this float baseValue, IAppDimensContext context,
         DpQualifier qualifier = DpQualifier.SmallWidth, Inverter inverter = Inverter.Default,
@@ -66,6 +76,11 @@ public static class DimenFitKernels
         => ((float)v).ToFitDp(context, qualifier, inverter, ignoreMultiWindows, applyAspectRatio, customSensitivityK);
 }
 
+/// <summary>
+/// Fit builder — conditional entries (priority 1 qualifier+mode, 2 mode-only,
+/// 3 qualifier+orientation, 4 orientation-only; first match wins); the chosen value then
+/// resolves through the Fit kernel (<see cref="DimenFitKernels"/>).
+/// </summary>
 public sealed class DimenFit
 {
     private sealed class Entry(

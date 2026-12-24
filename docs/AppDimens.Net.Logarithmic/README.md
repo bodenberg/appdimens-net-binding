@@ -51,8 +51,8 @@ The **Logarithmic** strategy grows along a log curve: small phones get real reli
 | Call | Phone 360×800 | Tablet 800×1280 | Desktop 1280×800 |
 |------|--------------:|----------------:|-----------------:|
 | `16.LOGSdp()` | 17.2 | 22.3 | 22.3 |
-| `16.LOGHdp()` | 17.2 | 22.3 | 22.3 |
-| `16.LOGWdp()` | 17.2 | 22.3 | 22.3 |
+| `16.LOGHdp()` | 22.3 | 25.3 | 22.3 |
+| `16.LOGWdp()` | 17.2 | 22.3 | 25.3 |
 | `16.Sdp()` (Scaled, for comparison) | 19.2 | 42.7 | 42.7 |
 
 ## Install

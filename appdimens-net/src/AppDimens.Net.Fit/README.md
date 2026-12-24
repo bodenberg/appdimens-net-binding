@@ -29,6 +29,9 @@ float paddingPx = 16.FitScaledDp()
 float paddingDp = paddingPx / AppDimensAmbient.Require().Density;   // dp for MAUI / WPF / WinUI
 ```
 
+The value is scaled by the tighter side of the screen, `min(shorter/300, longer/533)`: `16` → 19.2 on a 360×800 phone,
+38.4 on an 800×1280 tablet.
+
 ## Português
 
 Construtor de regras por tela: `16.FitScaledDp().Screen(DpQualifier.SmallWidth, 600, 24).Ftsdp()` (retorna **pixels**).

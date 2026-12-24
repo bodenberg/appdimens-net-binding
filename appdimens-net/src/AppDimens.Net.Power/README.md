@@ -14,8 +14,8 @@ The **Power** strategy applies a power-law curve to the screen-relative scale. W
 | `16` with this strategy | Phone 360×800 | Tablet 800×1280 | Desktop 1280×800 |
 |---|--:|--:|--:|
 | `16.PWSdp()` | 18.3 | 33.4 | 33.4 |
-| `16.PWHdp()` | 18.3 | 33.4 | 33.4 |
-| `16.PWWdp()` | 18.3 | 33.4 | 33.4 |
+| `16.PWHdp()` | 33.4 | 47.5 | 33.4 |
+| `16.PWWdp()` | 18.3 | 33.4 | 47.5 |
 | `16.Sdp()` (core Scaled) | 19.2 | 42.7 | 42.7 |
 
 ## Install
