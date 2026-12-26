@@ -158,6 +158,8 @@ jobs:
         working-directory: appdimens-sdps-net
         run: |
           python3 scripts/generate-dimens.py
+          # The build calls this project directly, so its restore is not part of the sample's.
+          dotnet restore src/AppDimens.Maui.BuildTasks/AppDimens.Maui.BuildTasks.csproj
           dotnet build samples/AppDimens.Maui.Sample/AppDimens.Maui.Sample.csproj -c Release -f net10.0-android \
             -p:AndroidSdkDirectory="$ANDROID_HOME"
 
