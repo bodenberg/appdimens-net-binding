@@ -409,9 +409,31 @@ public sealed class MainForm : Form
             SampleSnapshot.Check($"{shot.Name}, form width", shot.WidthDp, c.ScreenWidthDp);
             SampleSnapshot.Check($"{shot.Name}, title", DimenPx.ToPt(20.FSsp()), _title.Font.SizeInPoints);
             SampleSnapshot.Check($"{shot.Name}, columns", c.IsLandscape ? 2 : 1, _body.ColumnCount);
+            CheckLayout(shot.Name, this);
             Save(this, Path.Combine(folder, $"winforms-{shot.Name}.png"));
         }
         Save(_catalog, Path.Combine(folder, "winforms-6-catalog.png"));
+    }
+
+    /// <summary>
+    /// Fails when a control leaves its parent (panels that scroll may be longer, not wider), covers a sibling, or cuts its text.
+    /// </summary>
+    private static void CheckLayout(string shot, Control parent)
+    {
+        var area = parent.ClientSize;
+        var children = parent.Controls.Cast<Control>().Where(c => c is { Visible: true, Width: > 0, Height: > 0 }).ToArray();
+        var scrolls = parent is ScrollableControl { AutoScroll: true };
+        foreach (var child in children)
+        {
+            var name = $"{shot}: {child.GetType().Name} \"{child.Text}\" {child.Bounds} in {parent.GetType().Name} {area}";
+            if (child.Left < -1 || child.Right > area.Width + 1 || (!scrolls && child.Bottom > area.Height + 1))
+                throw new InvalidOperationException($"{name}: outside");
+            if (child is Label { AutoSize: false } label && label.Text != "" && TextRenderer.MeasureText(label.Text, label.Font).Height > label.Height + 2)
+                throw new InvalidOperationException($"{name}: text cut");
+            if (children.FirstOrDefault(c => c != child && Rectangle.Inflate(c.Bounds, -1, -1).IntersectsWith(child.Bounds)) is { } other)
+                throw new InvalidOperationException($"{name}: covers {other.GetType().Name} \"{other.Text}\" {other.Bounds}");
+            CheckLayout(shot, child);
+        }
     }
 
     private static void Save(Control control, string file)

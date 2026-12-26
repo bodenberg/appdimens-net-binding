@@ -13,6 +13,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Controls.Primitives;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
+using Windows.Foundation;
 using Windows.Graphics;
 using Windows.Graphics.Imaging;
 
@@ -274,9 +275,27 @@ public sealed partial class MainWindow : Window
             SampleSnapshot.Check($"{shot.Name}, {{ad:SpaceW Value=25}}", 25.SpaceWDp(_window), XamlQuarter.ActualWidth);
             SampleSnapshot.Check($"{shot.Name}, {{ad:Ssp Value=8}}", 8.Ssp(), XamlText.FontSize);
             SampleSnapshot.Check($"{shot.Name}, title", 13.FSsp(), PreviewTitle.FontSize);
+            CheckTexts(shot.Name, Root);
             await Save(Root, Path.Combine(folder, $"winui-{shot.Name}.png"));
         }
         await Save(Catalog, Path.Combine(folder, "winui-6-catalog.png"));
+    }
+
+    /// <summary>No text may be cut at the sides: fails for the first one that leaves the window.</summary>
+    private void CheckTexts(string shot, DependencyObject parent)
+    {
+        for (var i = 0; i < VisualTreeHelper.GetChildrenCount(parent); i++)
+        {
+            var child = VisualTreeHelper.GetChild(parent, i);
+            if (child is UIElement { Visibility: Visibility.Collapsed }) continue;
+            if (child is TextBlock { ActualWidth: > 0, Text: not "" } text)
+            {
+                var bounds = text.TransformToVisual(Root).TransformBounds(new Rect(0, 0, text.ActualWidth, text.ActualHeight));
+                if (bounds.Left < -1 || bounds.Right > Root.ActualWidth + 1)
+                    throw new InvalidOperationException($"{shot}: \"{text.Text}\" is outside the window ({bounds.Left:0} to {bounds.Right:0} of {Root.ActualWidth:0})");
+            }
+            CheckTexts(shot, child);
+        }
     }
 
     private static async Task Save(FrameworkElement element, string file)
