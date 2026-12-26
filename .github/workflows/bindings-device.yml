@@ -39,14 +39,14 @@ jobs:
           - { family: dynamic, aars: embedded }
           - { family: dynamic, aars: unreleased }
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
 
       - name: Check out the Android library
         if: matrix.aars == 'unreleased'
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: bodenberg/appdimens-dynamic
           path: upstream

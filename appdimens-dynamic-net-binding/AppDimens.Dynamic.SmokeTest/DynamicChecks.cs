@@ -13,6 +13,8 @@ using Com.Appdimens.Dynamic.Code.Logarithmic;
 using Com.Appdimens.Dynamic.Code.Percent;
 using Com.Appdimens.Dynamic.Code.Perimeter;
 using Com.Appdimens.Dynamic.Code.Power;
+using DimenSdp = Com.Appdimens.Dynamic.Code.DimenSdp;
+using DimenSsp = Com.Appdimens.Dynamic.Code.DimenSsp;
 using BoundRange = Com.Appdimens.Dynamic.Core.ResizeRangePx;
 using BoundUnits = Com.Appdimens.Dynamic.Code.Units.DimenPhysicalUnits;
 #if COMPARE_WITH_APPDIMENS_NET
