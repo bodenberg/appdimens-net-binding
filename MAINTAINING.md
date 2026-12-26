@@ -69,6 +69,7 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 ## CI / Release
 
 - `ci.yml` (push to main, every PR, manual): SDPS tests/pack, AppDimens.Net tests/pack, AppDimens.Net conformance, Windows desktop tests + WinUI build,
+  every sample, demo and benchmark project,
   bindings matrix net8/9/10-android (verifies the versioned AARs; does not re-download them).
 - `bindings-device.yml` (changes in the bindings, manual): opens the smoke test app of each binding on an emulator in 4 screens and
   checks the values; Dynamic is compared with AppDimens.Net in every strategy. One more job does it with AARs built from the
