@@ -2,13 +2,16 @@ name: CI
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
 
 jobs:
   maui:
@@ -19,7 +22,7 @@ jobs:
       run:
         working-directory: appdimens-sdps-net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           global-json-file: global.json
@@ -31,6 +34,11 @@ jobs:
         run: dotnet test tests/AppDimens.Maui.Tests/AppDimens.Maui.Tests.csproj -c Release --no-restore
       - name: Pack verify
         run: ./scripts/publish-nuget.sh
+      # Not packed or tested, so only this step notices when a library change breaks them.
+      - name: Build the browser demo and the benchmarks
+        run: |
+          dotnet build samples/AppDimens.Maui.BrowserDemo -c Release
+          dotnet build benchmarks/AppDimens.Maui.Benchmarks -c Release
       - name: Security audit
         run: dotnet list tests/AppDimens.Maui.Tests/AppDimens.Maui.Tests.csproj package --vulnerable --include-transitive 2>&1 | tee ../vulnerable.txt; if grep -q 'has the following vulnerable' ../vulnerable.txt; then exit 1; fi
 
@@ -42,7 +50,7 @@ jobs:
       run:
         working-directory: appdimens-net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
@@ -51,6 +59,8 @@ jobs:
             10.0.x
       - name: Test + pack (core, strategies, MAUI, WPF, WinForms, WinUI)
         run: chmod +x scripts/pack-nuget.sh && ./scripts/pack-nuget.sh
+      - name: Build the web demo
+        run: dotnet build samples/AppDimens.WebDemo -c Release
 
   # Every library of the AppDimens family answers the same cases (github.com/bodenberg/appdimens, conformance/).
   conformance:
@@ -61,7 +71,7 @@ jobs:
       run:
         working-directory: appdimens-net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -79,7 +89,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -112,22 +122,22 @@ jobs:
           Get-ChildItem snapshots -ErrorAction SilentlyContinue | Format-Table Name, Length
           if ($failed) { Write-Output "::error::Samples failed: $($failed -join ', ')"; exit 1 }
           if ((Get-ChildItem snapshots -Filter *.png).Count -ne 18) { Write-Output '::error::Expected 18 pictures'; exit 1 }
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: sample-snapshots
           path: snapshots/
 
-  # The MAUI sample as a real Android app; its pages are the same on every platform.
+  # The MAUI apps as real Android apps; the sample's pages are the same on every platform.
   maui-sample:
-    name: MAUI sample app (Android)
+    name: MAUI apps (Android)
     runs-on: ubuntu-latest
     timeout-minutes: 30
     defaults:
       run:
         working-directory: appdimens-net
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
@@ -138,6 +148,17 @@ jobs:
           dotnet build samples/AppDimens.Sample/AppDimens.Sample/AppDimens.Sample.csproj -c Release -f net10.0-android36.1 \
             -t:InstallAndroidDependencies -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=true
           dotnet build samples/AppDimens.Sample/AppDimens.Sample/AppDimens.Sample.csproj -c Release -f net10.0-android36.1 \
+            -p:AndroidSdkDirectory="$ANDROID_HOME"
+      - name: Build BenchLab
+        run: |
+          dotnet build benchlab/AppDimens.BenchLab/AppDimens.BenchLab/AppDimens.BenchLab.csproj -c Release -f net10.0-android36.1 \
+            -p:AndroidSdkDirectory="$ANDROID_HOME"
+          dotnet build benchlab/AppDimens.BenchLab/AppDimens.BenchLab.Ui -c Release
+      - name: Build the SDPS sample
+        working-directory: appdimens-sdps-net
+        run: |
+          python3 scripts/generate-dimens.py
+          dotnet build samples/AppDimens.Maui.Sample/AppDimens.Maui.Sample.csproj -c Release -f net10.0-android \
             -p:AndroidSdkDirectory="$ANDROID_HOME"
 
   # Cada TFM é construído com o SDK .NET correspondente.
@@ -186,7 +207,7 @@ jobs:
             sdk_band: 10.0.100
             dotnet_version: 10.0.x
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: ${{ matrix.dotnet_version }}

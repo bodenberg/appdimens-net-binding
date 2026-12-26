@@ -69,6 +69,7 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 ## CI / Release
 
 - `ci.yml` (push to main, every PR, manual): SDPS tests/pack, AppDimens.Net tests/pack, AppDimens.Net conformance, Windows desktop tests + WinUI build,
+  every sample, demo and benchmark project,
   bindings matrix net8/9/10-android (verifies the versioned AARs; does not re-download them).
 - `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 26 packages** into the
   `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org with `NUGET_API_KEY`; `commit_packages=true` commits
