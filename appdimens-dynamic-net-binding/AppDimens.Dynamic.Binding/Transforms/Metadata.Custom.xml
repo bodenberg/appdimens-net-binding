@@ -1,0 +1,5 @@
+<metadata>
+  <!-- The custom module. A C# class cannot have a member with its own name, and Kotlin's
+       ScalingCurve.Expression has a property called expression. -->
+  <attr path="/api/package[@name='com.appdimens.dynamic.custom']/class[@name='ScalingCurve.Expression']/method[@name='getExpression' and count(parameter)=0]" name="propertyName">ParsedExpression</attr>
+</metadata>

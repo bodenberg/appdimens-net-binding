@@ -109,4 +109,4 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 - **New upstream Maven release**: see AAR sync above; rebuild + `./scripts/generate-docs.sh` (refreshes binding API.md).
 - **New public API**: XML-doc it (shows up in `API.md`), regenerate docs, add a sample to the package guide.
 - **Publish**: dispatch `release.yml` with `push_nuget=true`, or run the two pack scripts with `--push` plus the bindings
-  (`dotnet pack <X>.Binding -c Release -p:TargetFrameworks=net10.0-android36.0`).
+  (`dotnet pack <X>.Binding -c Release -p:BindingTargetFrameworks=net10.0-android36.0`).

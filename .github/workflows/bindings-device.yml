@@ -73,7 +73,7 @@ jobs:
         working-directory: appdimens-${{ matrix.family }}-net-binding
         run: |
           dotnet build AppDimens.*.SmokeTest/AppDimens.*.SmokeTest.csproj -c Release /m:1 \
-            -p:TargetFrameworks=net10.0-android36.0 -p:GeneratePackageOnBuild=false
+            -p:BindingTargetFrameworks=net10.0-android36.0 -p:GeneratePackageOnBuild=false
 
       - name: Start an emulator
         run: |

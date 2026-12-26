@@ -119,12 +119,12 @@ jobs:
           fi
       - name: Build smoke test (net10.0-android36.0)
         working-directory: ${{ matrix.module }}
-        run: dotnet build AppDimens.*.SmokeTest/AppDimens.*.SmokeTest.csproj -c Release /m:1 -p:TargetFrameworks=net10.0-android36.0
+        run: dotnet build AppDimens.*.SmokeTest/AppDimens.*.SmokeTest.csproj -c Release /m:1 -p:BindingTargetFrameworks=net10.0-android36.0
       - name: Pack binding (net10.0-android36.0)
         working-directory: ${{ matrix.module }}
         run: |
           dotnet pack AppDimens.*.Binding/AppDimens.*.Binding.csproj -c Release /m:1 \
-            -p:TargetFrameworks=net10.0-android36.0 -o "$GITHUB_WORKSPACE/out"
+            -p:BindingTargetFrameworks=net10.0-android36.0 -o "$GITHUB_WORKSPACE/out"
           ls -la "$GITHUB_WORKSPACE/out"
       - uses: actions/upload-artifact@v4
         with:

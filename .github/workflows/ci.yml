@@ -149,7 +149,7 @@ jobs:
   # - A workload 36.x só publica packs de referência da API 36; net8/net9
   #   exigem as workloads 34.x/35.x dos SDKs 8/9.
   #
-  # Por que -p:TargetFrameworks=<tfm>: restringe restore e build a UM TFM,
+  # Por que -p:BindingTargetFrameworks=<tfm>: restringe restore e build a UM TFM,
   # evitando que um TFM não suportado pelo SDK em uso derrube o job inteiro.
   bindings:
     name: Android bindings (${{ matrix.module }}, ${{ matrix.tfm }})
@@ -228,10 +228,10 @@ jobs:
         run: |
           dotnet build AppDimens.*.Binding/AppDimens.*.Binding.csproj -c Release /m:1 \
             -p:GeneratePackageOnBuild=false \
-            -p:TargetFrameworks=${{ matrix.tfm }}
+            -p:BindingTargetFrameworks=${{ matrix.tfm }}
 
       - name: Build smoke test app (${{ matrix.tfm }})
         working-directory: ${{ matrix.module }}
         run: |
           dotnet build AppDimens.*.SmokeTest/AppDimens.*.SmokeTest.csproj -c Release /m:1 \
-            -p:TargetFrameworks=${{ matrix.tfm }}
+            -p:BindingTargetFrameworks=${{ matrix.tfm }}
