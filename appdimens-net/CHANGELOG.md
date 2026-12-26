@@ -21,6 +21,7 @@ change (`scripts/conformance.sh`).
 | `ToDpFromInch`, `ToPxFromInch`, `ToSpFromInch`, `RadiusFromDiameter(…, UnitType.Inch)` | 25.4 times too small | 1 inch = 160 dp at the nominal density |
 | `DimenPhysicalUnits.ToPxFrom*`, `ToSpFrom*` without a context | density and font scale 1 | those of the ambient window, as documented |
 | `AutoResizeTextPx` | ignored the font scale; returned pixels for an empty text | result includes the font scale and still fits the box; always sp |
+| `AutoResize*`, `ResizeRangePx` with a fractional step | the step was added again and again, so long ranges drifted (up to 0.1 dp measured) | each candidate is `min + i × step` |
 | `ResolveFixed(…, asSp: true)` | divided by the font scale | multiplied by it |
 | `ToFitDp`, `FitScaledDp` | same factor as `Sdp` | `min(shorter / 300, longer / 533)` |
 | `Interpolated`, `Logarithmic`, `Power` on the height and width axes (`IHdp`, `LOGWdp`, `PWHdp`…) | smallest width | the axis in the name |
@@ -41,6 +42,7 @@ If yours does, check two things:
 - `DimenPhysicalUnits.RadiusFromCircumference`, `SpaceSwDp(double)`, `TextScale.Of(ctx)`, and `Ssp()`, `Hsp()`, `Wsp()` at
   the end of the `ScaledDp()` / `ScaledSp()` builder.
 - Decimal design values in XAML and in `DimenFunction` (`{ad:Sdp 10.5}`).
+- Sample apps for WPF, Windows Forms and WinUI 3, and a full catalog page in the MAUI one (`samples/`).
 
 ### Compatibility
 
@@ -67,5 +69,7 @@ If yours does, check two things:
 
 - Todos os nomes curtos em todas as estratégias (`16.PWHdpLw()`, `14.FSsp()`, `12.5.SdpPhaPx(ctx)`), com ou sem contexto.
 - `RadiusFromCircumference`, `SpaceSwDp(double)`, `TextScale.Of(ctx)`, `Ssp()`/`Hsp()`/`Wsp()` no builder e valores decimais no XAML.
+- Aplicativos de exemplo para WPF, Windows Forms e WinUI 3, e uma página com o catálogo completo no de MAUI (`samples/`).
+- Passos fracionários do auto-resize não acumulam mais erro: cada candidato é `mínimo + i × passo`.
 - Nenhuma função foi removida ou renomeada. Os construtores das extensões XAML do WPF recebem `double` no lugar de `int`:
   o XAML não muda, mas C# que lê `Value` como `int` precisa de conversão.

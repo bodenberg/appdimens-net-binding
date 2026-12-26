@@ -1,6 +1,7 @@
 using AppDimens.Net.Maui.Platform;
 using AppDimens.Sample.Ui;
 using AppDimens.Sample.Ui.Pages;
+using AppDimens.Samples;
 
 namespace AppDimens.Sample;
 
@@ -21,6 +22,7 @@ public class App : Application
     {
         var window = new Window();
         AppDimensMaui.AttachWindow(window);
+        SampleScreens.Install();
         window.Page = new NavigationPage(new MainPage());
         return window;
     }

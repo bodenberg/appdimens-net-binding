@@ -17,13 +17,14 @@ public static class ResizeMath
         if (stepPx <= 0f) return [lo];
         var capacity = Math.Clamp((int)((hi - lo) / stepPx) + 2, 1, MaxResizeSteps);
         var buf = new float[capacity];
-        var x = lo;
         var epsilon = stepPx * 1e-4f;
         var count = 0;
-        while (x <= hi + epsilon && count < capacity)
+        while (count < capacity)
         {
-            buf[count++] = Math.Min(x, hi);
-            x += stepPx;
+            // lo + count * step, not a running sum: adding a float step thousands of times drifts.
+            var x = lo + count * (double)stepPx;
+            if (!(x <= (double)hi + epsilon)) break; // also stops on NaN
+            buf[count++] = Math.Min((float)x, hi);
         }
         if (count == 0) buf[count++] = lo;
         if (buf[count - 1] < hi - epsilon && count < capacity) buf[count++] = hi;

@@ -1,0 +1,28 @@
+<Application x:Class="AppDimens.WinUI.Sample.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             RequestedTheme="Light">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="Primary" Color="#5B3FA8" />
+            <SolidColorBrush x:Key="Bar" Color="#B7A3E8" />
+            <SolidColorBrush x:Key="Line" Color="#DDD7E8" />
+            <SolidColorBrush x:Key="CodeBack" Color="#F0ECF8" />
+            <SolidColorBrush x:Key="TextSoft" Color="#5A5563" />
+            <Style x:Key="Heading" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold" />
+                <Setter Property="Foreground" Value="{StaticResource Primary}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+            </Style>
+            <Style x:Key="Markup" TargetType="TextBlock">
+                <Setter Property="FontFamily" Value="Consolas" />
+                <Setter Property="Foreground" Value="{StaticResource TextSoft}" />
+                <Setter Property="TextWrapping" Value="Wrap" />
+                <Setter Property="Margin" Value="0,6,0,2" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -217,11 +217,7 @@ public class MainPage : ContentPage
 
         // ── .NET EXTRAS ─────────────────────────────────────────────────
         _root.Add(M3.SectionTitle(".NET extras", pad));
-        NavRow("Scaled details (suffixes a/i/ia)", () => new ScaledDemoPage());
-        NavRow("All strategies table", () => new StrategiesPage());
-        NavRow("Interactive resize & physical units", () => new ResizeDemoPage());
-        NavRow("Custom strategies (factor, formula, builder)", () => new CustomStrategyPage());
-        NavRow("Builders (ScaledDimension / Fit)", () => new BuildersPage());
+        NavRow("Full catalog: every strategy, custom, resize, units, font scale", () => new CatalogPage());
         NavRow("Cache & live metrics", () => new CacheInfoPage());
     }
 
@@ -306,20 +302,16 @@ public class MainPage : ContentPage
                 }
                 if (squareHost.Width > 0)
                 {
-                    var sideUnits = DimenResize.AutoResizeSquarePx((float)squareHost.Width, (float)squareHost.Height, 16, 100, 4, ctx);
-                    var sidePx = sideUnits * density;
-                    square.WidthRequest = sidePx;
-                    square.HeightRequest = sidePx;
-                    squareCaption.Text = $"{(int)Math.Round(sideUnits)}dp";
+                    // The box goes in as pixels; the side comes out in dp, the unit of WidthRequest.
+                    var side = DimenResize.AutoResizeSquarePx((float)squareHost.Width * density, (float)squareHost.Height * density, 16, 100, 4, ctx);
+                    square.WidthRequest = side;
+                    square.HeightRequest = side;
+                    squareCaption.Text = $"{(int)Math.Round(side)}dp";
                 }
                 if (barWHost.Width > 0)
-                {
-                    var wLimitUnits = Math.Max((float)barWHost.Width * density - 8f * density, 20f);
-                    var w = DimenResize.AutoResizeSquarePx(wLimitUnits, 36f, 20, Math.Min(200f, wLimitUnits), 4, ctx);
-                    barWBox.WidthRequest = Math.Clamp(w, 20f, Math.Max(20f, wLimitUnits / density));
-                }
-                var h = DimenResize.AutoResizeSquarePx(40f, 64f, 16, 56, 4, ctx);
-                barHBox.HeightRequest = Math.Clamp(h, 16f, 64f);
+                    barWBox.WidthRequest = Math.Max(20f, new ResizeRangePx(20, 200, 4).ResolveFitting(w => w <= barWHost.Width - 8));
+                if (barHHost.Height > 0)
+                    barHBox.HeightRequest = Math.Max(16f, new ResizeRangePx(16, 56, 4).ResolveFitting(h => h <= barHHost.Height - 8));
             }
             catch { /* layout not ready */ }
         }

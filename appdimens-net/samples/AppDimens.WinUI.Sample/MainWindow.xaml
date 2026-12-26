@@ -1,0 +1,109 @@
+<Window x:Class="AppDimens.WinUI.Sample.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ad="using:AppDimens.Net.WinUI"
+        Title="AppDimens · WinUI 3">
+    <Grid x:Name="Root" Background="#F6F4FA">
+        <Grid.Resources>
+            <!-- For numbers that come from data: {Binding CardWidth, Converter={StaticResource Dimen}} -->
+            <ad:DimenConverter x:Key="Dimen" Function="Sdp" />
+            <x:Double x:Key="WidthFromData">40</x:Double>
+        </Grid.Resources>
+        <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition /></Grid.RowDefinitions>
+
+        <Border Background="{StaticResource Primary}" Padding="{ad:FSdp Value=12}">
+            <StackPanel>
+                <TextBlock Text="AppDimens · WinUI 3" Foreground="White" FontWeight="SemiBold" FontSize="{ad:FSdp Value=20}" />
+                <TextBlock x:Name="Subtitle" Foreground="#E7DFFB" TextWrapping="Wrap" />
+                <TextBlock x:Name="Metrics" Foreground="White" FontFamily="Consolas" TextWrapping="Wrap" Margin="0,4,0,0" />
+            </StackPanel>
+        </Border>
+
+        <!-- The columns are placed by PlaceChoices: four in a row, or two by two in a narrow window. -->
+        <Grid x:Name="Choices" Grid.Row="1" Padding="{ad:FSdp Value=12}" ColumnSpacing="12" RowSpacing="6">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition /><ColumnDefinition /><ColumnDefinition /><ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition Height="Auto" /><RowDefinition Height="Auto" /></Grid.RowDefinitions>
+            <StackPanel x:Name="StrategyChoice">
+                <TextBlock x:Name="StrategyLabel" />
+                <ComboBox x:Name="StrategyBox" HorizontalAlignment="Stretch" SelectionChanged="OnChoice" AutomationProperties.LabeledBy="{Binding ElementName=StrategyLabel}" />
+            </StackPanel>
+            <StackPanel x:Name="ScreenChoice">
+                <TextBlock x:Name="ScreenLabel" />
+                <ComboBox x:Name="ScreenBox" HorizontalAlignment="Stretch" SelectionChanged="OnChoice" AutomationProperties.LabeledBy="{Binding ElementName=ScreenLabel}" />
+            </StackPanel>
+            <StackPanel x:Name="FontScaleChoice">
+                <TextBlock x:Name="FontScaleLabel" />
+                <Slider x:Name="FontScaleSlider" Minimum="0.85" Maximum="2.25" Value="1" StepFrequency="0.05"
+                        ValueChanged="OnFontScale" AutomationProperties.LabeledBy="{Binding ElementName=FontScaleLabel}" />
+            </StackPanel>
+            <CheckBox x:Name="PortugueseBox" Content="Português" VerticalAlignment="Bottom" Click="OnChoice" />
+        </Grid>
+
+        <!-- Side by side when the window is wider than tall, one above the other when it is not: see PlacePanels. -->
+        <Grid x:Name="Body" Grid.Row="2">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="2*" /><ColumnDefinition Width="3*" /></Grid.ColumnDefinitions>
+            <Grid.RowDefinitions><RowDefinition /><RowDefinition /></Grid.RowDefinitions>
+
+            <ScrollViewer x:Name="LeftPanel">
+                <StackPanel Padding="{ad:FSdp Value=8}" Spacing="{ad:FSdp Value=8}">
+                    <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="{ad:FSdp Value=12}" CornerRadius="{ad:FSdp Value=8}">
+                        <StackPanel>
+                            <TextBlock x:Name="PreviewTitle" Style="{StaticResource Heading}" />
+                            <!-- Sized in code: one strategy, chosen at run time (DrawCard). -->
+                            <Border x:Name="Card" Background="{StaticResource CodeBack}" Margin="0,8,0,0">
+                                <StackPanel>
+                                    <Grid x:Name="CardTop">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="Auto" /><ColumnDefinition /></Grid.ColumnDefinitions>
+                                        <Border x:Name="CardIcon" Background="{StaticResource Primary}" VerticalAlignment="Top" />
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock x:Name="CardTitle" FontWeight="SemiBold" TextWrapping="Wrap" IsTextScaleFactorEnabled="False" />
+                                            <TextBlock x:Name="CardBody" Foreground="{StaticResource TextSoft}" TextWrapping="Wrap" IsTextScaleFactorEnabled="False" />
+                                        </StackPanel>
+                                    </Grid>
+                                    <Button x:Name="CardButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Right" IsTextScaleFactorEnabled="False" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="{ad:FSdp Value=12}" CornerRadius="{ad:FSdp Value=8}">
+                        <StackPanel>
+                            <TextBlock x:Name="ResizeTitle" Style="{StaticResource Heading}" />
+                            <TextBlock x:Name="ResizeHint" Foreground="{StaticResource TextSoft}" TextWrapping="Wrap" />
+                            <Slider x:Name="BoxSlider" ValueChanged="OnBoxWidth" AutomationProperties.LabeledBy="{Binding ElementName=ResizeHint}" />
+                            <Border x:Name="Box" Background="{StaticResource CodeBack}" HorizontalAlignment="Left">
+                                <StackPanel>
+                                    <TextBlock x:Name="BoxText" HorizontalAlignment="Center" IsTextScaleFactorEnabled="False" />
+                                    <Border x:Name="BoxSquare" Background="{StaticResource Bar}" HorizontalAlignment="Center">
+                                        <TextBlock x:Name="BoxSquareText" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" IsTextScaleFactorEnabled="False" />
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Background="White" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="{ad:FSdp Value=12}" CornerRadius="{ad:FSdp Value=8}">
+                        <StackPanel>
+                            <TextBlock x:Name="XamlTitle" Style="{StaticResource Heading}" />
+                            <TextBlock Style="{StaticResource Markup}" Text="{}Width=&quot;{ad:SpaceW Value=25}&quot;  Height=&quot;{ad:FSdp Value=16}&quot;" />
+                            <Border x:Name="XamlQuarter" Width="{ad:SpaceW Value=25}" Height="{ad:FSdp Value=16}" Background="{StaticResource Primary}" HorizontalAlignment="Left" />
+                            <TextBlock Style="{StaticResource Markup}" Text="{}Padding=&quot;{ad:Sdp Value=4}&quot;  CornerRadius=&quot;{ad:Sdp Value=4}&quot;" />
+                            <Border Padding="{ad:Sdp Value=4}" CornerRadius="{ad:Sdp Value=4}" Background="{StaticResource Bar}" HorizontalAlignment="Left">
+                                <TextBlock x:Name="XamlText" Text="Aa" FontSize="{ad:Ssp Value=8}" IsTextScaleFactorEnabled="False" />
+                            </Border>
+                            <TextBlock Style="{StaticResource Markup}" Text="{}FontSize=&quot;{ad:Ssp Value=8}&quot;" />
+                            <TextBlock Style="{StaticResource Markup}" Text="{}Width=&quot;{Binding …, Converter={StaticResource Dimen}}&quot;" />
+                            <Border Width="{Binding Source={StaticResource WidthFromData}, Converter={StaticResource Dimen}}" Height="{ad:Hdp Value=4}" Background="{StaticResource Primary}" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+
+            <ScrollViewer x:Name="RightPanel">
+                <StackPanel x:Name="Catalog" Background="#F6F4FA" Padding="{ad:FSdp Value=8}" Spacing="{ad:FSdp Value=8}" />
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

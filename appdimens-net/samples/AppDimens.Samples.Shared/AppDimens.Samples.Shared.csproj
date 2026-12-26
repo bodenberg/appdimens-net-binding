@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- What the sample apps show (MAUI, WPF, Windows Forms, WinUI 3), without any UI framework: each app only draws it. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <RootNamespace>AppDimens.Samples</RootNamespace>
+    <AssemblyName>AppDimens.Samples.Shared</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AppDimens.Net.Sdk\AppDimens.Net.Sdk.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="appdimens-strategies.json" LogicalName="appdimens-strategies.json" />
+  </ItemGroup>
+</Project>

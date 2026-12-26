@@ -7,7 +7,7 @@
 set -euo pipefail
 
 # Commit of the hub whose conformance/ folder is used. Move it when the shared standard changes.
-KIT_COMMIT=aff33467878f0e4a354b107ffd5ae811401b0c05
+KIT_COMMIT=8939c4127c8d557fbb13186ad537576a9407e872
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/artifacts/conformance"

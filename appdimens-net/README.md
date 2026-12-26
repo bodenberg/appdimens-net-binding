@@ -135,7 +135,14 @@ float pad = 16.Sdp();
 
 ## Demo & BenchLab apps
 
-* `samples/AppDimens.Sample` — full KMP-parity demo screen (MAUI).
+[`samples/`](https://github.com/bodenberg/appdimens-net-binding/tree/main/appdimens-net/samples) has a complete app per toolkit.
+All of them draw the same catalog: every strategy, custom strategies in code and from JSON, auto-resize, physical units,
+font scale, orientation and simulated screens.
+
+* `samples/AppDimens.Sample` — MAUI (Android, iOS, Mac Catalyst, Windows).
+* `samples/AppDimens.Wpf.Sample` — WPF, with live `{ad:Sdp 16}` markup.
+* `samples/AppDimens.WinForms.Sample` — Windows Forms.
+* `samples/AppDimens.WinUI.Sample` — WinUI 3, with live `{ad:Sdp Value=16}` markup.
 * `benchlab/AppDimens.BenchLab` — benchmark dashboard (MAUI).
 * `samples/AppDimens.WebDemo` — Blazor WebAssembly self-test suite.
 
