@@ -98,10 +98,15 @@ All calls return `float` **dp** (device-independent units): use them directly fo
 | `a` | adds the **aspect-ratio** correction (very tall/wide screens) | `16.DGSdpa()` |
 | `i` | **ignores multi-window / split-screen** shrinking | `16.DGSdpi()` |
 | `ia` | both | `16.DGSdpia()` |
-| `Px` | same value in **physical pixels** (needs a context) | `16.DGSdpPx(ctx)` |
+| `Px` | same value in **physical pixels** | `16.DGSdpPx(ctx)` |
 
 Every axis has every suffix: `DGSdp`, `DGSdpa`, `DGSdpi`, `DGSdpia`, `DGHdp`, `DGHdpa`, `DGHdpi`, `DGHdpia`,
 `DGWdp`, `DGWdpa`, `DGWdpi`, `DGWdpia`, and the `Px` forms `DGSdpPx`, `DGSdpaPx`, `DGSdpiPx`, `DGSdpiaPx` (same for `H`/`W`).
+
+Text: `DGSsp`, `DGHsp`, `DGWsp` multiply by the font scale of the context, `DGSem`, `DGHem`, `DGWem` do not. Another axis in
+one orientation: `DGSdpPh`, `DGSdpLh`, `DGSdpPw`, `DGSdpLw`, `DGHdpLw`, `DGHdpPw`, `DGWdpLh`, `DGWdpPh`
+([how to read them](../AppDimens.Net/README.md#orientation-inverters)). They take the same suffixes, whole or decimal values,
+and an optional context.
 
 ```csharp
 using AppDimens.Net;

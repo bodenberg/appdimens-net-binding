@@ -4,7 +4,6 @@ on:
   push:
     branches: [main, master]
   pull_request:
-    branches: [main, master]
   workflow_dispatch:
 
 concurrency:
@@ -52,6 +51,27 @@ jobs:
             10.0.x
       - name: Test + pack (core, strategies, MAUI, WPF, WinForms, WinUI)
         run: chmod +x scripts/pack-nuget.sh && ./scripts/pack-nuget.sh
+
+  # Every library of the AppDimens family answers the same cases (github.com/bodenberg/appdimens, conformance/).
+  conformance:
+    name: AppDimens.Net conformance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: appdimens-net
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Generated code is up to date
+        run: |
+          python3 scripts/generate-short-names.py
+          python3 scripts/generate-desktop-api.py
+          git diff --exit-code
+      - name: Shared cases of the AppDimens standard
+        run: ./scripts/conformance.sh
 
   # WPF / Windows Forms need a real Windows desktop session to run.
   desktop-windows:

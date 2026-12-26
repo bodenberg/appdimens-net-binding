@@ -5,15 +5,17 @@ namespace AppDimens.Net.Code.Units;
 
 /// <summary>
 /// Physical units (mm / cm / inch) — approximate real-world size on screen,
-/// density-based. Bit-parity with the Kotlin <c>DimenPhysicalUnits</c>.
+/// density-based: <c>mm / 25.4 = cm / 2.54 = inches</c>, <c>dp = inches × ppi / density</c>.
 /// </summary>
 public static class DimenPhysicalUnits
 {
     private const float MmToInchFactor = 25.4f;
 
-    private static float DensityOf(IAppDimensContext? ctx) => ctx?.Density ?? 1f;
-    private static float XdpiOf(IAppDimensContext? ctx) => ctx?.Xdpi ?? 160f;
-    private static float FontScaleOf(IAppDimensContext? ctx) => ctx?.Configuration.FontScale ?? 1f;
+    // Without a context: the ambient window, or 160 dpi before there is one.
+    private static float DensityOf(IAppDimensContext? ctx) => (ctx ?? AppDimensAmbient.Current)?.Density ?? 1f;
+    private static float XdpiOf(IAppDimensContext? ctx) => (ctx ?? AppDimensAmbient.Current)?.Xdpi ?? 160f;
+    private static float FontScaleOf(IAppDimensContext? ctx) =>
+        (ctx ?? AppDimensAmbient.Current) is { } window ? TextScale.Of(window) : 1f;
 
     public static float ToDpFromMm(float mm, IAppDimensContext? ctx = null) =>
         mm * XdpiOf(ctx) / MmToInchFactor / DensityOf(ctx);
@@ -22,7 +24,7 @@ public static class DimenPhysicalUnits
         ToDpFromMm(cm * 10f, ctx);
 
     public static float ToDpFromInch(float inch, IAppDimensContext? ctx = null) =>
-        inch * XdpiOf(ctx) / MmToInchFactor / DensityOf(ctx);
+        inch * XdpiOf(ctx) / DensityOf(ctx);
 
     public static float ToPxFromMm(float mm, IAppDimensContext? ctx = null) =>
         ToDpFromMm(mm, ctx) * DensityOf(ctx);
@@ -33,6 +35,7 @@ public static class DimenPhysicalUnits
     public static float ToPxFromInch(float inch, IAppDimensContext? ctx = null) =>
         ToDpFromInch(inch, ctx) * DensityOf(ctx);
 
+    // sp = dp / font scale: a toolkit that multiplies text by the font scale draws the exact physical size.
     public static float ToSpFromMm(float mm, IAppDimensContext? ctx = null) =>
         ToPxFromMm(mm, ctx) / (DensityOf(ctx) * FontScaleOf(ctx));
 
@@ -42,18 +45,21 @@ public static class DimenPhysicalUnits
     public static float ToSpFromInch(float inch, IAppDimensContext? ctx = null) =>
         ToPxFromInch(inch, ctx) / (DensityOf(ctx) * FontScaleOf(ctx));
 
-    public static float RadiusFromDiameter(float diameter, UnitType unitType, IAppDimensContext? ctx = null)
+    /// <summary>Radius in dp of a circle with this diameter.</summary>
+    public static float RadiusFromDiameter(float diameter, UnitType unitType, IAppDimensContext? ctx = null) =>
+        ToDp(diameter, unitType, ctx) / 2f;
+
+    /// <summary>Radius in dp of a circle with this circumference.</summary>
+    public static float RadiusFromCircumference(float circumference, UnitType unitType, IAppDimensContext? ctx = null) =>
+        ToDp(circumference, unitType, ctx) / (2f * MathF.PI);
+
+    private static float ToDp(float value, UnitType unitType, IAppDimensContext? ctx) => unitType switch
     {
-        var diameterInDp = unitType switch
-        {
-            UnitType.Mm => ToDpFromMm(diameter, ctx),
-            UnitType.Cm => ToDpFromCm(diameter, ctx),
-            UnitType.Inch => ToDpFromInch(diameter, ctx),
-            UnitType.Dp => diameter,
-            UnitType.Sp => diameter * FontScaleOf(ctx),
-            UnitType.Px => diameter / DensityOf(ctx),
-            _ => diameter,
-        };
-        return diameterInDp / 2f;
-    }
+        UnitType.Mm => ToDpFromMm(value, ctx),
+        UnitType.Cm => ToDpFromCm(value, ctx),
+        UnitType.Inch => ToDpFromInch(value, ctx),
+        UnitType.Sp => value * FontScaleOf(ctx),
+        UnitType.Px => value / DensityOf(ctx),
+        _ => value,
+    };
 }

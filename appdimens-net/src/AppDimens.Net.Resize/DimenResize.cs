@@ -95,23 +95,25 @@ public static class DimenResize
         Math.Clamp(percent / 100f, 0f, 1f);
 
     /// <summary>
-    /// Largest text size in [minSp..maxSp] (stepped) whose estimated width still fits.
+    /// Largest text size in [minSp..maxSp] (stepped) whose estimated width still fits, in sp times the font scale
+    /// of the context: the value to give to <c>FontSize</c>, like <c>Ssp()</c>. 0 when not even <paramref name="minSp"/> fits.
     /// Estimation uses average char width factor of the font size in px.
     /// </summary>
     public static float AutoResizeTextPx(string text, float boxWidthPx,
         float minSp, float maxSp, float stepSp, int maxLines,
         IAppDimensContext ctx, float avgCharWidthFactor = 0.55f)
     {
-        if (string.IsNullOrEmpty(text)) return minSp * ctx.Density;
+        var fontScale = TextScale.Of(ctx);
+        if (string.IsNullOrEmpty(text)) return minSp * fontScale;
         var range = new ResizeRangePx(minSp, maxSp, stepSp <= 0f ? 1f : stepSp);
         var lines = maxLines is <= 0 ? int.MaxValue : maxLines;
-        return range.ResolveFitting(candidatePx =>
+        return range.ResolveFitting(candidateSp =>
         {
-            var candidateTextPx = candidatePx * ctx.Density;
+            var candidateTextPx = candidateSp * fontScale * ctx.Density;
             var estLineWidth = text.Length * candidateTextPx * avgCharWidthFactor;
             var totalLines = Math.Max(1, (int)MathF.Ceiling(estLineWidth / Math.Max(boxWidthPx, 1f)));
             return totalLines <= lines && estLineWidth / lines <= boxWidthPx;
-        });
+        }) * fontScale;
     }
 
     /// <summary>Largest square side in [min..max] (dp) that fits the inner box (px input).</summary>
@@ -126,6 +128,7 @@ public static class DimenResize
         return range.ResolveFitting(candidate => candidate <= limitDp);
     }
 
+    /// <summary>A fixed size in pixels; text (<paramref name="asSp"/>) follows the font scale of the context.</summary>
     public static float ResolveFixed(float valueDp, bool asSp, IAppDimensContext ctx) =>
-        valueDp * ctx.Density / (asSp ? Math.Max(ctx.Configuration.FontScale, 0.01f) : 1f);
+        valueDp * ctx.Density * (asSp ? TextScale.Of(ctx) : 1f);
 }

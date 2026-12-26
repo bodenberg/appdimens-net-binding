@@ -26,10 +26,9 @@ public static class DimenSsp
 {
     public static float Ssp(IAppDimensContext context, int value,
         bool ignoreMultiWindows = false, bool applyAspectRatio = false, float? customSensitivityK = null) =>
-        value.ToDynamicScaledPx(context, DpQualifier.SmallWidth, Inverter.Default,
-            ignoreMultiWindows, applyAspectRatio, customSensitivityK) /
-        (context.Density * context.Configuration.FontScale);
+        value.ToDynamicScaledDp(context, DpQualifier.SmallWidth, Inverter.Default,
+            ignoreMultiWindows, applyAspectRatio, customSensitivityK) * TextScale.Of(context);
 
     public static float Sem(IAppDimensContext context, int value) =>
-        DimenSsp.Ssp(context, value) * context.Configuration.FontScale;
+        value.Sem(context);
 }

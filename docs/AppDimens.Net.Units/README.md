@@ -51,7 +51,10 @@ float labelSpInch  = DimenPhysicalUnits.ToSpFromInch(0.15f, ctx);
 
 The context parameter is optional: without it the ambient context is used.
 
-## Radius from a diameter
+`sp = dp ÷ font scale`: a toolkit that multiplies text by the font scale draws the exact physical size. Where the toolkit
+does not do it (WPF, Windows Forms), use the dp value.
+
+## Radius from a diameter or a circumference
 
 ```csharp
 using AppDimens.Net.Code.Units;
@@ -59,6 +62,7 @@ using AppDimens.Net.Common;
 
 float coinRadius = DimenPhysicalUnits.RadiusFromDiameter(24f, UnitType.Mm);    // in dp
 float dotRadius  = DimenPhysicalUnits.RadiusFromDiameter(0.25f, UnitType.Inch);
+float potRadius  = DimenPhysicalUnits.RadiusFromCircumference(30f, UnitType.Cm);
 ```
 
 ## Example: an on-screen ruler (MAUI / WPF / WinUI)

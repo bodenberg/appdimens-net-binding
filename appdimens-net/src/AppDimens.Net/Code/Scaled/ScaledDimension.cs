@@ -100,6 +100,12 @@ public sealed class ScaledDimension
     public float Sdp() => Resolve(AppDimensAmbient.Require(), DpQualifier.SmallWidth);
     public float Hdp() => Resolve(AppDimensAmbient.Require(), DpQualifier.Height);
     public float Wdp() => Resolve(AppDimensAmbient.Require(), DpQualifier.Width);
+    /// <summary>Text on the smallest width: <see cref="Sdp"/> times the font scale of the context.</summary>
+    public float Ssp() => Sdp() * TextScale.Of(AppDimensAmbient.Require());
+    /// <summary>Text on the height: <see cref="Hdp"/> times the font scale of the context.</summary>
+    public float Hsp() => Hdp() * TextScale.Of(AppDimensAmbient.Require());
+    /// <summary>Text on the width: <see cref="Wdp"/> times the font scale of the context.</summary>
+    public float Wsp() => Wdp() * TextScale.Of(AppDimensAmbient.Require());
     public float Px(DpQualifier defaultQualifier = DpQualifier.SmallWidth)
     {
         var v = Resolve(AppDimensAmbient.Require(), defaultQualifier);

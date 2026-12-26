@@ -48,14 +48,14 @@ public static class ScaledExtensions
     public static float Sdpi(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), ignoreMultiWindows: true);
     public static float Sdpia(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), ignoreMultiWindows: true, applyAspectRatio: true);
 
-    // Orientation inverters for the SW axis: Ph (portrait→uses height), Lh (landscape
-    //→height), Pw (portrait→width), Lw (landscape→width).
+    // Orientation inverters for the SW axis: Ph (in portrait reads the height), Lh (landscape,
+    // height), Pw (portrait, width), Lw (landscape, width).
     public static float SdpPh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
-        v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.PhToLw, imw, ar, k);
+        v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.SwToPh, imw, ar, k);
     public static float SdpLh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
-        v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.LhToPw, imw, ar, k);
+        v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.SwToLh, imw, ar, k);
     public static float SdpPw(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
-        v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.PwToLh, imw, ar, k);
+        v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.SwToPw, imw, ar, k);
     public static float SdpLw(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
         v.ToDynamicScaledDp(ctx, DpQualifier.SmallWidth, Inverter.SwToLw, imw, ar, k);
 
@@ -92,7 +92,7 @@ public static class ScaledExtensions
 
     /// <summary>Height-based; in landscape uses width instead.</summary>
     public static float HdpLw(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
-        v.ToDynamicScaledDp(ctx, DpQualifier.Height, Inverter.PwToLh, imw, ar, k);
+        v.ToDynamicScaledDp(ctx, DpQualifier.Height, Inverter.PhToLw, imw, ar, k);
     public static float HdpLwa(this int v, IAppDimensContext ctx) => v.HdpLw(ctx, ar: true);
     public static float HdpLwi(this int v, IAppDimensContext ctx) => v.HdpLw(ctx, imw: true);
     public static float HdpLwia(this int v, IAppDimensContext ctx) => v.HdpLw(ctx, ar: true, imw: true);
@@ -117,46 +117,34 @@ public static class ScaledExtensions
     public static float Wdpa(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Width, applyAspectRatio: true);
     public static float Wdpi(this double v) => ((float)v).ToDynamicScaledDp(AppDimensAmbient.Require(), DpQualifier.Width, ignoreMultiWindows: true);
 
-    /// <summary>Width-based; in portrait uses height instead.</summary>
+    /// <summary>Width-based; in landscape uses height instead.</summary>
     public static float WdpLh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null) =>
-        v.ToDynamicScaledDp(ctx, DpQualifier.Width, Inverter.LwToPh, imw, ar, k);
+        v.ToDynamicScaledDp(ctx, DpQualifier.Width, Inverter.PwToLh, imw, ar, k);
     public static float WdpLha(this int v, IAppDimensContext ctx) => v.WdpLh(ctx, ar: true);
     public static float WdpLhi(this int v, IAppDimensContext ctx) => v.WdpLh(ctx, imw: true);
     public static float WdpLhia(this int v, IAppDimensContext ctx) => v.WdpLh(ctx, ar: true, imw: true);
 
     // ───────────────────────── SSP — scalable text (sw axis) ─────────────────────────
 
-    private static float SpFromPx(float px, IAppDimensContext ctx) =>
-        px / (ctx.Density * Math.Max(ctx.Configuration.FontScale, 0.01f));
-
-    public static float Ssp(this int v, IAppDimensContext ctx) => SpFromPx(v.SdpPx(ctx), ctx);
-    public static float Sspa(this int v, IAppDimensContext ctx) => SpFromPx(v.SdpaPx(ctx), ctx);
-    public static float Sspi(this int v, IAppDimensContext ctx) => SpFromPx(v.SdpiPx(ctx), ctx);
-    public static float Sspia(this int v, IAppDimensContext ctx) => SpFromPx(v.SdpiaPx(ctx), ctx);
-    public static float Ssp(this int v) => SpFromPx(v.SdpPx(AppDimensAmbient.Require()), AppDimensAmbient.Require());
-    public static float Sspa(this int v) => SpFromPx(v.SdpaPx(AppDimensAmbient.Require()), AppDimensAmbient.Require());
+    // Text as drawn: the scaled value times the font scale of the context (see TextScale).
+    public static float Ssp(this int v, IAppDimensContext ctx) => v.Sdp(ctx) * TextScale.Of(ctx);
+    public static float Sspa(this int v, IAppDimensContext ctx) => v.Sdpa(ctx) * TextScale.Of(ctx);
+    public static float Sspi(this int v, IAppDimensContext ctx) => v.Sdpi(ctx) * TextScale.Of(ctx);
+    public static float Sspia(this int v, IAppDimensContext ctx) => v.Sdpia(ctx) * TextScale.Of(ctx);
+    public static float Ssp(this int v) => v.Ssp(AppDimensAmbient.Require());
+    public static float Sspa(this int v) => v.Sspa(AppDimensAmbient.Require());
 
     // Same lanes as the int overloads, so whole numbers give bit-identical results.
-    public static float Ssp(this double v)
-    {
-        var c = AppDimensAmbient.Require();
-        return SpFromPx(DimenCache.CacheEnabled ? DimenCache.ResolveSdpPx((float)v, c) : ((float)v).ToDynamicScaledPx(c), c);
-    }
+    public static float Ssp(this double v) { var c = AppDimensAmbient.Require(); return v.Sdp(c) * TextScale.Of(c); }
+    public static float Sspa(this double v) { var c = AppDimensAmbient.Require(); return v.Sdpa(c) * TextScale.Of(c); }
 
-    public static float Sspa(this double v)
-    {
-        var c = AppDimensAmbient.Require();
-        return SpFromPx(DimenCache.CacheEnabled
-            ? DimenCache.ResolveSdpaPx((float)v, c)
-            : ((float)v).ToDynamicScaledPx(c, applyAspectRatio: true), c);
-    }
+    public static float Hsp(this int v, IAppDimensContext ctx) => v.Hdp(ctx) * TextScale.Of(ctx);
+    public static float Hspa(this int v, IAppDimensContext ctx) => v.Hdpa(ctx) * TextScale.Of(ctx);
+    public static float Wsp(this int v, IAppDimensContext ctx) => v.Wdp(ctx) * TextScale.Of(ctx);
+    public static float Wspa(this int v, IAppDimensContext ctx) => v.Wdpa(ctx) * TextScale.Of(ctx);
 
-    public static float Hsp(this int v, IAppDimensContext ctx) => SpFromPx(v.HdpPx(ctx), ctx);
-    public static float Hspa(this int v, IAppDimensContext ctx) => SpFromPx(v.HdpaPx(ctx), ctx);
-    public static float Wsp(this int v, IAppDimensContext ctx) => SpFromPx(v.WdpPx(ctx), ctx);
-    public static float Wspa(this int v, IAppDimensContext ctx) => SpFromPx(v.WdpaPx(ctx), ctx);
-
-    /// <summary>Ignores the system font scale (value equals the dp-scaled result).</summary>
+    /// <summary>Ignores the system font scale (value equals the dp-scaled result). Where the toolkit scales text
+    /// by itself (MAUI, WinUI 3), turn that off on the control, or it will still follow the setting.</summary>
     public static float Sem(this int v, IAppDimensContext ctx) => v.Sdp(ctx);
     public static float Hem(this int v, IAppDimensContext ctx) => v.Hdp(ctx);
     public static float Wem(this int v, IAppDimensContext ctx) => v.Wdp(ctx);

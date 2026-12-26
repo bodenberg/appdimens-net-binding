@@ -8,6 +8,7 @@ BenchmarkDotNet.Artifacts/
 # Local NuGet output (scripts/pack-all.sh, publish scripts)
 nuget-publish-*/
 **/artifacts/nuget/
+**/artifacts/conformance/
 
 # Generated dimens (run scripts/generate-dimens.py or build AppDimens.Maui.Resources)
 src/AppDimens.Maui.Resources/Generated/
@@ -64,4 +65,5 @@ google-services.json
 NUGET-PUBLISH.md
 CLAUDE.local.md
 CHANGELOG.md
+!/appdimens-net/CHANGELOG.md
 

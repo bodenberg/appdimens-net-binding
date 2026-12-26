@@ -135,6 +135,8 @@ float title = 20.FitScaledSp()
 
 ## Kernel without the builder: `ToFitDp`
 
+Short names: `16.FTSdp()`, `16.FTSdpa(ctx)`, `16.FTSdpPx(ctx)` (dp unless the name ends in `Px`), and `14.FTSsp()` for text.
+
 `base × min(shorter side / 300, longer side / 533)`: a "contain" factor, limited by the tighter side of the screen, the
 dual of [Fill](../AppDimens.Net.Fill/README.md) (`max`). Same formula as appdimens-kmp and appdimens-dynamic.
 

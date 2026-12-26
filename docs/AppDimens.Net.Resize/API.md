@@ -28,9 +28,9 @@
 |-----------|-------------|
 | `static ValueTuple<float, float> InnerMaxDimensionsPx(float boxWidthPx, float boxHeightPx, float paddingLeftPx = 0f, float paddingRightPx = 0f, float paddingTopPx = 0f, float paddingBottomPx = 0f)` | Inner available dimensions after padding. |
 | `static float AutoResizeSquarePx(float boxWidthPx, float boxHeightPx, float minDp, float maxDp, float stepDp, IAppDimensContext ctx)` | Largest square side in [min..max] (dp) that fits the inner box (px input). |
-| `static float AutoResizeTextPx(string text, float boxWidthPx, float minSp, float maxSp, float stepSp, int maxLines, IAppDimensContext ctx, float avgCharWidthFactor = 0.55f)` | Largest text size in [minSp..maxSp] (stepped) whose estimated width still fits. Estimation uses average char width factor of the font size in px. |
+| `static float AutoResizeTextPx(string text, float boxWidthPx, float minSp, float maxSp, float stepSp, int maxLines, IAppDimensContext ctx, float avgCharWidthFactor = 0.55f)` | Largest text size in [minSp..maxSp] (stepped) whose estimated width still fits, in sp times the font scale of the context: the value to give to `FontSize`, like `Ssp()`. 0 when not even `minSp` fits. Estimation uses average char width factor of the font size in px. |
 | `static float PercentOfBoxToFactor(float percent)` |  |
-| `static float ResolveFixed(float valueDp, bool asSp, IAppDimensContext ctx)` |  |
+| `static float ResolveFixed(float valueDp, bool asSp, IAppDimensContext ctx)` | A fixed size in pixels; text (`asSp`) follows the font scale of the context. |
 
 ### `ResizeMath` (static class)
 

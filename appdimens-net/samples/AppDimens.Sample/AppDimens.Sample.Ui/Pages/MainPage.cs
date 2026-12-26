@@ -183,9 +183,7 @@ public class MainPage : ContentPage
         {
             if (ctx is not null)
             {
-                var density = Math.Max(ctx.Density, 0.01f);
-                var px = DemoCalc.DpF(landscape ? 11f : 16f, s, ctx) * density;
-                spPlain = px / (density * Math.Max(ctx.Configuration.FontScale, 0.01f));
+                spPlain = DemoCalc.DpF(landscape ? 11f : 16f, s, ctx) * TextScale.Of(ctx);
             }
         }
         catch { /* keep fallback */ }
@@ -299,13 +297,12 @@ public class MainPage : ContentPage
             {
                 var ctx = Ctx();
                 var density = Math.Max(ctx.Density, 0.01f);
-                var fontDiv = density * Math.Max(ctx.Configuration.FontScale, 0.01f);
 
                 if (textBox.Width > 0)
                 {
                     var innerPx = Math.Max((float)textBox.Width * density - 16f * density, density);
-                    var spPx = DimenResize.AutoResizeTextPx(sample, innerPx, 10, 22, 1, maxLines: 3, ctx);
-                    textLabel.FontSize = Math.Clamp(spPx / fontDiv, 10f, 22f);
+                    var sp = DimenResize.AutoResizeTextPx(sample, innerPx, 10, 22, 1, maxLines: 3, ctx);
+                    textLabel.FontSize = Math.Max(sp, 10f);
                 }
                 if (squareHost.Width > 0)
                 {

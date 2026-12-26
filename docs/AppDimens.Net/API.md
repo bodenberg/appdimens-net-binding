@@ -7,7 +7,7 @@
 
 | Assembly | Public types |
 |----------|-------------:|
-| `AppDimens.Net` | 26 |
+| `AppDimens.Net` | 28 |
 
 ## Namespace `AppDimens.Net`
 
@@ -92,10 +92,13 @@ Fluent builder mirroring Kotlin `DimenScaled`: chain conditional entries whose p
 | `ScaledDimension Screen(UiModeType uiModeType, float customValue, DpQualifier? finalQualifierResolver = null)` |  |
 | `ScaledDimension Screen(UiModeType? uiModeType, DpQualifier? qualifierType, float qualifierValue, Orientation orientation, float customValue, DpQualifier? finalQualifierResolver = null, Inverter inverter = Inverter.Default)` |  |
 | `float Hdp()` |  |
+| `float Hsp()` | Text on the height: `Hdp` times the font scale of the context. |
 | `float Px(DpQualifier defaultQualifier = DpQualifier.SmallWidth)` |  |
 | `float Resolve(IAppDimensContext ctx, DpQualifier defaultQualifier = DpQualifier.SmallWidth)` | Resolves against an explicit window context. |
 | `float Sdp()` | Resolves through the ambient context with the cached full path. |
+| `float Ssp()` | Text on the smallest width: `Sdp` times the font scale of the context. |
 | `float Wdp()` |  |
+| `float Wsp()` | Text on the width: `Wdp` times the font scale of the context. |
 | `static ScaledDimension Create(float base)` |  |
 
 ### `ScaledDimensionExtensions` (static class)
@@ -177,7 +180,7 @@ Scaled extension surface. Parameterless overloads resolve through the ambient wi
 | `float SdpiaPx(this int v, IAppDimensContext ctx)` |  |
 | `float Sem(this double v)` |  |
 | `float Sem(this int v)` |  |
-| `float Sem(this int v, IAppDimensContext ctx)` | Ignores the system font scale (value equals the dp-scaled result). |
+| `float Sem(this int v, IAppDimensContext ctx)` | Ignores the system font scale (value equals the dp-scaled result). Where the toolkit scales text by itself (MAUI, WinUI 3), turn that off on the control, or it will still follow the setting. |
 | `float Ssp(this double v)` |  |
 | `float Ssp(this int v)` |  |
 | `float Ssp(this int v, IAppDimensContext ctx)` |  |
@@ -189,7 +192,7 @@ Scaled extension surface. Parameterless overloads resolve through the ambient wi
 | `float Wdp(this double v)` |  |
 | `float Wdp(this int v)` |  |
 | `float Wdp(this int v, IAppDimensContext ctx)` |  |
-| `float WdpLh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null)` | Width-based; in portrait uses height instead. |
+| `float WdpLh(this int v, IAppDimensContext ctx, bool ar = false, bool imw = false, float? k = null)` | Width-based; in landscape uses height instead. |
 | `float WdpLha(this int v, IAppDimensContext ctx)` |  |
 | `float WdpLhi(this int v, IAppDimensContext ctx)` |  |
 | `float WdpLhia(this int v, IAppDimensContext ctx)` |  |
@@ -220,6 +223,522 @@ Shared helper used across strategy modules.
 | Signature | Description |
 |-----------|-------------|
 | `static bool IsTargetOrientation(ScreenConfiguration cfg, Orientation orientation)` |  |
+
+### `ScaledShortNames` (static class)
+
+Short names of the Scaled strategy: `` + axis (`S` smallest width, `H` height, `W` width) + `dp`, `sp` (text, multiplied by the font scale of the context) or `em` (text without it) + orientation token (`Lw`: in landscape reads the width; also `Lh`, `Ph`, `Pw`) + flags (`a` aspect ratio, `i` ignore multi-window) + `Px` for pixels. Without a context the ambient one is used.
+
+**Extension methods**
+
+| Signature | Description |
+|-----------|-------------|
+| `float Hdp(this double v, IAppDimensContext ctx)` |  |
+| `float HdpLw(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLw(this int v)` |  |
+| `float HdpLwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwa(this int v)` |  |
+| `float HdpLwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwi(this int v)` |  |
+| `float HdpLwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwia(this int v)` |  |
+| `float HdpLwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpLwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPw(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPw(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpPwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HdpPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hdpa(this double v, IAppDimensContext ctx)` |  |
+| `float HdpaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpaPx(this int v)` |  |
+| `float Hdpi(this double v, IAppDimensContext ctx)` |  |
+| `float HdpiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hdpia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hdpia(this int v)` |  |
+| `float HdpiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HdpiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hem(this double v, IAppDimensContext ctx)` |  |
+| `float HemLw(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLw(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemLwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemLwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPw(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPw(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hema(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hema(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hemi(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hemi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hemia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hemia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HemiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HemiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hsp(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hsp(this int v)` |  |
+| `float HspLw(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLw(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspLwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspLwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPw(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPw(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hspa(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hspa(this int v)` |  |
+| `float HspaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hspi(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hspi(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Hspia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Hspia(this int v, IAppDimensContext ctx = null)` |  |
+| `float HspiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float HspiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLh(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLh(this int v)` |  |
+| `float SdpLhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLha(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLha(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLw(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLw(this int v)` |  |
+| `float SdpLwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpLwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPh(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPh(this int v)` |  |
+| `float SdpPhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPha(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPha(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPw(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPw(this int v)` |  |
+| `float SdpPwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpPwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SdpPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float Sdpi(this double v, IAppDimensContext ctx)` |  |
+| `float SdpiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpiPx(this int v)` |  |
+| `float Sdpia(this double v, IAppDimensContext ctx)` |  |
+| `float SdpiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SdpiaPx(this int v)` |  |
+| `float Sem(this double v, IAppDimensContext ctx)` |  |
+| `float SemLh(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLh(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLha(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLha(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLw(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLw(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemLwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemLwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPh(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPh(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPha(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPha(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPw(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPw(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Sema(this double v, IAppDimensContext ctx = null)` |  |
+| `float Sema(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Semi(this double v, IAppDimensContext ctx = null)` |  |
+| `float Semi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Semia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Semia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SemiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SemiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Ssp(this double v, IAppDimensContext ctx)` |  |
+| `float SspLh(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLh(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLha(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLha(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLw(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLw(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspLwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspLwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPh(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPh(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPha(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPha(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPw(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPw(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwa(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwa(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwi(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwi(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwia(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwia(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPwiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPwiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float SspPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Sspa(this double v, IAppDimensContext ctx)` |  |
+| `float SspaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Sspi(this double v, IAppDimensContext ctx = null)` |  |
+| `float Sspi(this int v)` |  |
+| `float SspiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Sspia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Sspia(this int v)` |  |
+| `float SspiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float SspiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wdp(this double v, IAppDimensContext ctx)` |  |
+| `float WdpLh(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLh(this int v)` |  |
+| `float WdpLhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpLha(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLha(this int v)` |  |
+| `float WdpLhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhi(this int v)` |  |
+| `float WdpLhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhia(this int v)` |  |
+| `float WdpLhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpLhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPh(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPh(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPha(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPha(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpPhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WdpPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wdpa(this double v, IAppDimensContext ctx)` |  |
+| `float WdpaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpaPx(this int v)` |  |
+| `float Wdpi(this double v, IAppDimensContext ctx)` |  |
+| `float WdpiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wdpia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wdpia(this int v)` |  |
+| `float WdpiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WdpiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wem(this double v, IAppDimensContext ctx)` |  |
+| `float WemLh(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLh(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLha(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLha(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemLhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemLhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPh(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPh(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPha(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPha(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wema(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wema(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wemi(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wemi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wemia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wemia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WemiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WemiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wsp(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wsp(this int v)` |  |
+| `float WspLh(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLh(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLha(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLha(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspLhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspLhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPh(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPh(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPhPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPhPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPha(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPha(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPhaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPhaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPhi(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPhi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPhiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPhiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPhia(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPhia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPhiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPhiaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wspa(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wspa(this int v)` |  |
+| `float WspaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspaPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wspi(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wspi(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspiPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspiPx(this int v, IAppDimensContext ctx = null)` |  |
+| `float Wspia(this double v, IAppDimensContext ctx = null)` |  |
+| `float Wspia(this int v, IAppDimensContext ctx = null)` |  |
+| `float WspiaPx(this double v, IAppDimensContext ctx = null)` |  |
+| `float WspiaPx(this int v, IAppDimensContext ctx = null)` |  |
 
 ## Namespace `AppDimens.Net.Common`
 
@@ -505,7 +1024,7 @@ Inherits / implements: `IAppDimensContext`, `IDisposable`
 | `UiModeType UiModeType { get; }` |  |
 | `bool IsInMultiWindowMode { get; }` | Desktop windows are never "split screen"; override for custom hosts. |
 | `float Density { get; }` |  |
-| `float FontScale { get; set; }` | Text scale applied to `Ssp`-family values (1.0 = system default). |
+| `float FontScale { get; set; }` | Font scale that `Ssp()` applies (1 = normal text), used from the next `Update` on. Leave it at 1 where the toolkit already scales text, as WinUI 3 does; see `TextScale`. |
 | `float Xdpi { get; }` |  |
 
 **Methods**
@@ -609,6 +1128,16 @@ Inherits / implements: `IEquatable<ScreenConfiguration>`
 | `const int OrientationPortrait` |  |
 | `const int OrientationUndefined` |  |
 | `static readonly ScreenConfiguration Default` | Synthetic baseline window (300x533 @ 160 dpi) used by tests and defaults. |
+
+### `TextScale` (static class)
+
+The text size the user chose in the system, as the library applies it to the `sp` names (`14.Ssp()`).
+
+**Methods**
+
+| Signature | Description |
+|-----------|-------------|
+| `static float Of(IAppDimensContext context)` | Font scale of the context; 1 when it is zero, negative or not a number. |
 
 ### `DimenCache.ValueType` (enum)
 

@@ -156,7 +156,7 @@ using AppDimens.Net.Maui.Platform;
 // Custom multi-window detection (default: heuristic based on window vs. screen size)
 AppDimensMaui.AttachWindow(new Window(), multiWindowProbe: () => false);
 
-// Force a font scale (previews, accessibility tests)
+// Force a font scale (previews, text with FontAutoScalingEnabled="False"); 1 by default, MAUI applies the system setting
 WindowDimensScope.FontScaleOverride = 1.3;
 AppDimensMaui.Primary?.Update();
 ```
