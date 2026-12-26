@@ -167,12 +167,6 @@ jobs:
           - net9.0-android35.0
           - net10.0-android36.0
         include:
-          - module: appdimens-sdps-net-binding
-            aar_version: 3.2.0
-          - module: appdimens-ssps-net-binding
-            aar_version: 3.2.0
-          - module: appdimens-dynamic-net-binding
-            aar_version: 3.2.0
           - tfm: net8.0-android34.0
             api_level: 34
             sdk_band: 8.0.100
@@ -219,13 +213,15 @@ jobs:
             exit 1
           fi
 
-      # AARs are versioned in Jars/ (refresh with scripts/sync-aar-from-maven.sh); only verify
-      # the expected version is the one referenced by the binding project.
-      - name: Verify AAR ${{ matrix.aar_version }}
+      # The AARs are committed in Jars/ (scripts/sync-aar-from-maven.sh replaces them). Their version is only
+      # written in the binding project; a leftover of another version would be bound together with the right one.
+      - name: Verify the embedded AARs
         working-directory: ${{ matrix.module }}
         run: |
-          ls AppDimens.*.Binding/Jars/*-${{ matrix.aar_version }}.aar
-          grep -q -- '-${{ matrix.aar_version }}.aar' AppDimens.*.Binding/AppDimens.*.Binding.csproj
+          version="$(sed -n 's:.*<AppDimensAarVersion>\(.*\)</AppDimensAarVersion>.*:\1:p' AppDimens.*.Binding/*.csproj)"
+          echo "AAR version: $version"
+          ls AppDimens.*.Binding/Jars/*-"$version".aar
+          if ls AppDimens.*.Binding/Jars/*.aar | grep -v -- "-$version.aar"; then echo "::error::AARs of another version"; exit 1; fi
 
       - name: Build binding (${{ matrix.tfm }})
         working-directory: ${{ matrix.module }}

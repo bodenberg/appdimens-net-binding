@@ -151,7 +151,7 @@ dotnet test appdimens-net/tests/AppDimens.Net.Desktop.Tests
 
 # Android bindings
 ./build-bindings.sh
-cd appdimens-sdps-net-binding && ./scripts/sync-aar-from-maven.sh 3.2.0   # refresh AAR + .pom/.module/-javadoc.jar
+./scripts/sync-aar-from-maven.sh sdps 3.2.0   # refresh AAR + .pom/.module/-javadoc.jar (sdps, ssps or dynamic)
 
 # Documentation
 ./scripts/generate-docs.sh

@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using AppDimens.Binding.Smoke;
 using Com.Appdimens.Ssps;
 using Com.Appdimens.Ssps.Code;
 
@@ -77,5 +78,17 @@ public class MainActivity : Activity
                 $"sspMode(16/28) = {modePx}px\n" +
                 $"(binding OK · {reason})";
         }
+
+        var config = Resources!.Configuration!;
+        var pxPerUnit = (int)config.DensityDpi / 160f * config.FontScale;
+        var check = new SelfCheck(reason);
+        foreach (var v in new[] { 1, 16, 100, 600 })
+        {
+            check.ResourceStep($"ssp({v})", () => DimenSsp.Ssp(this, v), v, config.SmallestScreenWidthDp, pxPerUnit);
+            check.ResourceStep($"hsp({v})", () => DimenSsp.Hsp(this, v), v, config.ScreenHeightDp, pxPerUnit);
+            check.ResourceStep($"wsp({v})", () => DimenSsp.Wsp(this, v), v, config.ScreenWidthDp, pxPerUnit);
+        }
+        check.Equal("mode without a fold", () => modeFoldPx, modePx);
+        check.Done($"{config.ScreenWidthDp}x{config.ScreenHeightDp}dp sw{config.SmallestScreenWidthDp} {(int)config.DensityDpi}dpi font {config.FontScale}");
     }
 }
