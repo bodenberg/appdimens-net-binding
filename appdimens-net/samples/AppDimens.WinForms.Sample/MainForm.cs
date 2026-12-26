@@ -232,7 +232,9 @@ public sealed class MainForm : Form
         foreach (var (control, size, family, style) in _texts) control.Font = FontOf(family, size.FSsp(), style);
         _header.Padding = _choices.Padding = DimenPx.Padding(12.FSdp());
         foreach (var box in new Control[] { _strategy, _screen, _fontScale }) box.Width = DimenPx.ToPx(170 * Math.Max(1, _state.FontScale));
-        _fontScale.Height = _strategy.Height;
+        // A combo box takes its height from the font only after the panel measured it: ask for the room before.
+        foreach (var box in new[] { _strategy, _screen }) box.MinimumSize = new Size(box.Width, box.PreferredHeight);
+        _fontScale.Height = _strategy.PreferredHeight;
         _boxWidth.Height = DimenPx.ToPx(28);
         foreach (var panel in _panels)
         {
@@ -392,6 +394,7 @@ public sealed class MainForm : Form
     /// <summary>Opens each case of <see cref="SampleSnapshot"/>, checks that the sizes followed and saves a picture.</summary>
     public void TakeSnapshots(string folder)
     {
+        var problems = new List<string>();
         foreach (var shot in SampleSnapshot.All)
         {
             _state.ScreenIndex = 0;
@@ -409,16 +412,17 @@ public sealed class MainForm : Form
             SampleSnapshot.Check($"{shot.Name}, form width", shot.WidthDp, c.ScreenWidthDp);
             SampleSnapshot.Check($"{shot.Name}, title", DimenPx.ToPt(20.FSsp()), _title.Font.SizeInPoints);
             SampleSnapshot.Check($"{shot.Name}, columns", c.IsLandscape ? 2 : 1, _body.ColumnCount);
-            CheckLayout(shot.Name, this);
+            CheckLayout(shot.Name, this, problems);
             Save(this, Path.Combine(folder, $"winforms-{shot.Name}.png"));
         }
         Save(_catalog, Path.Combine(folder, "winforms-6-catalog.png"));
+        if (problems.Count > 0) throw new InvalidOperationException(string.Join(Environment.NewLine, problems));
     }
 
     /// <summary>
-    /// Fails when a control leaves its parent (panels that scroll may be longer, not wider), covers a sibling, or cuts its text.
+    /// Notes each control that leaves its parent (panels that scroll may be longer, not wider), covers a sibling or cuts its text.
     /// </summary>
-    private static void CheckLayout(string shot, Control parent)
+    private static void CheckLayout(string shot, Control parent, List<string> problems)
     {
         var area = parent.ClientSize;
         var children = parent.Controls.Cast<Control>().Where(c => c is { Visible: true, Width: > 0, Height: > 0 }).ToArray();
@@ -427,12 +431,12 @@ public sealed class MainForm : Form
         {
             var name = $"{shot}: {child.GetType().Name} \"{child.Text}\" {child.Bounds} in {parent.GetType().Name} {area}";
             if (child.Left < -1 || child.Right > area.Width + 1 || (!scrolls && child.Bottom > area.Height + 1))
-                throw new InvalidOperationException($"{name}: outside");
+                problems.Add($"{name}: outside");
             if (child is Label { AutoSize: false } label && label.Text != "" && TextRenderer.MeasureText(label.Text, label.Font).Height > label.Height + 2)
-                throw new InvalidOperationException($"{name}: text cut");
+                problems.Add($"{name}: text cut");
             if (children.FirstOrDefault(c => c != child && Rectangle.Inflate(c.Bounds, -1, -1).IntersectsWith(child.Bounds)) is { } other)
-                throw new InvalidOperationException($"{name}: covers {other.GetType().Name} \"{other.Text}\" {other.Bounds}");
-            CheckLayout(shot, child);
+                problems.Add($"{name}: covers {other.GetType().Name} \"{other.Text}\" {other.Bounds}");
+            CheckLayout(shot, child, problems);
         }
     }
 
