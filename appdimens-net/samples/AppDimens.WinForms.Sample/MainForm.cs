@@ -231,10 +231,6 @@ public sealed class MainForm : Form
 
         foreach (var (control, size, family, style) in _texts) control.Font = FontOf(family, size.FSsp(), style);
         _header.Padding = _choices.Padding = DimenPx.Padding(12.FSdp());
-        foreach (var box in new Control[] { _strategy, _screen, _fontScale }) box.Width = DimenPx.ToPx(170 * Math.Max(1, _state.FontScale));
-        // A combo box takes its height from the font only after the panel measured it: ask for the room before.
-        foreach (var box in new[] { _strategy, _screen }) box.MinimumSize = new Size(box.Width, box.PreferredHeight);
-        _fontScale.Height = _strategy.PreferredHeight;
         _boxWidth.Height = DimenPx.ToPx(28);
         foreach (var panel in _panels)
         {
@@ -249,8 +245,23 @@ public sealed class MainForm : Form
             bar.Size = DimenPx.Size(row.Unit == "dp" ? Math.Min(row.Value(context), 200) : 0, row.Unit == "dp" ? 4 : 0);
         }
         ResumeLayout(true);
+        PlaceChoices();
         DrawCard(SampleCard.Measure(_state.Strategy, context));
         DrawBox(context);
+    }
+
+    /// <summary>Each label over its control, with room for the text at any font scale.</summary>
+    private void PlaceChoices()
+    {
+        var width = DimenPx.ToPx(170 * Math.Max(1, _state.FontScale));
+        foreach (var (label, control) in new (Label, Control)[] { (_strategyLabel, _strategy), (_screenLabel, _screen), (_fontScaleLabel, _fontScale) })
+        {
+            var height = Math.Max(_strategy.Height, _strategy.PreferredHeight);
+            label.Location = Point.Empty;
+            control.SetBounds(0, label.PreferredHeight, width, height);
+            control.Parent!.Size = new Size(Math.Max(width, label.PreferredWidth), label.PreferredHeight + height + 2);
+        }
+        _choices.PerformLayout();
     }
 
     /// <summary>Side by side when the form is wider than tall, one above the other when it is not.</summary>
@@ -352,11 +363,12 @@ public sealed class MainForm : Form
         return table;
     }
 
-    private static TableLayoutPanel Pair(Label label, Control control)
+    /// <summary>Placed by <see cref="PlaceChoices"/>.</summary>
+    private static Panel Pair(Label label, Control control)
     {
-        var table = new TableLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, ColumnCount = 1, Margin = new Padding(0, 0, 12, 4) };
-        table.Controls.AddRange([label, control]);
-        return table;
+        var panel = new Panel { Margin = new Padding(0, 0, 12, 4) };
+        panel.Controls.AddRange([label, control]);
+        return panel;
     }
 
     /// <summary>A panel with rounded corners.</summary>
