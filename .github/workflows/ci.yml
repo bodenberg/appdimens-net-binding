@@ -94,6 +94,51 @@ jobs:
         run: |
           dotnet build appdimens-sdps-net/src/AppDimens.Sdps.WinUI/AppDimens.Sdps.WinUI.csproj -c Release
           dotnet build appdimens-net/src/AppDimens.Net.WinUI/AppDimens.Net.WinUI.csproj -c Release
+      # Each sample opens its window at several sizes, checks that the sizes followed and saves pictures.
+      - name: Run the sample apps (WPF, Windows Forms, WinUI 3)
+        shell: pwsh
+        run: |
+          $failed = @()
+          foreach ($app in 'Wpf', 'WinForms', 'WinUI') {
+            $name = "AppDimens.$app.Sample"
+            dotnet build "appdimens-net/samples/$name/$name.csproj" -c Release -o "out/$name"
+            if ($LASTEXITCODE -ne 0) { $failed += "$app (build)"; continue }
+            $run = Start-Process "out/$name/$name.exe" -ArgumentList '--snapshot', "$PWD/snapshots" -PassThru -RedirectStandardError "$app.err"
+            if (-not $run.WaitForExit(120000)) { $run.Kill(); $failed += "$app (did not finish)" }
+            elseif ($run.ExitCode -ne 0) { $failed += "$app (exit code $($run.ExitCode))" }
+            Get-Content "$app.err"
+          }
+          Get-ChildItem snapshots -Filter *.txt -ErrorAction SilentlyContinue | Get-Content
+          Get-ChildItem snapshots -ErrorAction SilentlyContinue | Format-Table Name, Length
+          if ($failed) { Write-Output "::error::Samples failed: $($failed -join ', ')"; exit 1 }
+          if ((Get-ChildItem snapshots -Filter *.png).Count -ne 18) { Write-Output '::error::Expected 18 pictures'; exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sample-snapshots
+          path: snapshots/
+
+  # The MAUI sample as a real Android app; its pages are the same on every platform.
+  maui-sample:
+    name: MAUI sample app (Android)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: appdimens-net
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Install workload
+        run: dotnet workload install maui-android
+      - name: Build
+        run: |
+          dotnet build samples/AppDimens.Sample/AppDimens.Sample/AppDimens.Sample.csproj -c Release -f net10.0-android36.1 \
+            -t:InstallAndroidDependencies -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AcceptAndroidSDKLicenses=true
+          dotnet build samples/AppDimens.Sample/AppDimens.Sample/AppDimens.Sample.csproj -c Release -f net10.0-android36.1 \
+            -p:AndroidSdkDirectory="$ANDROID_HOME"
 
   # Cada TFM é construído com o SDK .NET correspondente.
   #

@@ -66,6 +66,8 @@ Regenerate the markup/enum files with `python3 scripts/generate-desktop-api.py` 
 
 ## Apps
 
-* `samples/AppDimens.Sample(.Ui)` — M3 demo screen mirroring the KMP Compose demo.
+* `samples/AppDimens.Samples.Shared` — what every sample shows, without a UI framework (tested by `SampleCatalogTests`).
+* `samples/AppDimens.Sample(.Ui)` — MAUI: M3 screen mirroring the KMP Compose demo, plus the shared catalog.
+* `samples/AppDimens.Wpf.Sample`, `AppDimens.WinForms.Sample`, `AppDimens.WinUI.Sample` — desktop apps; CI runs them.
 * `benchlab/AppDimens.BenchLab.*` — dark benchmark dashboard.
 * `samples/AppDimens.WebDemo` — Blazor WASM self-test suite.

@@ -4,7 +4,11 @@
     <Project Path="benchlab/AppDimens.BenchLab/AppDimens.BenchLab.Core/AppDimens.BenchLab.Core.csproj" />
     <Project Path="benchlab/AppDimens.BenchLab/AppDimens.BenchLab.Ui/AppDimens.BenchLab.Ui.csproj" />
   </Folder>
-  <Folder Name="/samples/" />
+  <Folder Name="/samples/">
+    <Project Path="samples/AppDimens.Samples.Shared/AppDimens.Samples.Shared.csproj" />
+    <Project Path="samples/AppDimens.WinForms.Sample/AppDimens.WinForms.Sample.csproj" />
+    <Project Path="samples/AppDimens.Wpf.Sample/AppDimens.Wpf.Sample.csproj" />
+  </Folder>
   <Folder Name="/samples/AppDimens.Sample/">
     <Project Path="samples/AppDimens.Sample/AppDimens.Sample.Ui/AppDimens.Sample.Ui.csproj" />
   </Folder>

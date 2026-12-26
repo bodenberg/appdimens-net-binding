@@ -17,6 +17,7 @@
     <ProjectReference Include="..\..\src\AppDimens.Net.Sdk\AppDimens.Net.Sdk.csproj" />
     <ProjectReference Include="..\..\src\AppDimens.Net.Maui\AppDimens.Net.Maui.csproj" />
     <ProjectReference Include="..\..\benchlab\AppDimens.BenchLab\AppDimens.BenchLab.Core\AppDimens.BenchLab.Core.csproj" />
+    <ProjectReference Include="..\..\samples\AppDimens.Samples.Shared\AppDimens.Samples.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

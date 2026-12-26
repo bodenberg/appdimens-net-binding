@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs on Windows; compiles everywhere. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <RootNamespace>AppDimens.WinForms.Sample</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <InvariantGlobalization>false</InvariantGlobalization>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+  <!-- In your app: dotnet add package AppDimens.Net.WinForms (and AppDimens.Net.Sdk for every strategy). -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AppDimens.Net.WinForms\AppDimens.Net.WinForms.csproj" />
+    <ProjectReference Include="..\AppDimens.Samples.Shared\AppDimens.Samples.Shared.csproj" />
+  </ItemGroup>
+</Project>

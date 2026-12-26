@@ -42,7 +42,6 @@ public static class DemoCalc
     public static string LabelEn(this DemoCalcStrategy s) => s switch
     {
         DemoCalcStrategy.Scaled => "Scaled (default)",
-        DemoCalcStrategy.Density => "Densidade",
         _ => s.ToString(),
     };
 

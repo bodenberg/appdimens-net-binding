@@ -33,6 +33,18 @@ public class ResizeAndUnitsTests
         Assert.Equal(10_000f, roomy[^1]);
     }
 
+    [Theory]
+    [InlineData(10f, 11f, 0.1f)]
+    [InlineData(0f, 400f, 0.1f)]
+    [InlineData(8f, 200f, 0.05f)]
+    public void Steps_do_not_drift(float min, float max, float step)
+    {
+        var steps = ResizeMath.BuildStepsPx(min, max, step);
+        for (var i = 0; i < steps.Length - 1; i++)
+            Assert.Equal((float)(min + i * (double)step), steps[i]);
+        Assert.Equal(max, steps[^1]);
+    }
+
     [Fact]
     public void Binary_search_returns_largest_fitting()
     {
