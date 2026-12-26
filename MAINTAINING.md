@@ -72,7 +72,7 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
   every sample, demo and benchmark project,
   bindings matrix net8/9/10-android (verifies the versioned AARs; does not re-download them).
 - `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 26 packages** into the
-  `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org with `NUGET_API_KEY`; `commit_packages=true` commits
+  `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org by trusted publishing, with no stored key (setup in the workflow); `commit_packages=true` commits
   the `.nupkg`/`.snupkg` files to `nupkgs/<version>/` on the dispatched branch (pull before pushing again). Bindings are packed for
   `net10.0-android36.0` (same as previous releases).
 
