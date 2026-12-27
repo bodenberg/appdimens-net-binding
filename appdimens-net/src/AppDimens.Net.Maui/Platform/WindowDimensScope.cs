@@ -5,7 +5,8 @@ namespace AppDimens.Net.Maui.Platform;
 
 /// <summary>
 /// Live window scope backed by a MAUI <see cref="Window"/>: recomputes the immutable
-/// <see cref="ScreenConfiguration"/> on every SizeChanged / DisplayInfoChanged and
+/// <see cref="ScreenConfiguration"/> on every resize, on every move to a
+/// monitor with another density and on every display change, and
 /// notifies registered listeners synchronously — the .NET counterpart of the KMP
 /// event-driven config watcher.
 /// </summary>
@@ -27,7 +28,14 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
 
     public ScreenConfiguration Configuration { get; private set; } = ScreenConfiguration.Default;
 
-    public float Density => (float)DeviceDisplay.MainDisplayInfo.Density;
+    /// <summary>
+    /// Density of the monitor that shows the window. The main display is used only until the window is on the screen,
+    /// because MAUI answers 1 before that.
+    /// </summary>
+    public float Density =>
+        _window.Handler is not null && _window.DisplayDensity is > 0f and var density
+            ? density
+            : (float)DeviceDisplay.MainDisplayInfo.Density;
 
     public float Xdpi => 160f * Density;
 
@@ -57,12 +65,16 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
         {
             if (_attached) return;
             _window.SizeChanged += OnSizeChanged;
+            _window.DisplayDensityChanged += OnDensityChanged;
+            _window.HandlerChanged += OnSizeChanged;
             DeviceDisplay.MainDisplayInfoChanged += OnDisplayInfoChanged;
             _attached = true;
         }
     }
 
     private void OnSizeChanged(object? sender, EventArgs e) => Update();
+
+    private void OnDensityChanged(object? sender, DisplayDensityChangedEventArgs e) => Update();
 
     private void OnDisplayInfoChanged(object? sender, DisplayInfoChangedEventArgs e) => Update();
 
@@ -126,6 +138,8 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
         {
             if (!_attached) return;
             _window.SizeChanged -= OnSizeChanged;
+            _window.DisplayDensityChanged -= OnDensityChanged;
+            _window.HandlerChanged -= OnSizeChanged;
             DeviceDisplay.MainDisplayInfoChanged -= OnDisplayInfoChanged;
             _attached = false;
             _listeners.Clear();

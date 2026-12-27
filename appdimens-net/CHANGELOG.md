@@ -36,6 +36,8 @@ If yours does, check two things:
 
 ### Fixed
 
+- MAUI: a window on a second monitor used the density of the main one. `WindowDimensScope` now takes the density of the monitor
+  that shows the window and follows it when the window moves.
 - Custom strategies: formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They ended
   the process with a stack overflow, which .NET cannot catch, so a bad remote configuration could close the app.
 
@@ -72,6 +74,8 @@ If yours does, check two things:
 
 ### Corrigido
 
+- MAUI: uma janela em um segundo monitor usava a densidade do principal. `WindowDimensScope` agora usa a do monitor onde a
+  janela está e acompanha quando ela muda de monitor.
 - Estratégias custom: fórmulas e documentos JSON aninhados sem fim são recusados com o erro normal (mais de 64 níveis, ou 300 operadores
   numa fórmula). Antes encerravam o aplicativo por estouro de pilha.
 

@@ -38,7 +38,7 @@ public sealed class AppDimensResolver
     private readonly object _sync = new();
 
     // Optional window-bounds override installed by AppDimensSdpsWindow.Attach.
-    private (double Width, double Height)? _windowBounds;
+    private (double Width, double Height, double Density)? _windowBounds;
 
     // Host metrics source (MAUI DeviceDisplay by default; WPF/WinForms/WinUI adapters
     // install their own through UseDisplaySource before Initialize).
@@ -215,9 +215,12 @@ public sealed class AppDimensResolver
     /// the physical display (desktop, tablets in split-screen, foldables).
     /// Provided by <c>AppDimensSdpsWindow.Attach(Window)</c> (AppDimens.Maui.Hosting).
     /// </summary>
-    public void TrackWindowBounds(double widthDp, double heightDp)
+    public void TrackWindowBounds(double widthDp, double heightDp) => TrackWindowBounds(widthDp, heightDp, 0);
+
+    /// <summary>The same, with the density of the monitor that shows the window (0 or less: the one of the main display).</summary>
+    public void TrackWindowBounds(double widthDp, double heightDp, double density)
     {
-        _windowBounds = (widthDp, heightDp);
+        _windowBounds = (widthDp, heightDp, density);
         RefreshMetricsFromDevice();
     }
 
@@ -256,6 +259,7 @@ public sealed class AppDimensResolver
             {
                 widthDp = bounds.Value.Width;
                 heightDp = bounds.Value.Height;
+                if (bounds.Value.Density > 0) density = bounds.Value.Density;
             }
             else if (!hasSource || !(widthDp > 0) || !(heightDp > 0))
             {

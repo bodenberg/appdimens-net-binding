@@ -66,6 +66,22 @@ public class DisplaySourceTests
     }
 
     [Fact]
+    public void Tracked_window_uses_the_density_of_its_own_monitor()
+    {
+        var (r, source) = Fresh(1920, 1080, 1.0); // the main display
+
+        r.TrackWindowBounds(600, 900, 2.0);
+        Assert.Equal((600.0, 900.0, 2.0), (r.Metrics.Current.WidthDp, r.Metrics.Current.HeightDp, r.Metrics.Current.Density));
+        source.Update(1280, 720, 1.25); // the main display changes; the window is on the other one
+        Assert.Equal((600.0, 2.0), (r.Metrics.Current.WidthDp, r.Metrics.Current.Density));
+
+        r.TrackWindowBounds(600, 900); // unknown density: the one of the main display
+        Assert.Equal(1.25, r.Metrics.Current.Density);
+        r.UntrackWindowBounds();
+        Assert.Equal((1280.0, 1.25), (r.Metrics.Current.WidthDp, r.Metrics.Current.Density));
+    }
+
+    [Fact]
     public void Maui_hosting_source_is_resolved_by_default()
     {
         var r = AppDimensResolver.Instance;
