@@ -166,7 +166,7 @@ Release workflow to [`nupkgs/<version>/`](nupkgs/).
   tests + pack, desktop tests on `windows-latest`, Android bindings for `net8/9/10-android`.
 * **Release** (`.github/workflows/release.yml`, manual `workflow_dispatch`): builds, tests and packs **every** package,
   uploads them as the `nuget-packages` artifact and, with `push_nuget = true`, pushes them to NuGet.org
-  (secret `NUGET_API_KEY`); with `commit_packages = true` it commits the `.nupkg`/`.snupkg` files to `nupkgs/<version>/`.
+  (no stored key: NuGet trusted publishing); with `commit_packages = true` it commits the `.nupkg`/`.snupkg` files to `nupkgs/<version>/`.
 
 Full maintainer guide (layout, architecture, versioning, AAR sync, docs conventions): [MAINTAINING.md](MAINTAINING.md).
 

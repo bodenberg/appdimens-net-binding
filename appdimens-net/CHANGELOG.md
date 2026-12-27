@@ -34,6 +34,11 @@ If yours does, check two things:
 - The scale must be applied once. MAUI and WinUI 3 already multiply `FontSize` by the system setting. Keep 1 in the
   context there, or turn the automatic scaling of the control off. WPF and Windows Forms do not multiply it.
 
+### Fixed
+
+- Custom strategies: formulas and JSON documents nested without end are refused with the normal error (more than 64 levels, or 300 operators in a formula). They ended
+  the process with a stack overflow, which .NET cannot catch, so a bad remote configuration could close the app.
+
 ### Added
 
 - Every short name for every strategy: `dp`, `sp` and `em`, on the three axes, with the orientation tokens
@@ -64,6 +69,11 @@ If yours does, check two things:
 - **Unidades físicas sem contexto**: px e sp usam a janela atual, como a documentação dizia.
 - **`AutoResizeTextPx`**: o resultado inclui a escala de fonte e continua cabendo na caixa.
 - **Fit, Interpolated, Logarithmic e Power**: Fit deixa de ser igual a `Sdp`; os nomes de altura e largura seguem o eixo.
+
+### Corrigido
+
+- Estratégias custom: fórmulas e documentos JSON aninhados sem fim são recusados com o erro normal (mais de 64 níveis, ou 300 operadores
+  numa fórmula). Antes encerravam o aplicativo por estouro de pilha.
 
 ### Novidades
 
