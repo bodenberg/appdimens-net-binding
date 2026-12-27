@@ -6,7 +6,7 @@ description: Use the AppDimens.Net family — the pure C# port of appdimens-kmp 
 # AppDimens.Net (KMP port) — core, strategies and UI integrations
 
 Bit-for-bit C# port of [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp). Numbers you write are sizes on a
-**300 dp-wide reference screen**; results are `float` **dp** unless the name ends in `Px`. All packages **3.6.1**,
+**300 dp-wide reference screen**; results are `float` **dp** unless the name ends in `Px`. All packages **3.7.0**,
 `net8.0/9.0/10.0` (+`net11.0`); trimming/NativeAOT safe.
 
 Not this family: Android SDP buckets and `{sdp:16}` short markup → skill `appdimens-sdps-net`;

@@ -1,18 +1,18 @@
 ---
 name: appdimens-android-dynamic
-description: Use the .NET for Android binding Bodenberg.AppDimens.Dynamic, which embeds the Kotlin AARs appdimens-dynamic + 13 strategy modules 3.2.0 — code-only responsive sizing with 15 strategies (scaled, percent, auto, fluid, power, diagonal, fill, fit, interpolated, logarithmic, perimeter, density, resize, units) via DimenSdp/DimenSsp, DimenScaled builders, DimenCache and DynamicConfig. Use when a net10.0-android (or MAUI Android head) project references this package or Com.Appdimens.Dynamic namespaces, or wants runtime scaling strategies on Android without XML @dimen grids.
+description: Use the .NET for Android binding Bodenberg.AppDimens.Dynamic, which embeds the Kotlin AARs appdimens-dynamic + 14 strategy modules 3.3.0 — code-only responsive sizing with 15 strategies (scaled, percent, auto, fluid, power, diagonal, fill, fit, interpolated, logarithmic, perimeter, density, resize, units) via DimenSdp/DimenSsp, DimenScaled builders, DimenCache and DynamicConfig. Use when a net10.0-android (or MAUI Android head) project references this package or Com.Appdimens.Dynamic namespaces, or wants runtime scaling strategies on Android without XML @dimen grids.
 ---
 
 # AppDimens Dynamic — .NET for Android binding
 
 Binding of [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic): **code-only** scaling (no pre-built
-`@dimen` grids), 15 strategies, in-memory cache. NuGet **3.6.1**, AARs **3.2.0** (core + 13 modules),
+`@dimen` grids), 15 strategies, in-memory cache. NuGet **3.7.0**, AARs **3.3.0** (core + 14 modules),
 `net10.0-android36.0`, min API **24**. **Android only** — for the same strategies on every platform (MAUI, WPF,
 WinForms, WinUI, tests) use the pure C# port, skill `appdimens-net`. For XML `@dimen/_16sdp` use skill
 `appdimens-android-sdps-ssps`.
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Dynamic --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Dynamic --version 3.7.0
 ```
 
 ## Setup and the Scaled API (`Com.Appdimens.Dynamic.Code`) — values are **pixels** (`float`)
@@ -108,7 +108,8 @@ titleLabel.FontSize = DimenSsp.Ssp(context, 18) / density;
 
 * Jetpack Compose helpers in the AARs are **not usable from C#** (need `Composer`).
 * `DimenCache` is in memory only; `SaveToPersistence` does nothing since the 3.1.8 AAR.
-* The **custom** strategy (formulas, JSON) is not in AAR 3.2.0; from C# use `AppDimens.Net.Custom`.
+* **Custom** strategies from C#: `DimenCustom.Cdp(context, 16f, DimenCustom.Formula("base * pow(sw / 360, 0.8)")!)` returns pixels
+  (`Com.Appdimens.Dynamic.Code.Custom`). To write one as a C# lambda, use `AppDimens.Net.Custom`.
 * Never hand-edit generated JNI wrappers; binding fixes go in `Transforms/Metadata.xml` / `Additions/*.cs`.
 
 References: [Dynamic guide](../../docs/Bodenberg.AppDimens.Dynamic/README.md) · generated C# API:

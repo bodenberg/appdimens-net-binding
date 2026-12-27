@@ -4,13 +4,13 @@ Maintainer guide for this monorepo: layout, architecture, build/test/pack, CI/re
 For **using** the libraries in an app, see [docs/](docs/README.md) and the per-library agent skills in
 [skills/](skills/README.md).
 
-Responsive-dimension ecosystem for .NET. **26 NuGet packages**, all versioned in lockstep (currently **3.6.1**):
+Responsive-dimension ecosystem for .NET. **27 NuGet packages**, all versioned in lockstep (currently **3.7.0**):
 
 * **SDPS family** (`appdimens-sdps-net/`) — Android SDP parity, native .NET: `Bodenberg.AppDimens.Maui.Sdps` (MAUI meta-package)
   + `Bodenberg.AppDimens.Sdps.Wpf` / `.WinForms` / `.WinUI` (desktop adapters, self-contained, no MAUI).
 * **AppDimens.Net family** (`appdimens-net/`) — bit-for-bit C# port of appdimens-kmp: core `AppDimens.Net`, 13 strategy
   satellites, `AppDimens.Net.Sdk` meta-package, integrations `.Maui` / `.Wpf` / `.WinForms` / `.WinUI`.
-* **Android bindings** — `Bodenberg.AppDimens.Sdps` / `.Ssps` / `.Dynamic` (`net10.0-android36.0`, AARs **3.2.0**).
+* **Android bindings** — `Bodenberg.AppDimens.Sdps` / `.Ssps` / `.Dynamic` (`net10.0-android36.0`, AARs **3.3.0**).
 
 ## Layout
 
@@ -76,7 +76,7 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
   the `main` branch of its Android library, to find what the next Maven version needs before it is published. The Ssps checks
   expect the double font scale of the AAR 3.2.0 from that version only. Locally, with an
   emulator open: `scripts/run-binding-smoke.sh <sdps|ssps|dynamic>`.
-- `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 26 packages** into the
+- `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 27 packages** into the
   `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org by trusted publishing, with no stored key (setup in the workflow); `commit_packages=true` commits
   the `.nupkg`/`.snupkg` files to `nupkgs/<version>/` on the dispatched branch (pull before pushing again). Bindings are packed for
   `net10.0-android36.0` (same as previous releases).

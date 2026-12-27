@@ -8,14 +8,14 @@ Kotlin/Java sources, strategy semantics, and Android-focused guides live upstrea
 
 **→ [bodenberg/appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic)** · [DOCUMENTATION](https://github.com/bodenberg/appdimens-dynamic/tree/main/DOCUMENTATION) · [KDoc search](https://appdimens3.web.app/)
 
-Maven artifact embedded in this package: **`io.github.bodenberg:appdimens-dynamic`** [`3.2.0`](https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-dynamic/3.2.0/).
+Maven artifact embedded in this package: **`io.github.bodenberg:appdimens-dynamic`** [`3.3.0`](https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-dynamic/3.3.0/).
 
 ---
 
 ## Install
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Dynamic --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Dynamic --version 3.7.0
 ```
 
 ---
@@ -41,7 +41,7 @@ This package wraps a native **Android** library, so it only runs on Android.
 **Command line:**
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Dynamic --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Dynamic --version 3.7.0
 ```
 
 In a MAUI app the package only affects the Android target — wrap Android-only code in `#if ANDROID`.
@@ -345,10 +345,10 @@ Compose-first apps on .NET may need a future binding strategy or shared logic ca
 
 | Layer | Version |
 |-------|---------|
-| **Maven / embedded `.aar`** | **`appdimens-dynamic` 3.2.0** (core + 13 módulos satélite) |
-| **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.2.0** |
+| **Maven / embedded `.aar`** | **`appdimens-dynamic` 3.3.0** (core + 14 módulos satélite) |
+| **NuGet** | **`3.7.0`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.3.0** |
 
-**3.2.0** is the newest version on Maven Central (checked on 2026-12-26). When a newer one is published, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version. The `appdimens-dynamic-custom` module is only published after 3.2.0; the script and the project already include it from the next version on.
+For another Maven version, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
 
 ---
 
@@ -368,7 +368,7 @@ dotnet publish AppDimens.Dynamic.SmokeTest/AppDimens.Dynamic.SmokeTest.csproj -c
 Sync the upstream AAR:
 
 ```bash
-./scripts/sync-aar-from-maven.sh 3.2.0
+./scripts/sync-aar-from-maven.sh 3.3.0
 ```
 
 ---
@@ -390,7 +390,7 @@ Sync the upstream AAR:
 | AppDimens (main project — NuGet **Project website**) | https://github.com/bodenberg/appdimens |
 | Android library (NuGet **Source repository**; implementation &amp; issues) | https://github.com/bodenberg/appdimens-dynamic |
 | Strategy documentation | https://github.com/bodenberg/appdimens-dynamic/tree/main/DOCUMENTATION |
-| Maven Central | https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-dynamic/3.2.0/ |
+| Maven Central | https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-dynamic/3.3.0/ |
 | .NET binding monorepo | https://github.com/bodenberg/appdimens-net-binding |
 
 ---

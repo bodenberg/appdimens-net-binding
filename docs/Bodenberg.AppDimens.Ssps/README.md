@@ -8,14 +8,14 @@ Kotlin/Java sources, XML resource naming, and Android-focused docs live upstream
 
 **→ [bodenberg/appdimens-ssps](https://github.com/bodenberg/appdimens-ssps)**
 
-Maven artifact embedded in this package: **`io.github.bodenberg:appdimens-ssps`** [`3.2.0`](https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-ssps/3.2.0/).
+Maven artifact embedded in this package: **`io.github.bodenberg:appdimens-ssps`** [`3.3.0`](https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-ssps/3.3.0/).
 
 ---
 
 ## Install
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Ssps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Ssps --version 3.7.0
 ```
 
 ---
@@ -41,7 +41,7 @@ This package wraps a native **Android** library, so it only runs on Android.
 **Command line:**
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Ssps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Ssps --version 3.7.0
 ```
 
 In a MAUI app the package only affects the Android target — wrap Android-only code in `#if ANDROID`.
@@ -212,17 +212,7 @@ All return **pixels** (`float`) for a nominal **sp** integer (e.g. `16` → `_16
 | **`Hsp` / `Hspa` / …** | Screen height |
 | **`Wsp` / `Wspa` / …** | Screen width |
 
-### Font scale in the embedded AAR 3.2.0
-
-When the user asks for larger text, the embedded AAR **3.2.0** applies the font scale **twice** in `Ssp`, `Hsp`, `Wsp` and their
-variants, and once in `Sem`, `Hem`, `Wem`, which should ignore it. With the default font scale (1.0) every value is right.
-It is fixed in the Android library after 3.2.0 and arrives here with the next AAR. Until then, read the resource directly to
-apply it once:
-
-```csharp
-float px = Resources!.GetDimension(DimenSsp.GetResourceId(this,
-    Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth, 16));
-```
+### Font scale
 
 Android converts the `sp` resources itself, and since Android 14 it makes large text grow less than small text.
 `Bodenberg.AppDimens.Dynamic` and `AppDimens.Net` calculate in code and multiply every size by the font scale, so with a font
@@ -393,10 +383,10 @@ The AAR includes Compose extensions (`16.ssp`, `scaledSp()`, `sspRotate`, …) r
 
 | Layer | Version |
 |-------|---------|
-| **Maven / embedded `.aar`** | **`appdimens-ssps` 3.2.0** |
-| **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.2.0** |
+| **Maven / embedded `.aar`** | **`appdimens-ssps` 3.3.0** |
+| **NuGet** | **`3.7.0`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.3.0** |
 
-**3.2.0** is the newest version on Maven Central (checked on 2026-12-26). When a newer one is published, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
+For another Maven version, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
 
 ---
 
@@ -416,7 +406,7 @@ dotnet publish AppDimens.Ssps.SmokeTest/AppDimens.Ssps.SmokeTest.csproj -c Relea
 Sync the upstream AAR:
 
 ```bash
-./scripts/sync-aar-from-maven.sh 3.2.0
+./scripts/sync-aar-from-maven.sh 3.3.0
 ```
 
 ---
@@ -439,7 +429,7 @@ Sync the upstream AAR:
 |----------|-----|
 | AppDimens (main project — NuGet **Project website**) | https://github.com/bodenberg/appdimens |
 | Android library (NuGet **Source repository**; implementation &amp; issues) | https://github.com/bodenberg/appdimens-ssps |
-| Maven Central | https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-ssps/3.2.0/ |
+| Maven Central | https://repo1.maven.org/maven2/io/github/bodenberg/appdimens-ssps/3.3.0/ |
 | .NET binding monorepo | https://github.com/bodenberg/appdimens-net-binding |
 
 ---

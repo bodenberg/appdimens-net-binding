@@ -38,8 +38,8 @@
     </Description>
     <Copyright>Copyright © Jean Bodenberg</Copyright>
     <PackageReleaseNotes>
-      NuGet 3.6.1: Embedded modular AARs Maven io.github.bodenberg:appdimens-dynamic* $(AppDimensAarVersion)
-      (core+scaled + 13 strategy modules); multi-target net8.0-android / net9.0-android /
+      NuGet 3.7.0: Embedded modular AARs Maven io.github.bodenberg:appdimens-dynamic* $(AppDimensAarVersion)
+      (core+scaled + 14 strategy modules); multi-target net8.0-android / net9.0-android /
       net10.0-android / net11.0-android; DynamicConfig helper for warmup and configuration-change
       dimension refresh; AndroidX/Kotlin pins aligned to AAR POM.
       Android library: https://github.com/bodenberg/appdimens-dynamic · Binding: https://github.com/bodenberg/appdimens-net-binding
@@ -53,7 +53,7 @@
 
     <!-- Empacota o mesmo assembly principal (o binding) -->
     <PackageId>Bodenberg.AppDimens.Dynamic</PackageId>
-    <Version>3.6.1</Version>
+    <Version>3.7.0</Version>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>

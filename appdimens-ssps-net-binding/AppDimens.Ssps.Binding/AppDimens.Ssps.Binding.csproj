@@ -37,7 +37,7 @@
     </Description>
     <Copyright>Copyright © Jean Bodenberg</Copyright>
     <PackageReleaseNotes>
-      NuGet 3.6.1: Embedded AAR Maven io.github.bodenberg:appdimens-ssps $(AppDimensAarVersion); multi-target
+      NuGet 3.7.0: Embedded AAR Maven io.github.bodenberg:appdimens-ssps $(AppDimensAarVersion); multi-target
       net8.0-android / net9.0-android / net10.0-android / net11.0-android; SspsConfig helper for
       warmup and configuration-change dimension refresh; AndroidX/Kotlin pins aligned to AAR POM.
       Android library: https://github.com/bodenberg/appdimens-ssps · Binding: https://github.com/bodenberg/appdimens-net-binding
@@ -51,7 +51,7 @@
 
     <!-- Empacota o mesmo assembly principal (o binding) -->
     <PackageId>Bodenberg.AppDimens.Ssps</PackageId>
-    <Version>3.6.1</Version>
+    <Version>3.7.0</Version>
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <IncludeSymbols>true</IncludeSymbols>
     <SymbolPackageFormat>snupkg</SymbolPackageFormat>

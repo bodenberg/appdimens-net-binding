@@ -2,8 +2,8 @@
 
 > Monorepo .NET do ecossistema AppDimens (dimensionamento responsivo) de Jean Bodenberg, Apache-2.0.
 > Bibliotecas .NET nativas para **.NET MAUI, WPF, Windows Forms e WinUI 3** (família SDPS e família AppDimens.Net)
-> e três bindings Android (`net10.0-android`) com as AARs Maven **3.2.0** embutidas.
-> Todas as versões NuGet atuais: **3.6.1**. Repo: https://github.com/bodenberg/appdimens-net-binding
+> e três bindings Android (`net10.0-android`) com as AARs Maven **3.3.0** embutidas.
+> Todas as versões NuGet atuais: **3.7.0**. Repo: https://github.com/bodenberg/appdimens-net-binding
 > Documentação completa por pacote (guia + referência de API gerada): docs/README.md
 
 ## Pacotes
@@ -33,10 +33,10 @@
   `.WinForms` (`AppDimensWinForms.Initialize/Apply`, `DimenPx`), `.WinUI` (`AppDimensWinUI.Initialize`, `{ad:Sdp Value=16}`).
 
 ### Bindings Android (net10.0-android36.0, API mínima 24)
-- `Bodenberg.AppDimens.Sdps` — AAR `appdimens-sdps` **3.2.0**: XML `@dimen/_16sdp`/`_48hdp`/`_200wdp` (layout) + código
+- `Bodenberg.AppDimens.Sdps` — AAR `appdimens-sdps` **3.3.0**: XML `@dimen/_16sdp`/`_48hdp`/`_200wdp` (layout) + código
   `DimenSdp.Sdp(context, 16)` / `DimenSsp.Ssp(context, 14)` (retornam **pixels**), `SdpsConfig`; texto em XML requer Ssps.
-- `Bodenberg.AppDimens.Ssps` — AAR `appdimens-ssps` **3.2.0**: XML `@dimen/_14ssp`/`_32hsp`/`_24wsp` + `DimenSsp`, `SspsConfig`.
-- `Bodenberg.AppDimens.Dynamic` — AARs `appdimens-dynamic` + 13 módulos **3.2.0**: só código, 15 estratégias, `DynamicConfig`.
+- `Bodenberg.AppDimens.Ssps` — AAR `appdimens-ssps` **3.3.0**: XML `@dimen/_14ssp`/`_32hsp`/`_24wsp` + `DimenSsp`, `SspsConfig`.
+- `Bodenberg.AppDimens.Dynamic` — AARs `appdimens-dynamic` + 14 módulos **3.3.0**: só código, 15 estratégias, `DynamicConfig`.
 - Jetpack Compose das AARs não é utilizável em C#.
 
 ## Escolha rápida

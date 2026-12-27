@@ -7,7 +7,7 @@ foldable, TV and desktop window.
 * **Native .NET libraries** (any OS, any UI framework): the **SDPS family** (`Bodenberg.AppDimens.Maui.Sdps` and its
   WPF / WinForms / WinUI adapters — Android SDP parity) and the **AppDimens.Net family** (complete C# port of
   appdimens-kmp, 12+ strategies, with MAUI / WPF / WinForms / WinUI integrations).
-* **Android bindings** (`net10.0-android`) embedding the upstream Kotlin AARs **3.2.0**: `Bodenberg.AppDimens.Sdps`,
+* **Android bindings** (`net10.0-android`) embedding the upstream Kotlin AARs **3.3.0**: `Bodenberg.AppDimens.Sdps`,
   `.Ssps`, `.Dynamic`.
 
 📖 **Documentation for every package (guides + complete API reference): [docs/](docs/README.md)** ·
@@ -52,7 +52,7 @@ foldable, TV and desktop window.
 
 ## Packages and versions
 
-All packages ship as **3.6.1**.
+All packages ship as **3.7.0**.
 
 | NuGet package | Folder | Notes |
 |---------------|--------|-------|
@@ -60,16 +60,27 @@ All packages ship as **3.6.1**.
 | [Bodenberg.AppDimens.Sdps.Wpf](https://www.nuget.org/packages/Bodenberg.AppDimens.Sdps.Wpf) · [.WinForms](https://www.nuget.org/packages/Bodenberg.AppDimens.Sdps.WinForms) · [.WinUI](https://www.nuget.org/packages/Bodenberg.AppDimens.Sdps.WinUI) | [`appdimens-sdps-net/src/`](appdimens-sdps-net/src/) | **new in 3.6.1** — same engine, no MAUI dependency |
 | [AppDimens.Net.Sdk](https://www.nuget.org/packages/AppDimens.Net.Sdk) (+ core and 13 satellites) | [`appdimens-net/`](appdimens-net/) | C# port of [appdimens-kmp](https://github.com/bodenberg/appdimens-kmp) |
 | [AppDimens.Net.Wpf](https://www.nuget.org/packages/AppDimens.Net.Wpf) · [.WinForms](https://www.nuget.org/packages/AppDimens.Net.WinForms) · [.WinUI](https://www.nuget.org/packages/AppDimens.Net.WinUI) | [`appdimens-net/src/`](appdimens-net/src/) | **new in 3.6.1** |
-| [Bodenberg.AppDimens.Sdps](https://www.nuget.org/packages/Bodenberg.AppDimens.Sdps) | [`appdimens-sdps-net-binding/`](appdimens-sdps-net-binding/) | AAR `appdimens-sdps` **3.2.0** |
-| [Bodenberg.AppDimens.Ssps](https://www.nuget.org/packages/Bodenberg.AppDimens.Ssps) | [`appdimens-ssps-net-binding/`](appdimens-ssps-net-binding/) | AAR `appdimens-ssps` **3.2.0** |
-| [Bodenberg.AppDimens.Dynamic](https://www.nuget.org/packages/Bodenberg.AppDimens.Dynamic) | [`appdimens-dynamic-net-binding/`](appdimens-dynamic-net-binding/) | AARs `appdimens-dynamic` + 13 modules **3.2.0** |
+| [Bodenberg.AppDimens.Sdps](https://www.nuget.org/packages/Bodenberg.AppDimens.Sdps) | [`appdimens-sdps-net-binding/`](appdimens-sdps-net-binding/) | AAR `appdimens-sdps` **3.3.0** |
+| [Bodenberg.AppDimens.Ssps](https://www.nuget.org/packages/Bodenberg.AppDimens.Ssps) | [`appdimens-ssps-net-binding/`](appdimens-ssps-net-binding/) | AAR `appdimens-ssps` **3.3.0** |
+| [Bodenberg.AppDimens.Dynamic](https://www.nuget.org/packages/Bodenberg.AppDimens.Dynamic) | [`appdimens-dynamic-net-binding/`](appdimens-dynamic-net-binding/) | AARs `appdimens-dynamic` + 14 modules **3.3.0** |
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.6.1   # MAUI
-dotnet add package Bodenberg.AppDimens.Sdps.Wpf --version 3.6.1    # WPF
-dotnet add package AppDimens.Net.Sdk --version 3.6.1               # all AppDimens.Net strategies
-dotnet add package Bodenberg.AppDimens.Sdps --version 3.6.1        # Android binding
+dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.7.0   # MAUI
+dotnet add package Bodenberg.AppDimens.Sdps.Wpf --version 3.7.0    # WPF
+dotnet add package AppDimens.Net.Sdk --version 3.7.0               # all AppDimens.Net strategies
+dotnet add package Bodenberg.AppDimens.Sdps --version 3.7.0        # Android binding
 ```
+
+### What's new in 3.7.0
+
+* **Same numbers as the other AppDimens libraries**: text grows with the font scale of the user, and orientation names, inches and
+  Fit follow what their names say. Some layouts change: read
+  [what you may see in your app](appdimens-net/CHANGELOG.md#changes-you-may-see-in-your-app) before you update.
+* **`AppDimens.Net.Custom`**: your own scaling strategies, in C#, as a text formula or as JSON shared with the other platforms.
+* Every short name for every strategy (`16.PWHdpLw()`, `14.FSsp()`), and decimal values in XAML.
+* The window is followed by itself on a second monitor too.
+* Android bindings embed the upstream AARs **3.3.0**: `Ssp` applies the font scale once (it was applied twice), and
+  `Bodenberg.AppDimens.Dynamic` includes the custom strategies.
 
 ### What's new in 3.6.1
 
@@ -151,7 +162,7 @@ dotnet test appdimens-net/tests/AppDimens.Net.Desktop.Tests
 
 # Android bindings
 ./build-bindings.sh
-./scripts/sync-aar-from-maven.sh sdps 3.2.0   # refresh AAR + .pom/.module/-javadoc.jar (sdps, ssps or dynamic)
+./scripts/sync-aar-from-maven.sh sdps 3.3.0   # refresh AAR + .pom/.module/-javadoc.jar (sdps, ssps or dynamic)
 
 # Documentation
 ./scripts/generate-docs.sh
@@ -234,9 +245,9 @@ WinUI 3 e Android**:
 * **Família SDPS** (`Bodenberg.AppDimens.Maui.Sdps` + adaptadores `.Sdps.Wpf`, `.Sdps.WinForms`, `.Sdps.WinUI`):
   paridade com o SDP do Android, `{sdp:16}` no MAUI, `{sdps:Sdp 16}` no WPF/WinUI, `120.SdpPx()` no WinForms.
 * **Família AppDimens.Net** (port do appdimens-kmp, 12+ estratégias) com integrações para MAUI, WPF, WinForms e WinUI.
-* **Bindings Android** (`Bodenberg.AppDimens.Sdps`, `.Ssps`, `.Dynamic`) com as AARs **3.2.0**.
+* **Bindings Android** (`Bodenberg.AppDimens.Sdps`, `.Ssps`, `.Dynamic`) com as AARs **3.3.0**.
 
-Todos os pacotes estão na versão **3.6.1**. Para começar, veja a tabela [Which package do I need?](#which-package-do-i-need)
+Todos os pacotes estão na versão **3.7.0**. Para começar, veja a tabela [Which package do I need?](#which-package-do-i-need)
 e abra o guia do seu framework em [docs/](docs/README.md) — cada guia é passo a passo, com exemplos completos para cada
 caso, e tem a referência completa da API.
 
