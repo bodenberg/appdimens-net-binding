@@ -423,7 +423,7 @@ watcher once so every live value tracks the window bounds:
 protected override Window CreateWindow(IActivationState? activationState)
 {
     var window = new Window(new AppShell());
-    AppDimensSdpsWindow.Attach(window); // SizeChanged + Destroying handled for you
+    AppDimensSdpsWindow.Attach(window); // resize, change of monitor and closing handled for you
     return window;
 }
 ```

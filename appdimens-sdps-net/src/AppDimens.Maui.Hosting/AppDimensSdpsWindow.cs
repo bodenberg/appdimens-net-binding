@@ -20,7 +20,8 @@ public static class AppDimensSdpsWindow
 
     /// <summary>
     /// Starts tracking a window. Safe to call multiple times; a new window replaces the
-    /// previous one. Values refresh on <c>SizeChanged</c> and on display changes.
+    /// previous one. Values refresh when the window changes its size, when it goes to a monitor with another
+    /// density and when the display changes.
     /// </summary>
     public static void Attach(Window window)
     {
@@ -30,6 +31,8 @@ public static class AppDimensSdpsWindow
 
         _attached = window;
         window.SizeChanged += OnWindowSizeChanged;
+        window.DisplayDensityChanged += OnWindowDensityChanged;
+        window.HandlerChanged += OnWindowSizeChanged;
         window.Destroying += OnWindowDestroying;
         PushBounds();
     }
@@ -41,6 +44,8 @@ public static class AppDimensSdpsWindow
         _attached = null;
         if (window is null) return;
         window.SizeChanged -= OnWindowSizeChanged;
+        window.DisplayDensityChanged -= OnWindowDensityChanged;
+        window.HandlerChanged -= OnWindowSizeChanged;
         window.Destroying -= OnWindowDestroying;
         AppDimensResolver.Instance.UntrackWindowBounds();
     }
@@ -54,6 +59,8 @@ public static class AppDimensSdpsWindow
 
     private static void OnWindowSizeChanged(object? sender, EventArgs e) => PushBounds();
 
+    private static void OnWindowDensityChanged(object? sender, DisplayDensityChangedEventArgs e) => PushBounds();
+
     private static void OnWindowDestroying(object? sender, EventArgs e) => Detach();
 
     private static void PushBounds()
@@ -65,7 +72,8 @@ public static class AppDimensSdpsWindow
         if (!(w > 0) || !(h > 0)) return;
 
         // MAUI Window.Width/Height are already device-independent units (dp-like).
-        AppDimensResolver.Instance.TrackWindowBounds(w, h);
+        // Without a handler the window is not on a monitor yet, and MAUI answers a density of 1.
+        AppDimensResolver.Instance.TrackWindowBounds(w, h, window.Handler is null ? 0 : window.DisplayDensity);
         AppDimensLogging.Debug($"window bounds {w:0.#}x{h:0.#} dp applied");
     }
 }

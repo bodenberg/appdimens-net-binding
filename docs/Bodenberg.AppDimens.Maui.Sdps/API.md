@@ -86,6 +86,7 @@
 | `void SetFontScale(float scale)` |  |
 | `void SetMetricsForTesting(double widthDp, double heightDp, double density = 2, ScreenOrientation? orientation = null)` |  |
 | `void TrackWindowBounds(double widthDp, double heightDp)` |  |
+| `void TrackWindowBounds(double widthDp, double heightDp, double density)` |  |
 | `void UntrackWindowBounds()` |  |
 | `void UseDisplaySource(IDisplayMetricsSource source)` |  |
 | `void Warmup()` |  |
