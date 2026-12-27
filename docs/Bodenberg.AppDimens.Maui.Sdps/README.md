@@ -47,8 +47,8 @@ It brings the Android experience of `@dimen/_16sdp`, orientation inverters, disc
 - [Pre-generated resources (`Generated/`)](#pre-generated-resources-generated)
 - [Configuration](#configuration)
 - [XAML namespaces](#xaml-namespaces)
-- [XAML usage — complete reference](#xaml-usage-complete-reference)
-- [C# usage — complete reference](#c-usage-complete-reference)
+- [XAML usage — complete reference](#xaml-usage--complete-reference)
+- [C# usage — complete reference](#c-usage--complete-reference)
 - [Orientation inverters](#orientation-inverters)
 - [Responsive builders](#responsive-builders)
 - [Conditional helpers](#conditional-helpers)
@@ -56,7 +56,7 @@ It brings the Android experience of `@dimen/_16sdp`, orientation inverters, disc
 - [Static `AppDimensSdps` API](#static-appdimenssdps-api)
 - [Screen metrics](#screen-metrics)
 - [Compatible MAUI properties](#compatible-maui-properties)
-- [Migration Android → MAUI](#migration-android-maui)
+- [Migration Android → MAUI](#migration-android--maui)
 - [Performance and caching](#performance-and-caching)
 - [Known limitations](#known-limitations)
 - [Frequently asked questions](#frequently-asked-questions)
@@ -561,7 +561,7 @@ If you do **not** want bundled bucket/XML-style dimension tables and prefer **co
 | **Model** | SDP/HDP/WDP + SSP and Android-style buckets | 15 scaling strategies (percent, auto, fluid, …), facilitators, builders — **no pre-built `@dimen` grids** |
 | **Platforms** | Native **.NET MAUI** (Android, iOS, Windows, macOS) | **.NET for Android** binding (usable from MAUI’s Android head; not a cross-platform MAUI-native port) |
 
-See the [Dynamic binding README](https://github.com/bodenberg/appdimens-net-binding/blob/main/appdimens-dynamic-net-binding/README.md) and the [monorepo overview](https://github.com/bodenberg/appdimens-net-binding/blob/main/README.md#packages).
+See the [Dynamic binding README](https://github.com/bodenberg/appdimens-net-binding/blob/main/appdimens-dynamic-net-binding/README.md) and the [monorepo overview](https://github.com/bodenberg/appdimens-net-binding/blob/main/README.md#packages-and-versions).
 
 ---
 

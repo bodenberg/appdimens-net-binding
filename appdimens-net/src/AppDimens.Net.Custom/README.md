@@ -9,6 +9,8 @@ Works with .NET MAUI, WPF, Windows Forms, WinUI 3 and plain .NET (`net8.0` / `ne
 
 ## Install
 
+> New package: it is not on NuGet yet and comes with the next release.
+
 ```bash
 dotnet add package AppDimens.Net.Custom
 ```
