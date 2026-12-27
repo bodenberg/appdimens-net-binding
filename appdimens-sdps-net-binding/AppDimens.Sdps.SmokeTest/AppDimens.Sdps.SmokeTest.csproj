@@ -3,6 +3,8 @@
     <!-- Prefer -f net10.0-android36.0; net11 entra só com SDK 11+ -->
     <TargetFrameworks>net8.0-android34.0;net9.0-android35.0;net10.0-android36.0</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">$(TargetFrameworks);net11.0-android37.0</TargetFrameworks>
+    <!-- To build one framework: a property of its own, because TargetFrameworks would also reach AppDimens.Net. -->
+    <TargetFrameworks Condition="'$(BindingTargetFrameworks)' != ''">$(BindingTargetFrameworks)</TargetFrameworks>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <NoWarn>$(NoWarn);NETSDK1202</NoWarn>
@@ -17,5 +19,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AppDimens.Sdps.Binding\AppDimens.Sdps.Binding.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tools\binding-smoke\SelfCheck.cs" Link="SelfCheck.cs" />
   </ItemGroup>
 </Project>

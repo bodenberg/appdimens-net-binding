@@ -71,6 +71,11 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 - `ci.yml` (push to main, every PR, manual): SDPS tests/pack, AppDimens.Net tests/pack, AppDimens.Net conformance, Windows desktop tests + WinUI build,
   every sample, demo and benchmark project,
   bindings matrix net8/9/10-android (verifies the versioned AARs; does not re-download them).
+- `bindings-device.yml` (changes in the bindings, manual): opens the smoke test app of each binding on an emulator in 4 screens and
+  checks the values; Dynamic is compared with AppDimens.Net in every strategy. Each binding also runs with AARs built from
+  the `main` branch of its Android library, to find what the next Maven version needs before it is published. The Ssps checks
+  expect the double font scale of the AAR 3.2.0 from that version only. Locally, with an
+  emulator open: `scripts/run-binding-smoke.sh <sdps|ssps|dynamic>`.
 - `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 26 packages** into the
   `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org by trusted publishing, with no stored key (setup in the workflow); `commit_packages=true` commits
   the `.nupkg`/`.snupkg` files to `nupkgs/<version>/` on the dispatched branch (pull before pushing again). Bindings are packed for
@@ -81,10 +86,13 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 - **Versioning**: `<Version>` in the three Binding `.csproj` + `appdimens-sdps-net/Directory.Build.props` +
   `appdimens-net/Directory.Build.props` (+ SmokeTest/Sample `ApplicationDisplayVersion`). Keep everything in lockstep;
   bump the patch (+0.0.1) for maintenance releases.
-- **AAR sync**: `./scripts/sync-aar-from-maven.sh <version>` (retries; `MAVEN_REPO=https://maven-central.storage-download.googleapis.com/maven2`
-  mirror on HTTP 429) → update `<AndroidLibrary Include="Jars/...">` + release notes in the Binding csproj → README
-  "Package version vs embedded AAR" → CI matrix `aar_version` → compare the public API (`javap -public` diff) and the POM
-  dependencies against the Kotlin/AndroidX pins.
+- **AAR sync**: `./scripts/sync-aar-from-maven.sh <sdps|ssps|dynamic> <version>` (`MAVEN_REPO=https://maven-central.storage-download.googleapis.com/maven2`
+  on HTTP 429). It checks the SHA-1 of every file and changes `Jars/`, `Maven/` and `<AppDimensAarVersion>`, the only place
+  with the version in the project and in CI. Then: README "Package version vs embedded AAR" → compare the public API
+  (`javap -public` diff) and the POM dependencies against the Kotlin/AndroidX pins → bump the NuGet version.
+- **AndroidX/Kotlin pins**: each target framework uses packages that support it, so net8 and net9 stay on older Kotlin versions
+  than the POM. That is safe while every Kotlin method the AARs call exists there, which was checked for 3.2.0 with Kotlin 2.2.21
+  and 2.3.21; check it again for a new AAR.
 - **Binding code**: never hand-edit generated JNI wrappers; use `Transforms/Metadata.xml` and `Additions/*.cs`.
 - **Docs**: package READMEs are what NuGet shows — keep them beginner-friendly (install → initialize → use → cheat sheet →
   Portuguese summary) and link to `docs/<PackageId>/`. `docs/AppDimens.Net*` guides are hand-written; `docs/Bodenberg.*`
@@ -103,4 +111,4 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
 - **New upstream Maven release**: see AAR sync above; rebuild + `./scripts/generate-docs.sh` (refreshes binding API.md).
 - **New public API**: XML-doc it (shows up in `API.md`), regenerate docs, add a sample to the package guide.
 - **Publish**: dispatch `release.yml` with `push_nuget=true`, or run the two pack scripts with `--push` plus the bindings
-  (`dotnet pack <X>.Binding -c Release -p:TargetFrameworks=net10.0-android36.0`).
+  (`dotnet pack <X>.Binding -c Release -p:BindingTargetFrameworks=net10.0-android36.0`).

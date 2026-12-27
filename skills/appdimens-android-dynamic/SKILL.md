@@ -6,7 +6,7 @@ description: Use the .NET for Android binding Bodenberg.AppDimens.Dynamic, which
 # AppDimens Dynamic — .NET for Android binding
 
 Binding of [appdimens-dynamic](https://github.com/bodenberg/appdimens-dynamic): **code-only** scaling (no pre-built
-`@dimen` grids), 15 strategies, cache with DataStore persistence. NuGet **3.6.1**, AARs **3.2.0** (core + 13 modules),
+`@dimen` grids), 15 strategies, in-memory cache. NuGet **3.6.1**, AARs **3.2.0** (core + 13 modules),
 `net10.0-android36.0`, min API **24**. **Android only** — for the same strategies on every platform (MAUI, WPF,
 WinForms, WinUI, tests) use the pure C# port, skill `appdimens-net`. For XML `@dimen/_16sdp` use skill
 `appdimens-android-sdps-ssps`.
@@ -107,7 +107,8 @@ titleLabel.FontSize = DimenSsp.Ssp(context, 18) / density;
 ## Limitations
 
 * Jetpack Compose helpers in the AARs are **not usable from C#** (need `Composer`).
-* `DimenCache` needs `Xamarin.AndroidX.DataStore.Preferences` at runtime (pulled in by the package).
+* `DimenCache` is in memory only; `SaveToPersistence` does nothing since the 3.1.8 AAR.
+* The **custom** strategy (formulas, JSON) is not in AAR 3.2.0; from C# use `AppDimens.Net.Custom`.
 * Never hand-edit generated JNI wrappers; binding fixes go in `Transforms/Metadata.xml` / `Additions/*.cs`.
 
 References: [Dynamic guide](../../docs/Bodenberg.AppDimens.Dynamic/README.md) · generated C# API:

@@ -4,6 +4,7 @@ using Android.OS;
 using Android.Runtime;
 using Android.Views;
 using Android.Widget;
+using AppDimens.Binding.Smoke;
 using Com.Appdimens.Sdps;
 using Com.Appdimens.Sdps.Code;
 
@@ -77,5 +78,20 @@ public class MainActivity : Activity
                 $"sdpMode(16/28) = {modePx}px\n" +
                 $"(binding OK · {reason})";
         }
+
+        var config = Resources!.Configuration!;
+        var unit = Android.Util.ComplexUnitType.Dip;
+        var screen = Resources.DisplayMetrics!;
+        var check = new SelfCheck(reason);
+        foreach (var v in new[] { 1, 16, 100, 600 })
+        {
+            check.ResourceStep($"sdp({v})", () => DimenSdp.Sdp(this, v), v, config.SmallestScreenWidthDp, unit, screen);
+            check.ResourceStep($"hdp({v})", () => DimenSdp.Hdp(this, v), v, config.ScreenHeightDp, unit, screen);
+            check.ResourceStep($"wdp({v})", () => DimenSdp.Wdp(this, v), v, config.ScreenWidthDp, unit, screen);
+            check.ResourceStep($"ssp({v})", () => DimenSsp.Ssp(this, v), v, config.SmallestScreenWidthDp, Android.Util.ComplexUnitType.Sp, screen);
+            check.ResourceStep($"sem({v})", () => DimenSsp.Sem(this, v), v, config.SmallestScreenWidthDp, unit, screen);
+        }
+        check.Equal("mode without a fold", () => modeFoldPx, modePx);
+        check.Done($"{config.ScreenWidthDp}x{config.ScreenHeightDp}dp sw{config.SmallestScreenWidthDp} {(int)config.DensityDpi}dpi font {config.FontScale}");
     }
 }

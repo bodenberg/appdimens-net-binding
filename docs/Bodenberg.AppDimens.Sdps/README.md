@@ -251,12 +251,12 @@ float padPx = Resources!.GetDimension(padRes);
 // Or generic qualifier path:
 int resId = DimenSdp.GetResourceId(this,
     Com.Appdimens.Sdps.Common.DpQualifier.SmallWidth, 16,
-    Com.Appdimens.Sdps.Common.Inverter.None);
+    Com.Appdimens.Sdps.Common.Inverter.Default);
 
 float px = DimenSdp.GetDimensionInPx(this,
     Com.Appdimens.Sdps.Common.DpQualifier.SmallWidth, 16,
-    Com.Appdimens.Sdps.Common.Inverter.None,
-    ignoreFontScale: false);
+    Com.Appdimens.Sdps.Common.Inverter.Default,
+    true); // true: with the user's font scale
 ```
 
 **`*Res`** helpers exist for inverter variants (`SdpPhRes`, `HdpLwRes`, …).
@@ -326,13 +326,13 @@ int textRes = DimenSsp.SspRes(this, 16);
 float textPx = DimenSsp.Ssp(this, 16);
 
 float lowLevel = DimenSsp.GetDimensionInSpPx(this,
-    DpQualifier.SmallWidth, 16, Inverter.None, ignoreFontScale: false);
+    DpQualifier.SmallWidth, 16, Inverter.Default, true); // true: with the user's font scale
 ```
 
 ### Facilitators & `ScaledSp` builder
 
 ```csharp
-float rotated = DimenSsp.SspRotate(this, 16, 24, ignoreFontScale: false);
+float rotated = DimenSsp.SspRotate(this, 16, 24);
 float plain = DimenSsp.SspRotatePlain(this, 42f, 56f, Orientation.Landscape);
 
 var textChain = DimenSsp.Scaled(16)
@@ -449,7 +449,7 @@ The AAR includes Compose extensions (`16.sdp`, `18.ssp`, `scaledSp()`, facilitat
 | **Maven / embedded `.aar`** | **`appdimens-sdps` 3.2.0** |
 | **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.2.0** |
 
-When Maven publishes a new version, run `./scripts/sync-aar-from-maven.sh <maven-version>` and bump the NuGet version accordingly.
+**3.2.0** is the newest version on Maven Central (checked on 2026-12-26). When a newer one is published, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
 
 ---
 

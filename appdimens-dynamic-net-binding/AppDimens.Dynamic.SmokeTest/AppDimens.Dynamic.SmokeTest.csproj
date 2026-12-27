@@ -3,6 +3,8 @@
     <!-- Prefer -f net10.0-android36.0; net11 entra só com SDK 11+ -->
     <TargetFrameworks>net8.0-android34.0;net9.0-android35.0;net10.0-android36.0</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">$(TargetFrameworks);net11.0-android37.0</TargetFrameworks>
+    <!-- To build one framework: a property of its own, because TargetFrameworks would also reach AppDimens.Net. -->
+    <TargetFrameworks Condition="'$(BindingTargetFrameworks)' != ''">$(BindingTargetFrameworks)</TargetFrameworks>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
     <NoWarn>$(NoWarn);NETSDK1202</NoWarn>
@@ -18,4 +20,21 @@
   <ItemGroup>
     <ProjectReference Include="..\AppDimens.Dynamic.Binding\AppDimens.Dynamic.Binding.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="..\..\tools\binding-smoke\SelfCheck.cs" Link="SelfCheck.cs" />
+  </ItemGroup>
+
+  <!-- On net10 the app also compares every strategy with AppDimens.Net, which passes the family's conformance kit. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-android36.0'">
+    <DefineConstants>$(DefineConstants);COMPARE_WITH_APPDIMENS_NET</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-android36.0'">
+    <ProjectReference Include="..\..\appdimens-net\src\AppDimens.Net.Sdk\AppDimens.Net.Sdk.csproj" />
+  </ItemGroup>
+
+  <!-- The custom module only exists in the AARs published after 3.2.0. -->
+  <PropertyGroup Condition="Exists('..\AppDimens.Dynamic.Binding\Jars') And '$([System.IO.Directory]::GetFiles(`$(MSBuildProjectDirectory)/../AppDimens.Dynamic.Binding/Jars`, `appdimens-dynamic-custom-*.aar`))' != ''">
+    <DefineConstants>$(DefineConstants);CUSTOM_MODULE</DefineConstants>
+  </PropertyGroup>
 </Project>

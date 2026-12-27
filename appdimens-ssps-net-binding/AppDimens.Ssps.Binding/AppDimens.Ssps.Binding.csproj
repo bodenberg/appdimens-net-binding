@@ -9,6 +9,10 @@
          net11 só entra quando o SDK em uso é 11+ (evita NETSDK1139 no SDK 10). -->
     <TargetFrameworks>net8.0-android34.0;net9.0-android35.0;net10.0-android36.0</TargetFrameworks>
     <TargetFrameworks Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">$(TargetFrameworks);net11.0-android37.0</TargetFrameworks>
+    <!-- To build one framework: a property of its own, because TargetFrameworks would also reach AppDimens.Net. -->
+    <TargetFrameworks Condition="'$(BindingTargetFrameworks)' != ''">$(BindingTargetFrameworks)</TargetFrameworks>
+    <!-- Version of every embedded AAR. scripts/sync-aar-from-maven.sh changes it together with the files. -->
+    <AppDimensAarVersion>3.2.0</AppDimensAarVersion>
     <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
     <!-- Necessário quando o Manifest da AAR declara uses-sdk menor que o projeto -->
     <AndroidMinSdkVersion>24</AndroidMinSdkVersion>
@@ -26,14 +30,14 @@
     <Authors>Jean Bodenberg</Authors>
     <Company />
     <Description>
-      .NET Android binding for AppDimens SSPS/HSP/WSP typography scaling (io.github.bodenberg:appdimens-ssps 3.2.0).
+      .NET Android binding for AppDimens SSPS/HSP/WSP typography scaling (io.github.bodenberg:appdimens-ssps $(AppDimensAarVersion)).
       Targets net8.0-android through net11.0-android. Exposes Java-style APIs under Com.Appdimens.Ssps.Code
       (Kotlin @JvmStatic; SSP/HSP/WSP) plus Com.Appdimens.Ssps.SspsConfig for warmup /
       OnConfigurationChanged refresh. Jetpack Compose helpers are not practical from C# — see README.
     </Description>
     <Copyright>Copyright © Jean Bodenberg</Copyright>
     <PackageReleaseNotes>
-      NuGet 3.6.1: Embedded AAR Maven io.github.bodenberg:appdimens-ssps 3.2.0; multi-target
+      NuGet 3.6.1: Embedded AAR Maven io.github.bodenberg:appdimens-ssps $(AppDimensAarVersion); multi-target
       net8.0-android / net9.0-android / net10.0-android / net11.0-android; SspsConfig helper for
       warmup and configuration-change dimension refresh; AndroidX/Kotlin pins aligned to AAR POM.
       Android library: https://github.com/bodenberg/appdimens-ssps · Binding: https://github.com/bodenberg/appdimens-net-binding
@@ -54,8 +58,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- AAR publicada no Maven Central: appdimens-ssps-3.2.0 -->
-    <AndroidLibrary Bind="true" Include="Jars\appdimens-ssps-3.2.0.aar" />
+    <!-- AAR publicada no Maven Central -->
+    <AndroidLibrary Bind="true" Include="Jars\appdimens-ssps-$(AppDimensAarVersion).aar" />
 
     <TransformFile Include="Transforms\Metadata.xml" />
     <TransformFile Include="Transforms\EnumFields.xml" />
@@ -63,9 +67,9 @@
 
     <None Include="..\README.md" Pack="true" PackagePath="\" />
     <!-- Metadados Maven de referência (não entram no assembly) -->
-    <None Include="Maven\appdimens-ssps-3.2.0.pom" />
-    <None Include="Maven\appdimens-ssps-3.2.0.module" />
-    <None Include="Maven\appdimens-ssps-3.2.0-javadoc.jar" />
+    <None Include="Maven\appdimens-ssps-$(AppDimensAarVersion).pom" />
+    <None Include="Maven\appdimens-ssps-$(AppDimensAarVersion).module" />
+    <None Include="Maven\appdimens-ssps-$(AppDimensAarVersion)-javadoc.jar" />
   </ItemGroup>
 
   <!-- net8: versões mais antigas compatíveis com net8.0-android21.0 durante restore multi-TFM -->
@@ -84,9 +88,9 @@
     <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.10.0.2" />
   </ItemGroup>
 
-  <!-- net10/net11: versões alinhadas ao POM Gradle 3.2.0 -->
+  <!-- net10/net11: versões alinhadas ao POM das AARs -->
   <ItemGroup Condition="$(TargetFramework.StartsWith('net10.0-android')) Or $(TargetFramework.StartsWith('net11.0-android'))">
-    <PackageReference Include="Xamarin.Kotlin.StdLib" Version="2.4.0.1" />
+    <PackageReference Include="Xamarin.Kotlin.StdLib" Version="2.4.21" />
     <PackageReference Include="Xamarin.AndroidX.Core" Version="1.19.0.1" />
     <PackageReference Include="Xamarin.AndroidX.Window" Version="1.5.1.3" />
     <PackageReference Include="Xamarin.AndroidX.Lifecycle.Runtime" Version="2.11.0.1" />

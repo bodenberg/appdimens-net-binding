@@ -212,6 +212,22 @@ All return **pixels** (`float`) for a nominal **sp** integer (e.g. `16` → `_16
 | **`Hsp` / `Hspa` / …** | Screen height |
 | **`Wsp` / `Wspa` / …** | Screen width |
 
+### Font scale in the embedded AAR 3.2.0
+
+When the user asks for larger text, the embedded AAR **3.2.0** applies the font scale **twice** in `Ssp`, `Hsp`, `Wsp` and their
+variants, and once in `Sem`, `Hem`, `Wem`, which should ignore it. With the default font scale (1.0) every value is right.
+It is fixed in the Android library after 3.2.0 and arrives here with the next AAR. Until then, read the resource directly to
+apply it once:
+
+```csharp
+float px = Resources!.GetDimension(DimenSsp.GetResourceId(this,
+    Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth, 16));
+```
+
+Android converts the `sp` resources itself, and since Android 14 it makes large text grow less than small text.
+`Bodenberg.AppDimens.Dynamic` and `AppDimens.Net` calculate in code and multiply every size by the font scale, so with a font
+scale above 1 their text can differ from this package.
+
 ### Accessibility (ignore font scale)
 
 | Method | Behavior |
@@ -240,7 +256,7 @@ Each has **`a`** / **`i`** / **`ia`** variants matching the base API.
 ```csharp
 int resId = DimenSsp.GetResourceId(this,
     Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth, 16,
-    Com.Appdimens.Ssps.Common.Inverter.None);
+    Com.Appdimens.Ssps.Common.Inverter.Default);
 // Use with Resources.GetDimension(resId) if needed
 ```
 
@@ -250,8 +266,8 @@ int resId = DimenSsp.GetResourceId(this,
 float px = DimenSsp.GetDimensionInSpPx(this,
     Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth,
     16,
-    Com.Appdimens.Ssps.Common.Inverter.None,
-    ignoreFontScale: false);
+    Com.Appdimens.Ssps.Common.Inverter.Default,
+    true); // true: with the user's font scale
 ```
 
 ---
@@ -380,7 +396,7 @@ The AAR includes Compose extensions (`16.ssp`, `scaledSp()`, `sspRotate`, …) r
 | **Maven / embedded `.aar`** | **`appdimens-ssps` 3.2.0** |
 | **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.2.0** |
 
-When Maven publishes a new version, run `./scripts/sync-aar-from-maven.sh <maven-version>` and bump the NuGet version accordingly.
+**3.2.0** is the newest version on Maven Central (checked on 2026-12-26). When a newer one is published, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
 
 ---
 

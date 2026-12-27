@@ -1,0 +1,6 @@
+<metadata>
+  <!-- The custom module. A C# class cannot have a member with its own name, and Kotlin's
+       ScalingCurve.Expression has a property called expression. R8 also makes its backing field public; the getter is enough. -->
+  <remove-node path="/api/package[@name='com.appdimens.dynamic.custom']/class[@name='ScalingCurve.Expression']/field[@name='expression']" />
+  <attr path="/api/package[@name='com.appdimens.dynamic.custom']/class[@name='ScalingCurve.Expression']/method[@name='getExpression' and count(parameter)=0]" name="propertyName">ParsedExpression</attr>
+</metadata>

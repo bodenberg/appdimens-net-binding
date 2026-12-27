@@ -2,7 +2,7 @@
 
 📖 **Documentation:** [Bodenberg.AppDimens.Dynamic guide](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/Bodenberg.AppDimens.Dynamic/README.md) · [complete API reference](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/Bodenberg.AppDimens.Dynamic/API.md) · [all AppDimens .NET packages](https://github.com/bodenberg/appdimens-net-binding/blob/main/docs/README.md)
 
-**.NET 10 binding for Android** (`net10.0-android`) that wraps **[AppDimens Dynamic](https://github.com/bodenberg/appdimens-dynamic)** — responsive **`dp` / `sp` / `px`** sizing in code (no XML dimen grids), with **15 scaling strategies**, conditional **facilitators**, **aspect-ratio** and **multi-window** variants, **physical units**, **auto-resize** helpers, and optional **DataStore-backed** caching.
+**.NET 10 binding for Android** (`net10.0-android`) that wraps **[AppDimens Dynamic](https://github.com/bodenberg/appdimens-dynamic)** — responsive **`dp` / `sp` / `px`** sizing in code (no XML dimen grids), with **15 scaling strategies**, conditional **facilitators**, **aspect-ratio** and **multi-window** variants, **physical units**, **auto-resize** helpers, and an in-memory cache.
 
 Kotlin/Java sources, strategy semantics, and Android-focused guides live upstream:
 
@@ -138,7 +138,7 @@ Use **Android SDK platform 36+** (or MSBuild `InstallAndroidDependencies`) when 
 | **Builders** | **`DimenScaled`** / per-strategy **`*Scaled`** — priority-ordered rule lists (unlike nested facilitator order) |
 | **Physical units** | **mm / cm / inch** → dp/sp/px via **`DimenPhysicalUnits`** |
 | **Resize** | **`DimenResize`** — auto-resize text/layout helpers (see upstream `DOCUMENTATION/resize.md`) |
-| **Cache** | **`DimenCache`** — lock-free shards, optional persistence (DataStore); call **`InvalidateOnConfigChange`** on configuration changes |
+| **Cache** | **`DimenCache`** — lock-free shards, in memory only; call **`InvalidateOnConfigChange`** on configuration changes |
 
 ---
 
@@ -313,7 +313,7 @@ Also: **`MmToCm`**, **`RadiusFromDiameter`**, **`RadiusFromCircumference`**, etc
 | **`Clear` / `ClearAll`** | Debug or user “reset layout” flows |
 | **`Stats` / diagnostics** | Performance tuning |
 
-Persistence uses **AndroidX DataStore**; this NuGet pulls **`Xamarin.AndroidX.DataStore.Preferences`** (required at runtime for `DimenCache`).
+The cache lives in memory only. `SaveToPersistence` stays for compatibility and does nothing since the 3.1.8 AAR, so the package does not need DataStore.
 
 ---
 
@@ -338,7 +338,6 @@ Compose-first apps on .NET may need a future binding strategy or shared logic ca
 | **Xamarin.AndroidX.Core** | Core / `Context` extensions |
 | **Xamarin.AndroidX.Window** | Foldables (`FoldingFeature`) |
 | **Xamarin.AndroidX.Lifecycle.Runtime** | Lifecycle alignment with upstream AAR |
-| **Xamarin.AndroidX.DataStore.Preferences** | **`DimenCache`** persistence (**1.2.1**, aligned with Maven `datastore-preferences`) |
 
 ---
 
@@ -347,9 +346,9 @@ Compose-first apps on .NET may need a future binding strategy or shared logic ca
 | Layer | Version |
 |-------|---------|
 | **Maven / embedded `.aar`** | **`appdimens-dynamic` 3.2.0** (core + 13 módulos satélite) |
-| **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX/DataStore; Android binary **3.2.0** |
+| **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.2.0** |
 
-When Maven publishes a new version, run `./scripts/sync-aar-from-maven.sh <maven-version>` and bump the NuGet version accordingly.
+**3.2.0** is the newest version on Maven Central (checked on 2026-12-26). When a newer one is published, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version. The `appdimens-dynamic-custom` module is only published after 3.2.0; the script and the project already include it from the next version on.
 
 ---
 

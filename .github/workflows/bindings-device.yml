@@ -1,0 +1,101 @@
+name: Android bindings on a device
+
+# Runs the smoke test app of each binding on an emulator, with the AARs in the repository and also with AARs
+# built from the main branch of the Android library. The second one shows what the next Maven version will need from the
+# binding before it is published. Nothing built here is published or committed.
+
+on:
+  push:
+    branches: [main]
+    paths: &paths
+      - 'appdimens-*-net-binding/**'
+      - 'appdimens-net/src/**'
+      - 'tools/binding-smoke/**'
+      - 'scripts/run-binding-smoke.sh'
+      - 'scripts/sync-aar-from-maven.sh'
+      - '.github/workflows/bindings-device.yml'
+  pull_request:
+    paths: *paths
+  workflow_dispatch:
+
+concurrency:
+  group: bindings-device-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: ${{ matrix.family }} (${{ matrix.aars }} AARs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { family: sdps, aars: embedded }
+          - { family: ssps, aars: embedded }
+          - { family: dynamic, aars: embedded }
+          - { family: sdps, aars: unreleased }
+          - { family: ssps, aars: unreleased }
+          - { family: dynamic, aars: unreleased }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Check out the Android library
+        if: matrix.aars == 'unreleased'
+        uses: actions/checkout@v7
+        with:
+          repository: bodenberg/appdimens-${{ matrix.family }}
+          path: upstream
+      - uses: actions/setup-java@v5
+        if: matrix.aars == 'unreleased'
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Build and embed the unreleased AARs
+        if: matrix.aars == 'unreleased'
+        run: |
+          # The version only has to be newer than the published one; it never leaves this job.
+          (cd upstream && bash ./gradlew publishToMavenLocal -Pappdimens.version=99.0.0-main --no-configuration-cache --stacktrace)
+          MAVEN_REPO="file://$HOME/.m2/repository" scripts/sync-aar-from-maven.sh ${{ matrix.family }} 99.0.0-main
+          rm -rf upstream
+
+      - name: Install the Android workload
+        working-directory: appdimens-${{ matrix.family }}-net-binding
+        run: |
+          printf '{"sdk":{"version":"10.0.100","rollForward":"latestFeature"}}\n' > global.json
+          dotnet workload install android
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" >/dev/null
+      - name: Build the smoke test app
+        working-directory: appdimens-${{ matrix.family }}-net-binding
+        run: |
+          dotnet build AppDimens.*.SmokeTest/AppDimens.*.SmokeTest.csproj -c Release /m:1 \
+            -p:BindingTargetFrameworks=net10.0-android36.0 -p:GeneratePackageOnBuild=false
+
+      - name: Start an emulator
+        run: |
+          # avdmanager and the emulator look for devices in different folders by default.
+          export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          sdk="$ANDROID_HOME/cmdline-tools/latest/bin"
+          image='system-images;android-34;default;x86_64'
+          yes | "$sdk/sdkmanager" emulator platform-tools "$image" >/dev/null
+          echo no | "$sdk/avdmanager" create avd --name smoke --package "$image" --device pixel_6
+          echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
+          nohup "$ANDROID_HOME/emulator/emulator" -avd smoke -no-window -no-audio -no-boot-anim -no-snapshot \
+            -gpu swiftshader_indirect > "$RUNNER_TEMP/emulator.log" 2>&1 &
+          if ! timeout 600 "$ANDROID_HOME/platform-tools/adb" wait-for-device shell \
+              'while [ "$(getprop sys.boot_completed)" != 1 ]; do sleep 2; done'; then
+            tail -50 "$RUNNER_TEMP/emulator.log"
+            exit 1
+          fi
+      - name: Run the checks on the emulator
+        run: scripts/run-binding-smoke.sh ${{ matrix.family }}
