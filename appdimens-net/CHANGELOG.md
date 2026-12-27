@@ -4,7 +4,7 @@ All `AppDimens.Net.*` packages share one version. [PortuguÃªs abaixo.](#portuguÃ
 
 ## Unreleased
 
-AppDimens.Net now gives the same results as the other AppDimens libraries: all 15,347 cases of the
+AppDimens.Net now gives the same results as the other AppDimens libraries: all 15,360 cases of the
 [shared conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance) pass, and CI runs them on every
 change (`scripts/conformance.sh`).
 
