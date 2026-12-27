@@ -141,6 +141,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/setup-dotnet@v5
         with:
@@ -158,15 +159,19 @@ jobs:
         with:
           name: nuget-packages
           path: nuget/
+      # No stored key: nuget.org trusts this file and gives a key that lasts one hour. On nuget.org, user menu >
+      # Trusted Publishing: owner `bodenberg`, repository `appdimens-net-binding`, workflow `release.yml`, no environment.
+      - name: Sign in to NuGet.org
+        if: inputs.push_nuget == 'true'
+        id: nuget
+        uses: NuGet/login@v1
+        with:
+          user: bodenberg
       - name: Push NuGet
         if: inputs.push_nuget == 'true'
         env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: |
-          if [ -z "${NUGET_API_KEY}" ]; then
-            echo "::error::NUGET_API_KEY secret is not configured"
-            exit 1
-          fi
           for pkg in nuget/*.nupkg; do
             dotnet nuget push "$pkg" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
           done

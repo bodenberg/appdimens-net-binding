@@ -3,7 +3,7 @@
 ## Security
 
 - CI: `dotnet list package --vulnerable` on MAUI tests project
-- No secrets in repository; `NUGET_API_KEY` only in CI secrets for release workflow
+- No secrets in repository; the release workflow uses NuGet trusted publishing, with no stored key
 - Bindings: minimal Android permissions in smoke APKs
 
 ## Threading
