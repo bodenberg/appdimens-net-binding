@@ -445,6 +445,8 @@ namespace AppDimens.Net.Custom
     {
         private readonly string _src;
         private int _i;
+        private int _depth;
+        private const int MaxDepth = 64;
 
         public MiniJson(string src) { _src = src ?? throw new ArgumentNullException(nameof(src)); }
 
@@ -463,8 +465,13 @@ namespace AppDimens.Net.Custom
             var c = _src[_i];
             switch (c)
             {
-                case '{': return Obj();
-                case '[': return Arr();
+                case '{':
+                case '[':
+                    // Remote JSON must not overflow the stack, which would end the process.
+                    if (++_depth > MaxDepth) Fail($"Nested more than {MaxDepth} levels");
+                    object value = c == '{' ? Obj() : (object)Arr();
+                    _depth--;
+                    return value;
                 case '"': return Str();
                 case 't': return Lit("true", true);
                 case 'f': return Lit("false", false);

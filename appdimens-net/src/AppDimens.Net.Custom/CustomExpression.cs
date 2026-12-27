@@ -250,6 +250,8 @@ namespace AppDimens.Net.Custom
         private sealed class Parser
         {
             private const int Many = int.MaxValue;
+            private const int MaxNesting = 64;
+            private const int MaxOperators = 300;
 
             private static readonly Dictionary<string, (int Min, int Max)> Arity = new Dictionary<string, (int, int)>
             {
@@ -264,6 +266,8 @@ namespace AppDimens.Net.Custom
             private readonly string _src;
             private readonly IReadOnlyCollection<string> _allowed;
             private int _i;
+            private int _nesting;
+            private int _operators;
 
             public Parser(string src, IReadOnlyCollection<string> allowed) { _src = src; _allowed = allowed; }
 
@@ -276,33 +280,48 @@ namespace AppDimens.Net.Custom
                 return n;
             }
 
+            // Bounds the recursion: .NET ends the process on a stack overflow, and a formula may come from remote JSON.
+            private Node Nested(Func<Node> rule)
+            {
+                if (++_nesting > MaxNesting) throw Fail($"nested more than {MaxNesting} levels");
+                var n = rule();
+                _nesting--;
+                return n;
+            }
+
+            private Node NewBinary(string op, Node a, Node b)
+            {
+                if (++_operators > MaxOperators) throw Fail($"more than {MaxOperators} operators");
+                return new Binary(op, a, b);
+            }
+
             private Node Ternary()
             {
                 var c = Or();
                 if (!Eat("?")) return c;
-                var a = Ternary();
+                var a = Nested(Ternary);
                 if (!Eat(":")) throw Fail("expected ':'");
-                return new Ternary(c, a, Ternary());
+                return new Ternary(c, a, Nested(Ternary));
             }
 
             private Node Or()
             {
                 var n = And();
-                while (Eat("||")) n = new Binary("||", n, And());
+                while (Eat("||")) n = NewBinary("||", n, And());
                 return n;
             }
 
             private Node And()
             {
                 var n = Cmp();
-                while (Eat("&&")) n = new Binary("&&", n, Cmp());
+                while (Eat("&&")) n = NewBinary("&&", n, Cmp());
                 return n;
             }
 
             private Node Cmp()
             {
                 var n = Add();
-                foreach (var op in Comparisons) if (Eat(op)) return new Binary(op, n, Add());
+                foreach (var op in Comparisons) if (Eat(op)) return NewBinary(op, n, Add());
                 return n;
             }
 
@@ -311,8 +330,8 @@ namespace AppDimens.Net.Custom
                 var n = Mul();
                 while (true)
                 {
-                    if (Eat("+")) n = new Binary("+", n, Mul());
-                    else if (Eat("-")) n = new Binary("-", n, Mul());
+                    if (Eat("+")) n = NewBinary("+", n, Mul());
+                    else if (Eat("-")) n = NewBinary("-", n, Mul());
                     else return n;
                 }
             }
@@ -322,25 +341,25 @@ namespace AppDimens.Net.Custom
                 var n = UnaryNode();
                 while (true)
                 {
-                    if (Eat("*")) n = new Binary("*", n, UnaryNode());
-                    else if (Eat("/")) n = new Binary("/", n, UnaryNode());
-                    else if (Eat("%")) n = new Binary("%", n, UnaryNode());
+                    if (Eat("*")) n = NewBinary("*", n, UnaryNode());
+                    else if (Eat("/")) n = NewBinary("/", n, UnaryNode());
+                    else if (Eat("%")) n = NewBinary("%", n, UnaryNode());
                     else return n;
                 }
             }
 
             private Node UnaryNode()
             {
-                if (Eat("-")) return new Unary('-', UnaryNode());
-                if (Eat("+")) return UnaryNode();
-                if (PeekIs("!") && !PeekIs("!=")) { Eat("!"); return new Unary('!', UnaryNode()); }
+                if (Eat("-")) return new Unary('-', Nested(UnaryNode));
+                if (Eat("+")) return Nested(UnaryNode);
+                if (PeekIs("!") && !PeekIs("!=")) { Eat("!"); return new Unary('!', Nested(UnaryNode)); }
                 return Power();
             }
 
             private Node Power()
             {
                 var n = Primary();
-                return Eat("^") ? new Binary("^", n, UnaryNode()) : n;
+                return Eat("^") ? NewBinary("^", n, Nested(UnaryNode)) : n;
             }
 
             private Node Primary()
@@ -351,7 +370,7 @@ namespace AppDimens.Net.Custom
                 if (c == '(')
                 {
                     _i++;
-                    var n = Ternary();
+                    var n = Nested(Ternary);
                     if (!Eat(")")) throw Fail("expected ')'");
                     return n;
                 }
@@ -379,7 +398,7 @@ namespace AppDimens.Net.Custom
                 var args = new List<Node>();
                 if (!Eat(")"))
                 {
-                    do args.Add(Ternary()); while (Eat(","));
+                    do args.Add(Nested(Ternary)); while (Eat(","));
                     if (!Eat(")")) throw Fail("expected ')'");
                 }
                 if (!Arity.TryGetValue(name, out var arity)) { _i = start; throw Fail($"unknown function '{name}'"); }

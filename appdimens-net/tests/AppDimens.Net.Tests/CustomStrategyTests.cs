@@ -198,6 +198,22 @@ public class CustomStrategyTests : IDisposable
     public void Expression_ParseErrors(string src, string expected) =>
         Assert.Contains(expected, Assert.Throws<ArgumentException>(() => ScalingExpression.Parse(src)).Message);
 
+    // A stack overflow ends the process in .NET, and a formula may come from remote JSON.
+    [Fact]
+    public void DeepNesting_IsAnErrorAndNotAStackOverflow()
+    {
+        static string Times(string s, int n) => string.Concat(System.Linq.Enumerable.Repeat(s, n));
+        ScalingExpression.Parse(Times("(", 50) + "base" + Times(")", 50));
+        ScalingExpression.Parse("base" + Times(" + 1", 200));
+        foreach (var src in new[]
+        {
+            Times("(", 100_000) + "base" + Times(")", 100_000), Times("-", 100_000) + "base", "base" + Times(" + 1", 100_000),
+            Times("1 ? ", 100_000) + "base", Times("1 ^ ", 100_000) + "base",
+        })
+            Assert.Throws<ArgumentException>(() => ScalingExpression.Parse(src));
+        Assert.ThrowsAny<ArgumentException>(() => ScalingStrategyJson.Decode("{\"id\":\"s\",\"notes\":" + Times("[", 100_000) + Times("]", 100_000) + "}"));
+    }
+
     [Fact]
     public void Expression_CurveIsFactorOnly_FormulaIsValueDependent()
     {
