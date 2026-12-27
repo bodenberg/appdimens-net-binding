@@ -18,11 +18,18 @@ public sealed class SelfCheck(string reason)
     /// <summary>
     /// The XML resources grow in steps of at most 15 dp of screen, so the value is at most one step behind. Android itself
     /// converts it to pixels: since Android 14 large text grows less than small text when the user asks for larger text.
+    /// <paramref name="convertedTwice"/> is for a known defect of an old AAR, which converts the converted value again.
     /// </summary>
-    public void ResourceStep(string name, Func<float> actual, int baseValue, int screenDp, ComplexUnitType unit, DisplayMetrics screen)
+    public void ResourceStep(string name, Func<float> actual, int baseValue, int screenDp, ComplexUnitType unit, DisplayMetrics screen,
+        bool convertedTwice = false)
     {
-        var low = TypedValue.ApplyDimension(unit, baseValue * MathF.Max(screenDp - 15, 0) / 300f, screen);
-        var high = TypedValue.ApplyDimension(unit, baseValue * screenDp / 300f, screen);
+        float Convert(float value)
+        {
+            var px = TypedValue.ApplyDimension(unit, value, screen);
+            return convertedTwice ? TypedValue.ApplyDimension(unit, px / screen.Density, screen) : px;
+        }
+        var low = Convert(baseValue * MathF.Max(screenDp - 15, 0) / 300f);
+        var high = Convert(baseValue * screenDp / 300f);
         Check(name, actual, v => v > low - 0.5f && v < high + 0.5f, $"{low}..{high}");
     }
 

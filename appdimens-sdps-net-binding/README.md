@@ -251,12 +251,12 @@ float padPx = Resources!.GetDimension(padRes);
 // Or generic qualifier path:
 int resId = DimenSdp.GetResourceId(this,
     Com.Appdimens.Sdps.Common.DpQualifier.SmallWidth, 16,
-    Com.Appdimens.Sdps.Common.Inverter.None);
+    Com.Appdimens.Sdps.Common.Inverter.Default);
 
 float px = DimenSdp.GetDimensionInPx(this,
     Com.Appdimens.Sdps.Common.DpQualifier.SmallWidth, 16,
-    Com.Appdimens.Sdps.Common.Inverter.None,
-    ignoreFontScale: false);
+    Com.Appdimens.Sdps.Common.Inverter.Default,
+    true); // true: with the user's font scale
 ```
 
 **`*Res`** helpers exist for inverter variants (`SdpPhRes`, `HdpLwRes`, …).
@@ -326,13 +326,13 @@ int textRes = DimenSsp.SspRes(this, 16);
 float textPx = DimenSsp.Ssp(this, 16);
 
 float lowLevel = DimenSsp.GetDimensionInSpPx(this,
-    DpQualifier.SmallWidth, 16, Inverter.None, ignoreFontScale: false);
+    DpQualifier.SmallWidth, 16, Inverter.Default, true); // true: with the user's font scale
 ```
 
 ### Facilitators & `ScaledSp` builder
 
 ```csharp
-float rotated = DimenSsp.SspRotate(this, 16, 24, ignoreFontScale: false);
+float rotated = DimenSsp.SspRotate(this, 16, 24);
 float plain = DimenSsp.SspRotatePlain(this, 42f, 56f, Orientation.Landscape);
 
 var textChain = DimenSsp.Scaled(16)

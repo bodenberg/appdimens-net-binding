@@ -1,8 +1,8 @@
 name: Android bindings on a device
 
-# Runs the smoke test app of each binding on an emulator, with the AARs in the repository and, for Dynamic, also with
-# AARs built from the main branch of bodenberg/appdimens-dynamic. The second one shows what the next Maven version will
-# need from the binding before it is published. Nothing built here is published or committed.
+# Runs the smoke test app of each binding on an emulator, with the AARs in the repository and also with AARs
+# built from the main branch of the Android library. The second one shows what the next Maven version will need from the
+# binding before it is published. Nothing built here is published or committed.
 
 on:
   push:
@@ -37,6 +37,8 @@ jobs:
           - { family: sdps, aars: embedded }
           - { family: ssps, aars: embedded }
           - { family: dynamic, aars: embedded }
+          - { family: sdps, aars: unreleased }
+          - { family: ssps, aars: unreleased }
           - { family: dynamic, aars: unreleased }
     steps:
       - uses: actions/checkout@v7
@@ -48,7 +50,7 @@ jobs:
         if: matrix.aars == 'unreleased'
         uses: actions/checkout@v7
         with:
-          repository: bodenberg/appdimens-dynamic
+          repository: bodenberg/appdimens-${{ matrix.family }}
           path: upstream
       - uses: actions/setup-java@v5
         if: matrix.aars == 'unreleased'

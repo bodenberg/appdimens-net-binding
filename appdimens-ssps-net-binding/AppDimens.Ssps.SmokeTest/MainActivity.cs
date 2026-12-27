@@ -82,14 +82,28 @@ public class MainActivity : Activity
         var config = Resources!.Configuration!;
         var unit = Android.Util.ComplexUnitType.Sp;
         var screen = Resources.DisplayMetrics!;
+        var dp = Android.Util.ComplexUnitType.Dip;
+        var smallWidth = Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth!;
+#if AAR_3_2_0
+        const bool fontScaleTwice = true;
+#else
+        const bool fontScaleTwice = false;
+#endif
         var check = new SelfCheck(reason);
         foreach (var v in new[] { 1, 16, 100, 600 })
         {
-            check.ResourceStep($"ssp({v})", () => DimenSsp.Ssp(this, v), v, config.SmallestScreenWidthDp, unit, screen);
-            check.ResourceStep($"hsp({v})", () => DimenSsp.Hsp(this, v), v, config.ScreenHeightDp, unit, screen);
-            check.ResourceStep($"wsp({v})", () => DimenSsp.Wsp(this, v), v, config.ScreenWidthDp, unit, screen);
+            check.ResourceStep($"ssp({v})", () => DimenSsp.Ssp(this, v), v, config.SmallestScreenWidthDp, unit, screen, fontScaleTwice);
+            check.ResourceStep($"hsp({v})", () => DimenSsp.Hsp(this, v), v, config.ScreenHeightDp, unit, screen, fontScaleTwice);
+            check.ResourceStep($"wsp({v})", () => DimenSsp.Wsp(this, v), v, config.ScreenWidthDp, unit, screen, fontScaleTwice);
+            // Without the font scale. The same defect leaves it applied once here.
+            check.ResourceStep($"sem({v})", () => DimenSsp.Sem(this, v), v, config.SmallestScreenWidthDp, fontScaleTwice ? unit : dp, screen);
+            // The way around the defect that the README gives: right with every version.
+            check.ResourceStep($"resource({v})", () => Resources.GetDimension(DimenSsp.GetResourceId(this, smallWidth, v)), v,
+                config.SmallestScreenWidthDp, unit, screen);
         }
         check.Equal("mode without a fold", () => modeFoldPx, modePx);
+        check.Equal("low-level call", () => DimenSsp.GetDimensionInSpPx(this, smallWidth, 16, Com.Appdimens.Ssps.Common.Inverter.Default!, true),
+            DimenSsp.Ssp(this, 16));
         check.Done($"{config.ScreenWidthDp}x{config.ScreenHeightDp}dp sw{config.SmallestScreenWidthDp} {(int)config.DensityDpi}dpi font {config.FontScale}");
     }
 }

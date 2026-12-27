@@ -72,8 +72,9 @@ Requirements: .NET 10 SDK (`global.json` per folder), runtimes 8/9 for multi-tar
   every sample, demo and benchmark project,
   bindings matrix net8/9/10-android (verifies the versioned AARs; does not re-download them).
 - `bindings-device.yml` (changes in the bindings, manual): opens the smoke test app of each binding on an emulator in 4 screens and
-  checks the values; Dynamic is compared with AppDimens.Net in every strategy. One more job does it with AARs built from the
-  `main` branch of appdimens-dynamic, to find what the next Maven version needs before it is published. Locally, with an
+  checks the values; Dynamic is compared with AppDimens.Net in every strategy. Each binding also runs with AARs built from
+  the `main` branch of its Android library, to find what the next Maven version needs before it is published. The Ssps checks
+  expect the double font scale of the AAR 3.2.0 from that version only. Locally, with an
   emulator open: `scripts/run-binding-smoke.sh <sdps|ssps|dynamic>`.
 - `release.yml` (manual `workflow_dispatch`, can be dispatched on any branch): packs **all 26 packages** into the
   `nuget-packages` artifact; `push_nuget=true` pushes to NuGet.org by trusted publishing, with no stored key (setup in the workflow); `commit_packages=true` commits

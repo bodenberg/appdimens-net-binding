@@ -88,6 +88,8 @@ public class MainActivity : Activity
             check.ResourceStep($"sdp({v})", () => DimenSdp.Sdp(this, v), v, config.SmallestScreenWidthDp, unit, screen);
             check.ResourceStep($"hdp({v})", () => DimenSdp.Hdp(this, v), v, config.ScreenHeightDp, unit, screen);
             check.ResourceStep($"wdp({v})", () => DimenSdp.Wdp(this, v), v, config.ScreenWidthDp, unit, screen);
+            check.ResourceStep($"ssp({v})", () => DimenSsp.Ssp(this, v), v, config.SmallestScreenWidthDp, Android.Util.ComplexUnitType.Sp, screen);
+            check.ResourceStep($"sem({v})", () => DimenSsp.Sem(this, v), v, config.SmallestScreenWidthDp, unit, screen);
         }
         check.Equal("mode without a fold", () => modeFoldPx, modePx);
         check.Done($"{config.ScreenWidthDp}x{config.ScreenHeightDp}dp sw{config.SmallestScreenWidthDp} {(int)config.DensityDpi}dpi font {config.FontScale}");

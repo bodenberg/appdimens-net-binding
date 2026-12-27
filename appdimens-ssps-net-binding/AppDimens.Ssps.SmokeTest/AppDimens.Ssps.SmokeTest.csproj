@@ -17,6 +17,13 @@
     <ApplicationDisplayVersion>3.6.1</ApplicationDisplayVersion>
   </PropertyGroup>
 
+  <PropertyGroup>
+    <!-- The AAR 3.2.0 applies the user's font scale twice (fixed after it, appdimens-ssps PR 6). The checks expect exactly
+         that from 3.2.0 and the right value from any other version. -->
+    <SspsBindingProject>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)../AppDimens.Ssps.Binding/AppDimens.Ssps.Binding.csproj'))</SspsBindingProject>
+    <DefineConstants Condition="$(SspsBindingProject.Contains('&lt;AppDimensAarVersion&gt;3.2.0&lt;'))">$(DefineConstants);AAR_3_2_0</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\AppDimens.Ssps.Binding\AppDimens.Ssps.Binding.csproj" />
   </ItemGroup>

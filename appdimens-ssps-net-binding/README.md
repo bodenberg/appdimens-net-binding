@@ -212,11 +212,21 @@ All return **pixels** (`float`) for a nominal **sp** integer (e.g. `16` → `_16
 | **`Hsp` / `Hspa` / …** | Screen height |
 | **`Wsp` / `Wspa` / …** | Screen width |
 
-### Font scale on Android 14 and later
+### Font scale in the embedded AAR 3.2.0
 
-The values are Android `sp` resources, so the system converts them. Since Android 14, large text grows less than small text when
-the user asks for larger text. `Bodenberg.AppDimens.Dynamic` and `AppDimens.Net` calculate in code and multiply every size by the
-font scale, so with a font scale above 1 their text can differ from this package. With the default font scale it does not.
+When the user asks for larger text, the embedded AAR **3.2.0** applies the font scale **twice** in `Ssp`, `Hsp`, `Wsp` and their
+variants, and once in `Sem`, `Hem`, `Wem`, which should ignore it. With the default font scale (1.0) every value is right.
+It is fixed in the Android library after 3.2.0 and arrives here with the next AAR. Until then, read the resource directly to
+apply it once:
+
+```csharp
+float px = Resources!.GetDimension(DimenSsp.GetResourceId(this,
+    Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth, 16));
+```
+
+Android converts the `sp` resources itself, and since Android 14 it makes large text grow less than small text.
+`Bodenberg.AppDimens.Dynamic` and `AppDimens.Net` calculate in code and multiply every size by the font scale, so with a font
+scale above 1 their text can differ from this package.
 
 ### Accessibility (ignore font scale)
 
@@ -246,7 +256,7 @@ Each has **`a`** / **`i`** / **`ia`** variants matching the base API.
 ```csharp
 int resId = DimenSsp.GetResourceId(this,
     Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth, 16,
-    Com.Appdimens.Ssps.Common.Inverter.None);
+    Com.Appdimens.Ssps.Common.Inverter.Default);
 // Use with Resources.GetDimension(resId) if needed
 ```
 
@@ -256,8 +266,8 @@ int resId = DimenSsp.GetResourceId(this,
 float px = DimenSsp.GetDimensionInSpPx(this,
     Com.Appdimens.Ssps.Common.DpQualifier.SmallWidth,
     16,
-    Com.Appdimens.Ssps.Common.Inverter.None,
-    ignoreFontScale: false);
+    Com.Appdimens.Ssps.Common.Inverter.Default,
+    true); // true: with the user's font scale
 ```
 
 ---
