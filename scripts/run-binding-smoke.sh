@@ -20,13 +20,15 @@ restore() {
 trap restore EXIT
 
 adb install -r "$APK"
+# Not monkey: it opens the app too, but turns automatic rotation back on when it ends.
+ACTIVITY="$(adb shell cmd package resolve-activity --brief "$PACKAGE" | tail -1 | tr -d '\r')"
 adb shell settings put system accelerometer_rotation 0
 
 # start <name>: opens the app from zero and waits for its results
 start() {
   adb shell am force-stop "$PACKAGE"
   adb logcat -c
-  adb shell monkey -p "$PACKAGE" -c android.intent.category.LAUNCHER 1 >/dev/null
+  adb shell am start -W -n "$ACTIVITY"
   wait_for_results "$1"
 }
 
