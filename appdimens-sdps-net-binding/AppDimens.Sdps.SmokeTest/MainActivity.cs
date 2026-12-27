@@ -80,13 +80,14 @@ public class MainActivity : Activity
         }
 
         var config = Resources!.Configuration!;
-        var pxPerUnit = (int)config.DensityDpi / 160f;
+        var unit = Android.Util.ComplexUnitType.Dip;
+        var screen = Resources.DisplayMetrics!;
         var check = new SelfCheck(reason);
         foreach (var v in new[] { 1, 16, 100, 600 })
         {
-            check.ResourceStep($"sdp({v})", () => DimenSdp.Sdp(this, v), v, config.SmallestScreenWidthDp, pxPerUnit);
-            check.ResourceStep($"hdp({v})", () => DimenSdp.Hdp(this, v), v, config.ScreenHeightDp, pxPerUnit);
-            check.ResourceStep($"wdp({v})", () => DimenSdp.Wdp(this, v), v, config.ScreenWidthDp, pxPerUnit);
+            check.ResourceStep($"sdp({v})", () => DimenSdp.Sdp(this, v), v, config.SmallestScreenWidthDp, unit, screen);
+            check.ResourceStep($"hdp({v})", () => DimenSdp.Hdp(this, v), v, config.ScreenHeightDp, unit, screen);
+            check.ResourceStep($"wdp({v})", () => DimenSdp.Wdp(this, v), v, config.ScreenWidthDp, unit, screen);
         }
         check.Equal("mode without a fold", () => modeFoldPx, modePx);
         check.Done($"{config.ScreenWidthDp}x{config.ScreenHeightDp}dp sw{config.SmallestScreenWidthDp} {(int)config.DensityDpi}dpi font {config.FontScale}");

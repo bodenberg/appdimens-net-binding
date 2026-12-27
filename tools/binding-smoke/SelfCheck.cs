@@ -15,11 +15,14 @@ public sealed class SelfCheck(string reason)
     public void Equal(string name, Func<float> actual, float expected) =>
         Check(name, actual, v => MathF.Abs(v - expected) <= 0.001f * MathF.Max(1f, MathF.Abs(expected)), $"{expected}");
 
-    /// <summary>The XML resources grow in steps of at most 15 dp of screen, so the value is at most one step behind.</summary>
-    public void ResourceStep(string name, Func<float> actual, int baseValue, int screenDp, float pxPerUnit)
+    /// <summary>
+    /// The XML resources grow in steps of at most 15 dp of screen, so the value is at most one step behind. Android itself
+    /// converts it to pixels: since Android 14 large text grows less than small text when the user asks for larger text.
+    /// </summary>
+    public void ResourceStep(string name, Func<float> actual, int baseValue, int screenDp, ComplexUnitType unit, DisplayMetrics screen)
     {
-        var low = baseValue * MathF.Max(screenDp - 15, 0) / 300f * pxPerUnit;
-        var high = baseValue * screenDp / 300f * pxPerUnit;
+        var low = TypedValue.ApplyDimension(unit, baseValue * MathF.Max(screenDp - 15, 0) / 300f, screen);
+        var high = TypedValue.ApplyDimension(unit, baseValue * screenDp / 300f, screen);
         Check(name, actual, v => v > low - 0.5f && v < high + 0.5f, $"{low}..{high}");
     }
 

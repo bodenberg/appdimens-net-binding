@@ -212,6 +212,12 @@ All return **pixels** (`float`) for a nominal **sp** integer (e.g. `16` → `_16
 | **`Hsp` / `Hspa` / …** | Screen height |
 | **`Wsp` / `Wspa` / …** | Screen width |
 
+### Font scale on Android 14 and later
+
+The values are Android `sp` resources, so the system converts them. Since Android 14, large text grows less than small text when
+the user asks for larger text. `Bodenberg.AppDimens.Dynamic` and `AppDimens.Net` calculate in code and multiply every size by the
+font scale, so with a font scale above 1 their text can differ from this package. With the default font scale it does not.
+
 ### Accessibility (ignore font scale)
 
 | Method | Behavior |
