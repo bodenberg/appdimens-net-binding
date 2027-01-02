@@ -39,23 +39,11 @@ public class HostDimensScope : IAppDimensContext, IDisposable
     public bool Update(double widthDp, double heightDp, double density)
     {
         if (_disposed) return false;
-        var w = (int)Math.Round(widthDp);
-        var h = (int)Math.Round(heightDp);
-        if (w <= 0 || h <= 0) return false;
+        if (!(widthDp >= 0.5 && heightDp >= 0.5)) return false;
         var d = density > 0 && !double.IsNaN(density) ? (float)density : 1f;
 
-        var orientation = w > h
-            ? ScreenConfiguration.OrientationLandscape
-            : h > w ? ScreenConfiguration.OrientationPortrait : Configuration.Orientation;
-
-        var cfg = new ScreenConfiguration(
-            ScreenWidthDp: w,
-            ScreenHeightDp: h,
-            SmallestScreenWidthDp: Math.Min(w, h),
-            DensityDpi: (int)MathF.Round(160f * d),
-            FontScale: FontScale > 0 ? FontScale : 1f,
-            Orientation: orientation,
-            UiMode: 0);
+        var cfg = ScreenConfiguration.OfWindow(
+            widthDp, heightDp, (int)MathF.Round(160f * d), FontScale > 0 ? FontScale : 1f, Configuration.Orientation);
 
         var changed = Configuration != cfg || BitConverter.SingleToInt32Bits(_density) != BitConverter.SingleToInt32Bits(d);
         _density = d;

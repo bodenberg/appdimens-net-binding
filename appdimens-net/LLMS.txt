@@ -110,4 +110,4 @@ All the short names above with the prefix `{P}` (`FTSdp` for Fit),
 - Resize changes invalidate automatically via the event watcher — no manual cache clearing.
 - Custom sensitivity-K values are never cached.
 - Formulas are bit-for-bit ports of appdimens-kmp (golden values in DOCUMENTATION/PARITY.md)
-  and pass the 15,360 shared cases of github.com/bodenberg/appdimens/conformance (scripts/conformance.sh).
+  and pass the 15,976 shared cases of github.com/bodenberg/appdimens/conformance (scripts/conformance.sh).

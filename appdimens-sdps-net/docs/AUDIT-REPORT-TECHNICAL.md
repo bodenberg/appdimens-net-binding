@@ -9,11 +9,11 @@
 |----|-------|-----|
 | R1 | Redundant `Generated/{sw,w,h}/` (~1071 files) | Layout v2: `Dimens.{N}.xaml` + `BucketRegistry` merged loader |
 | R2 | No CI | `.github/workflows/ci.yml` |
-| R3 | Hybrid mode untested | `HybridModeTests` |
+| R3 | Tests for Hybrid mode | `HybridModeTests` |
 | R4 | MauiVersion 9.x on net10 | `Directory.Build.props` → 10.0.20 |
 | R5 | README claimed all net10-android | Root README corrected |
-| R7 | Low test coverage | +25 tests (`ExtendedTests.cs`), 41 total |
-| R8 | `XamlDimenParser` broken for standard lines | Fixed value extraction between `>` and `<` |
+| R7 | Test coverage | +25 tests (`ExtendedTests.cs`), 41 total |
+| R8 | `XamlDimenParser` on standard lines | Fixed value extraction between `>` and `<` |
 | R9 | `ProvideValue(null)` NRE | Null-safe `IServiceProvider` in XAML extensions |
 
 ## Open / operational

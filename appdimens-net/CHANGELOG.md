@@ -4,7 +4,7 @@ All `AppDimens.Net.*` packages share one version. [Português abaixo.](#portugu�
 
 ## 3.7.0 — not published yet
 
-AppDimens.Net now gives the same results as the other AppDimens libraries: all 15,360 cases of the
+AppDimens.Net now gives the same results as the other AppDimens libraries: all 15,976 cases of the
 [shared conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance) pass, and CI runs them on every
 change (`scripts/conformance.sh`).
 
@@ -25,6 +25,7 @@ change (`scripts/conformance.sh`).
 | `ResolveFixed(…, asSp: true)` | divided by the font scale | multiplied by it |
 | `ToFitDp`, `FitScaledDp` | same factor as `Sdp` | `min(shorter / 300, longer / 533)` |
 | `Interpolated`, `Logarithmic`, `Power` on the height and width axes (`IHdp`, `LOGWdp`, `PWHdp`…) | smallest width | the axis in the name |
+| Any size, in a window with a fraction (411.43 DIPs) | the window was rounded to 411 | the fraction is used, as in the other libraries: sizes move by up to 1/600 of the value (0.03 in `16.Sdp()`) |
 
 The font scale of the context is **1 by default in every adapter**, so text only changes in apps that set
 `HostDimensScope.FontScale` or `WindowDimensScope.FontScaleOverride`, or that write their own `IAppDimensContext`.
@@ -43,6 +44,8 @@ If yours does, check two things:
 
 ### Added
 
+- `WidthDp`, `HeightDp` and `SmallestWidthDp` (`float`) in `ScreenConfiguration`, `WidthDp` and `HeightDp` in `DimenMetrics`, and
+  `ScreenConfiguration.OfWindow(…)` for your own host. `ScreenWidthDp`, `ScreenHeightDp` and `SmallestScreenWidthDp` are still `int`.
 - Every short name for every strategy: `dp`, `sp` and `em`, on the three axes, with the orientation tokens
   (`Ph`, `Lh`, `Pw`, `Lw`), the flags `a`, `i`, `ia` and `Px`, for `int` and `double`, with or without a context.
   Examples: `16.PWHdpLw()`, `14.FSsp()`, `12.5.SdpPhaPx(ctx)`. Fit has short names for the first time (`FTSdp`).
@@ -71,6 +74,8 @@ If yours does, check two things:
 - **Unidades físicas sem contexto**: px e sp usam a janela atual, como a documentação dizia.
 - **`AutoResizeTextPx`**: o resultado inclui a escala de fonte e continua cabendo na caixa.
 - **Fit, Interpolated, Logarithmic e Power**: Fit deixa de ser igual a `Sdp`; os nomes de altura e largura seguem o eixo.
+- **Janela com fração** (411,43 DIPs): a janela era arredondada para 411; agora a fração é usada, como nas outras bibliotecas. Os
+  tamanhos mudam em até 1/600 do valor (0,03 em `16.Sdp()`). `ScreenConfiguration` ganhou `WidthDp`, `HeightDp`, `SmallestWidthDp` e `OfWindow(…)`.
 
 ### Corrigido
 

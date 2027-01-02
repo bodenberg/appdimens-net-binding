@@ -223,6 +223,9 @@ public static class DimenCache
         m.ScreenWidthDp == c.ScreenWidthDp &&
         m.ScreenHeightDp == c.ScreenHeightDp &&
         m.SmallestScreenWidthDp == c.SmallestScreenWidthDp &&
+        m.WidthDp == c.WidthDp &&
+        m.HeightDp == c.HeightDp &&
+        (m.SmallestWidthDp == c.SmallestWidthDp || c.SmallestWidthDp <= 0f) &&
         m.DensityDpi == c.DensityDpi &&
         m.FontScaleBits == BitConverter.SingleToInt32Bits(c.FontScale) &&
         m.Orientation == c.Orientation &&
@@ -408,25 +411,25 @@ public static class DimenCache
     public static float ResolveHdpPx(float baseValue, IAppDimensContext? context)
     {
         var m = FastMetricsForCode(context);
-        return baseValue * m.ScreenHeightDp * InvBaseRatio * m.Density;
+        return baseValue * m.HeightDp * InvBaseRatio * m.Density;
     }
 
     public static float ResolveHdpDp(float baseValue, IAppDimensContext? context)
     {
         var m = FastMetricsForCode(context);
-        return baseValue * m.ScreenHeightDp * InvBaseRatio;
+        return baseValue * m.HeightDp * InvBaseRatio;
     }
 
     public static float ResolveWdpPx(float baseValue, IAppDimensContext? context)
     {
         var m = FastMetricsForCode(context);
-        return baseValue * m.ScreenWidthDp * InvBaseRatio * m.Density;
+        return baseValue * m.WidthDp * InvBaseRatio * m.Density;
     }
 
     public static float ResolveWdpDp(float baseValue, IAppDimensContext? context)
     {
         var m = FastMetricsForCode(context);
-        return baseValue * m.ScreenWidthDp * InvBaseRatio;
+        return baseValue * m.WidthDp * InvBaseRatio;
     }
 
     internal static float FastScaledMultiplier(DimenMetrics m, DpQualifier qualifier, bool applyAspectRatio)

@@ -53,9 +53,9 @@ public static class CustomDimens
     /// <summary>Default device class: UI mode first, then desktop operating systems, then size.</summary>
     public static DeviceClass DefaultDeviceClass(IAppDimensContext context)
     {
-        var sw = context.Configuration.SmallestScreenWidthDp > 0
-            ? context.Configuration.SmallestScreenWidthDp
-            : Math.Min(context.Configuration.ScreenWidthDp, context.Configuration.ScreenHeightDp);
+        var sw = context.Configuration.SmallestWidthDp > 0
+            ? context.Configuration.SmallestWidthDp
+            : Math.Min(context.Configuration.WidthDp, context.Configuration.HeightDp);
         switch (context.UiModeType)
         {
             case UiModeType.Television: return DeviceClass.Tv;
@@ -71,8 +71,8 @@ public static class CustomDimens
 
     /// <summary>Converts a core snapshot into the platform-free <see cref="ScreenSnapshot"/>.</summary>
     public static ScreenSnapshot ToScreenSnapshot(this DimenMetrics m, DeviceClass device) => new(
-        widthDp: m.ScreenWidthDp,
-        heightDp: m.ScreenHeightDp,
+        widthDp: m.WidthDp,
+        heightDp: m.HeightDp,
         smallestWidthDp: m.SmallestWidthDp,
         density: m.Density,
         fontScale: m.FontScale,
@@ -80,7 +80,7 @@ public static class CustomDimens
         {
             ScreenConfiguration.OrientationLandscape => true,
             ScreenConfiguration.OrientationPortrait => false,
-            _ => m.ScreenWidthDp > m.ScreenHeightDp,
+            _ => m.WidthDp > m.HeightDp,
         },
         isMultiWindow: m.IsInMultiWindowMode,
         device: device);

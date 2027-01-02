@@ -11,10 +11,22 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
         int screenWidthDp, int screenHeightDp, int smallestScreenWidthDp,
         int densityDpi, int fontScaleBits, int orientation, int uiMode,
         bool isInMultiWindowMode)
+        : this(screenWidthDp, screenHeightDp, smallestScreenWidthDp, screenWidthDp, screenHeightDp, smallestScreenWidthDp,
+            densityDpi, fontScaleBits, orientation, uiMode, isInMultiWindowMode)
+    {
+    }
+
+    private DimenMetrics(
+        int screenWidthDp, int screenHeightDp, int smallestScreenWidthDp,
+        float widthDp, float heightDp, float smallestWidthDp,
+        int densityDpi, int fontScaleBits, int orientation, int uiMode,
+        bool isInMultiWindowMode)
     {
         ScreenWidthDp = screenWidthDp;
         ScreenHeightDp = screenHeightDp;
         SmallestScreenWidthDp = smallestScreenWidthDp;
+        WidthDp = widthDp;
+        HeightDp = heightDp;
         DensityDpi = densityDpi;
         FontScaleBits = fontScaleBits;
         Orientation = orientation;
@@ -24,11 +36,11 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
         var fs = BitConverter.Int32BitsToSingle(fontScaleBits);
         FontScale = float.IsFinite(fs) && fs > 0f ? fs : 1f;
 
-        MinDimensionDp = Math.Max(Math.Min(screenWidthDp, screenHeightDp), 0);
-        MaxDimensionDp = Math.Max(Math.Max(screenWidthDp, screenHeightDp), 0);
+        MinDimensionDp = Math.Max(Math.Min(widthDp, heightDp), 0f);
+        MaxDimensionDp = Math.Max(Math.Max(widthDp, heightDp), 0f);
 
-        float sw = smallestScreenWidthDp > 0
-            ? smallestScreenWidthDp
+        float sw = smallestWidthDp > 0f
+            ? smallestWidthDp
             : MinDimensionDp > 0f ? MinDimensionDp : DesignScaleConstants.BaseWidthDp;
         SmallestWidthDp = sw;
 
@@ -36,8 +48,8 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
         Density = float.IsFinite(d) && d > 0f ? d : 1f;
 
         Scale = sw * DimenCache.InvBaseRatio;
-        ScreenWidthFactor = screenWidthDp * DimenCache.InvBaseRatio;
-        ScreenHeightFactor = screenHeightDp * DimenCache.InvBaseRatio;
+        ScreenWidthFactor = widthDp * DimenCache.InvBaseRatio;
+        ScreenHeightFactor = heightDp * DimenCache.InvBaseRatio;
 
         var rawAr = MinDimensionDp > 0f ? MaxDimensionDp / MinDimensionDp : 1f;
         var nar = rawAr / DesignScaleConstants.ReferenceAspectRatio;
@@ -51,12 +63,18 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
 
     public static DimenMetrics From(ScreenConfiguration screen, bool isInMultiWindowMode = false) =>
         new(screen.ScreenWidthDp, screen.ScreenHeightDp, screen.SmallestScreenWidthDp,
+            screen.WidthDp, screen.HeightDp, screen.SmallestWidthDp,
             screen.DensityDpi, BitConverter.SingleToInt32Bits(screen.FontScale),
             screen.Orientation, screen.UiMode, isInMultiWindowMode);
 
     public int ScreenWidthDp { get; }
     public int ScreenHeightDp { get; }
     public int SmallestScreenWidthDp { get; }
+
+    /// <summary>Window size in dp, with its fraction.</summary>
+    public float WidthDp { get; }
+    public float HeightDp { get; }
+
     public int DensityDpi { get; }
     public int FontScaleBits { get; }
     public int Orientation { get; }
@@ -146,6 +164,9 @@ public sealed class DimenMetrics : IEquatable<DimenMetrics>
         ScreenWidthDp == other.ScreenWidthDp &&
         ScreenHeightDp == other.ScreenHeightDp &&
         SmallestScreenWidthDp == other.SmallestScreenWidthDp &&
+        WidthDp == other.WidthDp &&
+        HeightDp == other.HeightDp &&
+        SmallestWidthDp == other.SmallestWidthDp &&
         DensityDpi == other.DensityDpi &&
         FontScaleBits == other.FontScaleBits &&
         Orientation == other.Orientation &&
