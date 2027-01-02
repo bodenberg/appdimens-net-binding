@@ -7,7 +7,7 @@ description: Use the AppDimens SDPS family for .NET — Bodenberg.AppDimens.Maui
 
 Native .NET port of [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps): the numbers you already write
 (`16`, `14`) are sizes on a **300 dp-wide reference screen**, scaled to the current screen/window
-(`16` → ≈19 on a 360 dp phone, ≈32 on 600 dp). One engine (`AppDimensResolver`, MAUI-free), four packages, all **3.6.1**:
+(`16` → ≈19 on a 360 dp phone, ≈32 on 600 dp). One engine (`AppDimensResolver`, MAUI-free), four packages, all **3.7.0**:
 
 | Package | UI | TFMs | Setup | Markup / code |
 |---------|----|------|-------|---------------|

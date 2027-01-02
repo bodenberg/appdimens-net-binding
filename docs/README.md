@@ -65,7 +65,7 @@ Android parity (pre-computed buckets, `{sdp:16}` short markup, 30 functions incl
 
 ## Android bindings
 
-`net10.0-android` bindings that embed the upstream Kotlin libraries (AAR **3.2.0**). Android only — for other
+`net10.0-android` bindings that embed the upstream Kotlin libraries (AAR **3.3.0**). Android only — for other
 platforms use the native packages above.
 
 | Package | What it is | Guide | API |

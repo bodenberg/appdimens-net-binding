@@ -8,14 +8,14 @@ Kotlin/Java sources, XML naming, and Android-focused guides live upstream:
 
 **→ [bodenberg/appdimens-sdps](https://github.com/bodenberg/appdimens-sdps)**
 
-Maven artifact embedded in this package: **`io.github.bodenberg:appdimens-sdps`** [`3.2.0`](https://central.sonatype.com/artifact/io.github.bodenberg/appdimens-sdps/3.2.0).
+Maven artifact embedded in this package: **`io.github.bodenberg:appdimens-sdps`** [`3.3.0`](https://central.sonatype.com/artifact/io.github.bodenberg/appdimens-sdps/3.3.0).
 
 ---
 
 ## Install
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Sdps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Sdps --version 3.7.0
 ```
 
 Pin a version explicitly when you rely on a specific package revision (see **Package version vs embedded AAR** below).
@@ -43,7 +43,7 @@ This package wraps a native **Android** library, so it only runs on Android.
 **Command line:**
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Sdps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Sdps --version 3.7.0
 ```
 
 In a MAUI app the package only affects the Android target — wrap Android-only code in `#if ANDROID`.
@@ -446,10 +446,10 @@ The AAR includes Compose extensions (`16.sdp`, `18.ssp`, `scaledSp()`, facilitat
 
 | Layer | Version |
 |-------|---------|
-| **Maven / embedded `.aar`** | **`appdimens-sdps` 3.2.0** |
-| **NuGet** | **`3.6.1`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.2.0** |
+| **Maven / embedded `.aar`** | **`appdimens-sdps` 3.3.0** |
+| **NuGet** | **`3.7.0`** — `net10.0-android` and updated Xamarin AndroidX; Android binary **3.3.0** |
 
-**3.2.0** is the newest version on Maven Central (checked on 2026-12-26). When a newer one is published, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
+For another Maven version, `./scripts/sync-aar-from-maven.sh <maven-version>` replaces the files (after checking their SHA-1) and the version in the project; then bump the NuGet version.
 
 ---
 
@@ -469,7 +469,7 @@ dotnet publish AppDimens.Sdps.SmokeTest/AppDimens.Sdps.SmokeTest.csproj -c Relea
 Sync the upstream AAR:
 
 ```bash
-./scripts/sync-aar-from-maven.sh 3.2.0
+./scripts/sync-aar-from-maven.sh 3.3.0
 ```
 
 ---

@@ -2,7 +2,7 @@
 
 All `AppDimens.Net.*` packages share one version. [Português abaixo.](#português)
 
-## Unreleased
+## 3.7.0 — not published yet
 
 AppDimens.Net now gives the same results as the other AppDimens libraries: all 15,976 cases of the
 [shared conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance) pass, and CI runs them on every

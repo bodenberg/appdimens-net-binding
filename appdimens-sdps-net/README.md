@@ -90,14 +90,14 @@ It brings the Android experience of `@dimen/_16sdp`, orientation inverters, disc
 | .NET | **8**, **9**, **10**, or **11** |
 | .NET MAUI | 8.0+ / 9.0+ / 10.0+ (per SDK) |
 | Platforms | Android, iOS, macOS, Windows (via MAUI) |
-| NuGet version | **3.6.1** |
+| NuGet version | **3.7.0** |
 
 ---
 
 ## Installation
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Maui.Sdps --version 3.7.0
 ```
 
 Or in Visual Studio: right-click the project → **Manage NuGet Packages…** → search **Bodenberg.AppDimens.Maui.Sdps** → **Install**.

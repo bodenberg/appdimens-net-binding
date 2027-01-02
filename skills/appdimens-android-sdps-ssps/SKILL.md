@@ -1,13 +1,13 @@
 ---
 name: appdimens-android-sdps-ssps
-description: Use the .NET for Android bindings Bodenberg.AppDimens.Sdps (layout @dimen/_16sdp, _48hdp, _200wdp + DimenSdp/DimenSsp code APIs) and Bodenberg.AppDimens.Ssps (text @dimen/_14ssp, _32hsp, _24wsp + DimenSsp), which embed the Kotlin AARs appdimens-sdps / appdimens-ssps 3.2.0. Use when a net10.0-android (or MAUI Android head) project references these packages, uses Com.Appdimens.Sdps / Com.Appdimens.Ssps namespaces, SdpsConfig / SspsConfig, or wants Android SDP/SSP resource sizing from C#.
+description: Use the .NET for Android bindings Bodenberg.AppDimens.Sdps (layout @dimen/_16sdp, _48hdp, _200wdp + DimenSdp/DimenSsp code APIs) and Bodenberg.AppDimens.Ssps (text @dimen/_14ssp, _32hsp, _24wsp + DimenSsp), which embed the Kotlin AARs appdimens-sdps / appdimens-ssps 3.3.0. Use when a net10.0-android (or MAUI Android head) project references these packages, uses Com.Appdimens.Sdps / Com.Appdimens.Ssps namespaces, SdpsConfig / SspsConfig, or wants Android SDP/SSP resource sizing from C#.
 ---
 
 # AppDimens SDPS / SSPS — .NET for Android bindings
 
 Bindings of the Kotlin libraries [appdimens-sdps](https://github.com/bodenberg/appdimens-sdps) and
 [appdimens-ssps](https://github.com/bodenberg/appdimens-ssps). They ship thousands of pre-generated
-`values-sw*/w*/h*` dimen resources (sizes **1–600**) plus imperative C# APIs. NuGet **3.6.1**, AAR **3.2.0**,
+`values-sw*/w*/h*` dimen resources (sizes **1–600**) plus imperative C# APIs. NuGet **3.7.0**, AAR **3.3.0**,
 `net10.0-android36.0`, min API **24**. **Android only** — for MAUI on every platform use skill `appdimens-sdps-net`
 (`Bodenberg.AppDimens.Maui.Sdps`); for code-only strategies use skill `appdimens-android-dynamic`.
 
@@ -19,8 +19,8 @@ Bindings of the Kotlin libraries [appdimens-sdps](https://github.com/bodenberg/a
 Text in **XML** needs Ssps (Sdps only computes text in code). Both packages can be installed together.
 
 ```bash
-dotnet add package Bodenberg.AppDimens.Sdps --version 3.6.1
-dotnet add package Bodenberg.AppDimens.Ssps --version 3.6.1
+dotnet add package Bodenberg.AppDimens.Sdps --version 3.7.0
+dotnet add package Bodenberg.AppDimens.Ssps --version 3.7.0
 ```
 
 ## XML layouts (easiest)

@@ -1,6 +1,6 @@
 # AppDimens .NET — LLMS.txt (LLM API digest)
 
-> AppDimens for .NET 3.6.1 — responsive dp/sp for .NET MAUI, WPF, Windows Forms, WinUI 3 and any .NET host.
+> AppDimens for .NET 3.7.0 — responsive dp/sp for .NET MAUI, WPF, Windows Forms, WinUI 3 and any .NET host.
 > Bit-for-bit port of appdimens-kmp. Author: Jean Bodenberg. License: Apache-2.0.
 > Full guides + generated API references: ../docs/AppDimens.Net*/ (README.md + API.md per package).
 

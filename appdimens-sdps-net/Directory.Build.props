@@ -14,7 +14,7 @@
     <RepositoryUrl>https://github.com/bodenberg/appdimens-net-binding</RepositoryUrl>
     <PackageProjectUrl>https://github.com/bodenberg/appdimens</PackageProjectUrl>
     <PackageTags>maui;appdimens;sdp;ssp;hdp;wdp;responsive;dimensions;xaml</PackageTags>
-    <Version>3.6.1</Version>
+    <Version>3.7.0</Version>
     <AppDimensDesignBaseDp>300</AppDimensDesignBaseDp>
     <!-- Minimum Windows App SDK for the WinUI 3 adapter (apps may use any newer version). -->
     <AppDimensWindowsAppSdkVersion>1.6.250602001</AppDimensWindowsAppSdkVersion>
