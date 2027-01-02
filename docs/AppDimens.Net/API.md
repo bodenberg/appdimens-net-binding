@@ -1115,14 +1115,14 @@ Inherits / implements: `IEquatable<ScreenConfiguration>`
 | `bool IsLandscape { get; }` |  |
 | `bool IsPortrait { get; }` |  |
 | `float FontScale { get; set; }` |  |
-| `float HeightDp { get; set; }` | Window height in dp, with its fraction. |
-| `float SmallestWidthDp { get; set; }` | Smallest width in dp, with its fraction. |
-| `float WidthDp { get; set; }` | Window width in dp, with its fraction. |
+| `float HeightDp { get; set; }` | Window height in dp, with its fraction. In a `with` expression, set it after `ScreenHeightDp`. |
+| `float SmallestWidthDp { get; set; }` | Smallest width in dp, with its fraction. In a `with` expression, set it after `SmallestScreenWidthDp`. |
+| `float WidthDp { get; set; }` | Window width in dp, with its fraction. In a `with` expression, set it after `ScreenWidthDp`. |
 | `int DensityDpi { get; set; }` |  |
 | `int Orientation { get; set; }` |  |
-| `int ScreenHeightDp { get; set; }` |  |
-| `int ScreenWidthDp { get; set; }` |  |
-| `int SmallestScreenWidthDp { get; set; }` |  |
+| `int ScreenHeightDp { get; set; }` | Window height in whole dp. Setting it also sets `HeightDp` to the same size. |
+| `int ScreenWidthDp { get; set; }` | Window width in whole dp. Setting it also sets `WidthDp` to the same size. |
+| `int SmallestScreenWidthDp { get; set; }` | Smallest width in whole dp. Setting it also sets `SmallestWidthDp` to the same size. |
 | `int UiMode { get; set; }` |  |
 
 **Fields**

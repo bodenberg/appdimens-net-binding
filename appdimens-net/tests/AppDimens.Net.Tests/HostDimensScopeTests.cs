@@ -95,7 +95,19 @@ public class HostDimensScopeTests
     [Fact]
     public void Changing_the_whole_size_drops_the_old_fraction()
     {
-        var cfg = ScreenConfiguration.OfWindow(411.43, 867.43, 200) with { ScreenWidthDp = 500 };
-        Assert.Equal((500f, 867.43f), (cfg.WidthDp, cfg.HeightDp));
+        var window = ScreenConfiguration.OfWindow(411.43, 867.43, 200);
+        // 411 and 412 are the whole sizes next to 411.43.
+        foreach (var width in new[] { 411, 412, 500 })
+        {
+            var cfg = window with { ScreenWidthDp = width };
+            Assert.Equal(((float)width, 867.43f, 411.43f), (cfg.WidthDp, cfg.HeightDp, cfg.SmallestWidthDp));
+        }
+    }
+
+    [Fact]
+    public void Changing_the_exact_size_is_always_used()
+    {
+        var cfg = ScreenConfiguration.OfWindow(411.43, 867.43, 200) with { WidthDp = 600.5f };
+        Assert.Equal(600.5f, cfg.WidthDp);
     }
 }

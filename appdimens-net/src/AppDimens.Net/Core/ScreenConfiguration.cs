@@ -27,18 +27,30 @@ public sealed record ScreenConfiguration(
     public static readonly ScreenConfiguration Default =
         new(300, 533, 300, 160, 1f, OrientationUndefined, 0);
 
+    private readonly int _widthWhole = ScreenWidthDp;
     private readonly float _widthDp = ScreenWidthDp;
+    private readonly int _heightWhole = ScreenHeightDp;
     private readonly float _heightDp = ScreenHeightDp;
+    private readonly int _smallestWidthWhole = SmallestScreenWidthDp;
     private readonly float _smallestWidthDp = SmallestScreenWidthDp;
 
-    /// <summary>Window width in dp, with its fraction.</summary>
-    public float WidthDp { get => ExactOr(_widthDp, ScreenWidthDp); init => _widthDp = value; }
+    /// <summary>Window width in whole dp. Setting it also sets <see cref="WidthDp"/> to the same size.</summary>
+    public int ScreenWidthDp { get => _widthWhole; init { _widthWhole = value; _widthDp = value; } }
 
-    /// <summary>Window height in dp, with its fraction.</summary>
-    public float HeightDp { get => ExactOr(_heightDp, ScreenHeightDp); init => _heightDp = value; }
+    /// <summary>Window width in dp, with its fraction. In a <c>with</c> expression, set it after <see cref="ScreenWidthDp"/>.</summary>
+    public float WidthDp { get => _widthDp; init => _widthDp = value; }
 
-    /// <summary>Smallest width in dp, with its fraction.</summary>
-    public float SmallestWidthDp { get => ExactOr(_smallestWidthDp, SmallestScreenWidthDp); init => _smallestWidthDp = value; }
+    /// <summary>Window height in whole dp. Setting it also sets <see cref="HeightDp"/> to the same size.</summary>
+    public int ScreenHeightDp { get => _heightWhole; init { _heightWhole = value; _heightDp = value; } }
+
+    /// <summary>Window height in dp, with its fraction. In a <c>with</c> expression, set it after <see cref="ScreenHeightDp"/>.</summary>
+    public float HeightDp { get => _heightDp; init => _heightDp = value; }
+
+    /// <summary>Smallest width in whole dp. Setting it also sets <see cref="SmallestWidthDp"/> to the same size.</summary>
+    public int SmallestScreenWidthDp { get => _smallestWidthWhole; init { _smallestWidthWhole = value; _smallestWidthDp = value; } }
+
+    /// <summary>Smallest width in dp, with its fraction. In a <c>with</c> expression, set it after <see cref="SmallestScreenWidthDp"/>.</summary>
+    public float SmallestWidthDp { get => _smallestWidthDp; init => _smallestWidthDp = value; }
 
     /// <summary>Snapshot of a live window: keeps the fraction of its size.</summary>
     /// <param name="widthDp">Width in dp / DIP.</param>
@@ -59,9 +71,6 @@ public sealed record ScreenConfiguration(
             SmallestWidthDp = (float)smallest,
         };
     }
-
-    // The exact size, unless it belongs to another whole size: `with { ScreenWidthDp = 500 }` alone must mean 500 dp.
-    private static float ExactOr(float exact, int whole) => Math.Abs(exact - whole) < 1f ? exact : whole;
 
     public bool IsLandscape => Orientation == OrientationLandscape;
     public bool IsPortrait => Orientation == OrientationPortrait;
