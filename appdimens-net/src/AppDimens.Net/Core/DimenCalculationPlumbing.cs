@@ -40,25 +40,25 @@ public static class DimenCalculationPlumbing
         if (!ignoreMultiWindows) return false;
         var mw = context?.IsInMultiWindowMode;
         if (mw.HasValue) return mw.Value;
-        var swDp = (float)configuration.SmallestScreenWidthDp;
+        var swDp = configuration.SmallestWidthDp;
         if (swDp <= 0f) return false;
-        var cwDp = (float)configuration.ScreenWidthDp;
+        var cwDp = configuration.WidthDp;
         return swDp - cwDp >= swDp * 0.1f;
     }
 
     public static float ReadScreenDp(ScreenConfiguration configuration, DpQualifier actualQualifier) =>
         actualQualifier switch
         {
-            DpQualifier.Height => configuration.ScreenHeightDp,
-            DpQualifier.Width => configuration.ScreenWidthDp,
-            _ => configuration.SmallestScreenWidthDp,
+            DpQualifier.Height => configuration.HeightDp,
+            DpQualifier.Width => configuration.WidthDp,
+            _ => configuration.SmallestWidthDp,
         };
 
     public static float SmallestSideDp(ScreenConfiguration configuration) =>
-        Math.Min(configuration.ScreenWidthDp, configuration.ScreenHeightDp);
+        Math.Min(configuration.WidthDp, configuration.HeightDp);
 
     public static float LargestSideDp(ScreenConfiguration configuration) =>
-        Math.Max(configuration.ScreenWidthDp, configuration.ScreenHeightDp);
+        Math.Max(configuration.WidthDp, configuration.HeightDp);
 
     /// <summary>Multiplicative factor for optional aspect-ratio correction.</summary>
     public static float AspectRatioMultiplier(ScreenConfiguration configuration, float sensitivity)
