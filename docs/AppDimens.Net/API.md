@@ -965,6 +965,7 @@ Inherits / implements: `IEquatable<DimenMetrics>`
 | `float Density { get; }` |  |
 | `float DiagonalScale { get; }` |  |
 | `float FontScale { get; }` | Configured font scale normalized to a safe value. |
+| `float HeightDp { get; }` |  |
 | `float InterpolatedScale { get; }` |  |
 | `float LogNormalizedAspectRatio { get; }` |  |
 | `float LogarithmicScale { get; }` |  |
@@ -977,6 +978,7 @@ Inherits / implements: `IEquatable<DimenMetrics>`
 | `float ScreenHeightFactor { get; }` |  |
 | `float ScreenWidthFactor { get; }` |  |
 | `float SmallestWidthDp { get; }` |  |
+| `float WidthDp { get; }` | Window size in dp, with its fraction. |
 | `int DensityDpi { get; }` |  |
 | `int FontScaleBits { get; }` |  |
 | `int Orientation { get; }` |  |
@@ -1113,6 +1115,9 @@ Inherits / implements: `IEquatable<ScreenConfiguration>`
 | `bool IsLandscape { get; }` |  |
 | `bool IsPortrait { get; }` |  |
 | `float FontScale { get; set; }` |  |
+| `float HeightDp { get; set; }` | Window height in dp, with its fraction. |
+| `float SmallestWidthDp { get; set; }` | Smallest width in dp, with its fraction. |
+| `float WidthDp { get; set; }` | Window width in dp, with its fraction. |
 | `int DensityDpi { get; set; }` |  |
 | `int Orientation { get; set; }` |  |
 | `int ScreenHeightDp { get; set; }` |  |
@@ -1128,6 +1133,12 @@ Inherits / implements: `IEquatable<ScreenConfiguration>`
 | `const int OrientationPortrait` |  |
 | `const int OrientationUndefined` |  |
 | `static readonly ScreenConfiguration Default` | Synthetic baseline window (300x533 @ 160 dpi) used by tests and defaults. |
+
+**Methods**
+
+| Signature | Description |
+|-----------|-------------|
+| `static ScreenConfiguration OfWindow(double widthDp, double heightDp, int densityDpi, float fontScale = 1f, int squareOrientation = 0)` | Snapshot of a live window: keeps the fraction of its size. |
 
 ### `TextScale` (static class)
 

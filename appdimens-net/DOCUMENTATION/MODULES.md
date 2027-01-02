@@ -59,7 +59,7 @@ Regenerate the markup/enum files with `python3 scripts/generate-desktop-api.py` 
 
 ## Testing
 
-* `scripts/conformance.sh` — the 15,360 shared cases of the AppDimens family (adapter in `tests/conformance`).
+* `scripts/conformance.sh` — the 15,976 shared cases of the AppDimens family (adapter in `tests/conformance`).
 * `FakeAppDimensContext` (in core): mutable context + `NotifyChange()` to drive
   watchers deterministically.
 * `tests/AppDimens.Net.Desktop.Tests` — WPF / Windows Forms adapter tests (Windows only).

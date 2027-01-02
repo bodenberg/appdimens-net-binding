@@ -53,9 +53,9 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
 
     internal static bool HeuristicMultiWindow(ScreenConfiguration cfg)
     {
-        var sw = (float)cfg.SmallestScreenWidthDp;
+        var sw = cfg.SmallestWidthDp;
         if (sw <= 0f) return false;
-        var cw = (float)cfg.ScreenWidthDp;
+        var cw = cfg.WidthDp;
         return sw - cw >= sw * 0.1f;
     }
 
@@ -84,22 +84,11 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
         var width = _window.Width > 0 ? _window.Width : DeviceDisplay.MainDisplayInfo.Width / Math.Max(Density, 0.01);
         var height = _window.Height > 0 ? _window.Height : DeviceDisplay.MainDisplayInfo.Height / Math.Max(Density, 0.01);
 
-        var w = (int)Math.Round(width);
-        var h = (int)Math.Round(height);
-        if (w <= 0 && h <= 0) return;
+        if (!(width >= 0.5 || height >= 0.5)) return;
 
-        var orientation = w > h
-            ? ScreenConfiguration.OrientationLandscape
-            : h > w ? ScreenConfiguration.OrientationPortrait : Configuration.Orientation;
-
-        var cfg = new ScreenConfiguration(
-            ScreenWidthDp: w,
-            ScreenHeightDp: h,
-            SmallestScreenWidthDp: Math.Min(w, h),
-            DensityDpi: (int)MathF.Round(160f * Density),
-            FontScale: (float)(FontScaleOverride > 0 ? FontScaleOverride : 1.0),
-            Orientation: orientation,
-            UiMode: 0);
+        var cfg = ScreenConfiguration.OfWindow(
+            width, height, (int)MathF.Round(160f * Density),
+            (float)(FontScaleOverride > 0 ? FontScaleOverride : 1.0), Configuration.Orientation);
 
         var changed = !AreEqual(Configuration, cfg);
         Configuration = cfg;
@@ -117,6 +106,8 @@ public sealed class WindowDimensScope : IAppDimensContext, IDisposable
         a.ScreenWidthDp == b.ScreenWidthDp &&
         a.ScreenHeightDp == b.ScreenHeightDp &&
         a.SmallestScreenWidthDp == b.SmallestScreenWidthDp &&
+        a.WidthDp == b.WidthDp &&
+        a.HeightDp == b.HeightDp &&
         a.DensityDpi == b.DensityDpi &&
         BitConverter.SingleToInt32Bits(a.FontScale) == BitConverter.SingleToInt32Bits(b.FontScale) &&
         a.Orientation == b.Orientation;
